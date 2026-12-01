@@ -293,9 +293,17 @@
     color: #475569 !important;
     font-family: 'Outfit', 'Inter', -apple-system, sans-serif !important;
     position: relative !important;
-    border-top: 1px solid #fecdd3 !important;
-    box-shadow: 0 -4px 30px rgba(225, 29, 72, 0.04) !important;
+    border-top: 1px solid #ede9fe !important;
+    box-shadow: 0 -4px 30px rgba(124, 58, 237, 0.05) !important;
     margin-top: auto !important;
+}
+
+.floating-scroll-top {
+    background-color: #7c3aed !important;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35) !important;
+}
+.floating-scroll-top:hover {
+    background-color: #6d28d9 !important;
 }
 
 /* 1. Heritage Trust Strip */
@@ -743,7 +751,6 @@
         padding: 0 3px !important;
         border: 1.5px solid #ffffff !important;
     }
-}
 
     /* Add padding to page bottom so sticky bottom bar doesn't overlay content */
     body {

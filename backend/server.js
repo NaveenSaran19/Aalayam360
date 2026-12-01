@@ -987,6 +987,139 @@ app.get('/admin/subscribers/delete/:id', requireAdmin, async (req, res) => {
     res.redirect('/admin/customers/subscribers');
 });
 
+// ==========================================
+// ADMIN REVIEWS MODERATION ROUTES
+// ==========================================
+app.get('/admin/reviews', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        const selected_product = req.query.product_id || '';
+        const selected_status = req.query.status || '';
+        const selected_rating = req.query.rating || '';
+
+        let reviews = [];
+        let products = [];
+        let pending_count = 0;
+        let approved_count = 0;
+        let rejected_count = 0;
+
+        try {
+            products = await models.getProducts();
+        } catch (e) {
+            console.warn('[Reviews Warning] products query:', e.message);
+        }
+
+        try {
+            const [countRows] = await models.dbPromise.query('SELECT status, COUNT(*) as cnt FROM product_reviews GROUP BY status');
+            for (const r of countRows || []) {
+                if (r.status === 'Pending') pending_count = r.cnt;
+                else if (r.status === 'Approved') approved_count = r.cnt;
+                else if (r.status === 'Rejected') rejected_count = r.cnt;
+            }
+
+            let sql = `
+                SELECT r.*, p.name as product_name, p.slug as product_slug
+                FROM product_reviews r
+                LEFT JOIN products p ON p.id = r.product_id
+                WHERE 1=1
+            `;
+            const params = [];
+            if (selected_product) {
+                sql += ' AND r.product_id = ?';
+                params.push(selected_product);
+            }
+            if (selected_status) {
+                sql += ' AND r.status = ?';
+                params.push(selected_status);
+            }
+            if (selected_rating) {
+                sql += ' AND r.rating = ?';
+                params.push(selected_rating);
+            }
+            sql += ' ORDER BY r.id DESC';
+
+            const [revRows] = await models.dbPromise.query(sql, params);
+            reviews = revRows || [];
+        } catch (e) {
+            console.warn('[Reviews Warning] product_reviews query:', e.message);
+        }
+
+        res.send(renderView('admin/reviews/index', {
+            ...common,
+            reviews,
+            products,
+            pending_count,
+            approved_count,
+            rejected_count,
+            selected_product,
+            selected_status,
+            selected_rating
+        }));
+    } catch (err) {
+        res.status(500).send('Reviews Error: ' + err.message);
+    }
+});
+
+app.get('/admin/reviews/approve/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query("UPDATE product_reviews SET status = 'Approved', updated_at = NOW() WHERE id = ?", [req.params.id]);
+        req.session.flash_success = 'Review approved and published!';
+    } catch (err) {
+        req.session.flash_error = 'Error approving review: ' + err.message;
+    }
+    res.redirect('/admin/reviews');
+});
+
+app.get('/admin/reviews/reject/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query("UPDATE product_reviews SET status = 'Rejected', updated_at = NOW() WHERE id = ?", [req.params.id]);
+        req.session.flash_success = 'Review rejected.';
+    } catch (err) {
+        req.session.flash_error = 'Error rejecting review: ' + err.message;
+    }
+    res.redirect('/admin/reviews');
+});
+
+app.get('/admin/reviews/edit/:id', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        const [rows] = await models.dbPromise.query('SELECT * FROM product_reviews WHERE id = ? LIMIT 1', [req.params.id]);
+        if (!rows || rows.length === 0) {
+            req.session.flash_error = 'Review not found.';
+            return res.redirect('/admin/reviews');
+        }
+        const review = rows[0];
+        const product = await models.getProductBySlugOrId(review.product_id);
+        res.send(renderView('admin/reviews/edit', { ...common, review, product }));
+    } catch (err) {
+        res.status(500).send('Edit Review Error: ' + err.message);
+    }
+});
+
+app.post('/admin/reviews/update/:id', requireAdmin, async (req, res) => {
+    try {
+        const { customer_name, customer_email, rating, status, review_title, review_text } = req.body;
+        await models.dbPromise.query(
+            'UPDATE product_reviews SET customer_name = ?, customer_email = ?, rating = ?, status = ?, review_title = ?, review_text = ?, updated_at = NOW() WHERE id = ?',
+            [customer_name || '', customer_email || '', parseInt(rating, 10) || 5, status || 'Pending', review_title || '', review_text || '', req.params.id]
+        );
+        req.session.flash_success = 'Review updated successfully!';
+    } catch (err) {
+        req.session.flash_error = 'Error updating review: ' + err.message;
+    }
+    res.redirect('/admin/reviews');
+});
+
+app.get('/admin/reviews/delete/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query('DELETE FROM product_reviews WHERE id = ?', [req.params.id]);
+        req.session.flash_success = 'Review deleted successfully.';
+    } catch (err) {
+        req.session.flash_error = 'Error deleting review: ' + err.message;
+    }
+    res.redirect('/admin/reviews');
+});
+
 // Helper to save settings keys
 async function saveSettings(settingsObj) {
     for (const [key, value] of Object.entries(settingsObj)) {

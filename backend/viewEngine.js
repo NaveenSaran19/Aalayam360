@@ -357,34 +357,53 @@ function makeSafeLookups(code) {
         const match = code.slice(i).match(/^(\$[a-zA-Z0-9_]+)\[/);
         if (match) {
             const varName = match[1];
-            let depth = 1;
-            let j = i + match[0].length;
-            let inString = false;
-            let strChar = '';
-            while (j < code.length && depth > 0) {
-                const c = code[j];
-                if (inString) {
-                    if (c === strChar && code[j - 1] !== '\\') inString = false;
-                } else {
-                    if (c === '"' || c === "'") {
-                        inString = true;
-                        strChar = c;
-                    } else if (c === '[') {
-                        depth++;
-                    } else if (c === ']') {
-                        depth--;
+            let j = i + match[1].length;
+            const brackets = [];
+            while (j < code.length && code[j] === '[') {
+                let depth = 1;
+                let k = j + 1;
+                let inString = false;
+                let strChar = '';
+                while (k < code.length && depth > 0) {
+                    const c = code[k];
+                    if (inString) {
+                        if (c === strChar && code[k - 1] !== '\\') inString = false;
+                    } else {
+                        if (c === '"' || c === "'") {
+                            inString = true;
+                            strChar = c;
+                        } else if (c === '[') {
+                            depth++;
+                        } else if (c === ']') {
+                            depth--;
+                        }
                     }
+                    k++;
                 }
-                j++;
-            }
-            if (depth === 0) {
-                const indexExpr = code.slice(i + match[0].length, j - 1);
-                const rest = code.slice(j);
-                const isAssign = /^(?:\s*\[[^\]\r\n]*\])*\s*=(?!=)/.test(rest);
-                if (isAssign) {
-                    result += `if (typeof ${varName} === "undefined" || !${varName}) ${varName} = {}; if (!${varName}[${indexExpr}]) ${varName}[${indexExpr}] = {}; ${varName}[${indexExpr}]`;
+                if (depth === 0) {
+                    brackets.push(code.slice(j + 1, k - 1));
+                    let nextJ = k;
+                    while (nextJ < code.length && code[nextJ] === ' ') nextJ++;
+                    j = (code[nextJ] === '[') ? nextJ : k;
                 } else {
-                    result += `${varName}?.[${makeSafeLookups(indexExpr)}]`;
+                    break;
+                }
+            }
+            if (brackets.length > 0) {
+                const rest = code.slice(j);
+                const isAssign = /^\s*=(?!=)/.test(rest);
+                if (isAssign) {
+                    let init = `if (typeof ${varName} === "undefined" || !${varName}) ${varName} = {}; `;
+                    let target = varName;
+                    for (let b = 0; b < brackets.length - 1; b++) {
+                        const idx = makeSafeLookups(brackets[b]);
+                        target += `[${idx}]`;
+                        init += `if (!${target}) ${target} = {}; `;
+                    }
+                    target += `[${makeSafeLookups(brackets[brackets.length - 1])}]`;
+                    result += init + target;
+                } else {
+                    result += varName + brackets.map(b => `?.[${makeSafeLookups(b)}]`).join('');
                 }
                 i = j;
                 continue;
@@ -396,14 +415,19 @@ function makeSafeLookups(code) {
     return result;
 }
 
+function replacePhpCasts(s) {
+    const castTarget = '(\\$[a-zA-Z0-9_]+(?:\\s*(?:\\?\\.)?\\[[^\\]\\r\\n]*\\]|\\.[a-zA-Z0-9_]+)*|\\([^)\\r\\n]+\\)|[a-zA-Z0-9_\'"$.]+)';
+    s = s.replace(new RegExp('\\((?:float|double|int|integer)\\)\\s*' + castTarget, 'g'), 'Number($1)');
+    s = s.replace(new RegExp('\\(string\\)\\s*' + castTarget, 'g'), 'String($1)');
+    s = s.replace(new RegExp('\\((?:bool|boolean)\\)\\s*' + castTarget, 'g'), 'Boolean($1)');
+    return s;
+}
+
 function transformPhpExpr(expr) {
     let s = convertPhpArrays(expr);
     s = makeSafeLookups(s);
-    s = s.replace(/\((?:float|double|int|integer)\)/g, 'Number');
-    s = s.replace(/\(string\)/g, 'String');
-    s = s.replace(/\((?:bool|boolean)\)/g, 'Boolean');
+    s = replacePhpCasts(s);
     s = s.replace(/new\s+\\?App\\Models\\([a-zA-Z0-9_]+)\(\)/g, 'newModel("$1")');
-    s = s.replace(/\]\s*\[(?![^;=\n]*=(?!=))/g, ']?.[');
     s = s.replace(/->/g, '.');
     s = s.replace(/\s+\.\s+/g, ' + ');
     s = s.replace(/\?:/g, '||');
@@ -575,12 +599,9 @@ function transformPhpStmt(stmt) {
 
     s = s.replace(/\s*\.=\s*/g, ' += ');
     s = s.replace(/(\$[a-zA-Z0-9_]+)\[\]\s*=\s*(.*?);\s*$/gm, '$1.push($2);');
-    s = s.replace(/\((?:float|double|int|integer)\)/g, 'Number');
-    s = s.replace(/\(string\)/g, 'String');
-    s = s.replace(/\((?:bool|boolean)\)/g, 'Boolean');
+    s = replacePhpCasts(s);
     s = s.replace(/<=>/g, '-');
     s = s.replace(/new\s+\\?App\\Models\\([a-zA-Z0-9_]+)\(\)/g, 'newModel("$1")');
-    s = s.replace(/\]\s*\[(?![^;=\n]*=(?!=))/g, ']?.[');
     s = s.replace(/->/g, '.');
     s = s.replace(/\s+\.\s+/g, ' + ');
     s = s.replace(/\?:/g, '||');
