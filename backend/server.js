@@ -883,6 +883,110 @@ app.post('/admin/orders/update-status/:id', requireAdmin, async (req, res) => {
     res.redirect('/admin/orders');
 });
 
+// ==========================================
+// ADMIN CUSTOMERS, TESTIMONIALS, ENQUIRIES & SUBSCRIBERS
+// ==========================================
+async function renderCustomersTab(req, res, activeTab) {
+    try {
+        const common = await commonViewData(req);
+        let testimonials = [];
+        let enquiries = [];
+        let subscribers = [];
+
+        try {
+            const [tRows] = await models.dbPromise.query('SELECT * FROM testimonials ORDER BY id DESC');
+            testimonials = tRows || [];
+        } catch (e) {
+            console.warn('[Customers Warning] testimonials query:', e.message);
+        }
+
+        try {
+            const [eRows] = await models.dbPromise.query('SELECT * FROM enquiries ORDER BY id DESC');
+            enquiries = eRows || [];
+        } catch (e) {
+            console.warn('[Customers Warning] enquiries query:', e.message);
+        }
+
+        try {
+            const [sRows] = await models.dbPromise.query('SELECT * FROM subscribers ORDER BY id DESC');
+            subscribers = sRows || [];
+        } catch (e) {
+            console.warn('[Customers Warning] subscribers query:', e.message);
+        }
+
+        res.send(renderView('admin/customers/index', {
+            ...common,
+            activeTab,
+            testimonials,
+            enquiries,
+            subscribers
+        }));
+    } catch (err) {
+        res.status(500).send('Customers Error: ' + err.message);
+    }
+}
+
+app.get(['/admin/customers', '/admin/customers/testimonials', '/admin/testimonials'], requireAdmin, async (req, res) => {
+    await renderCustomersTab(req, res, 'testimonials');
+});
+
+app.get(['/admin/customers/enquiries', '/admin/enquiries'], requireAdmin, async (req, res) => {
+    await renderCustomersTab(req, res, 'enquiries');
+});
+
+app.get(['/admin/customers/subscribers', '/admin/subscribers'], requireAdmin, async (req, res) => {
+    await renderCustomersTab(req, res, 'subscribers');
+});
+
+app.post('/admin/testimonials/store', requireAdmin, async (req, res) => {
+    try {
+        const { name, rating, content } = req.body;
+        if (!name || !content) {
+            req.session.flash_error = 'Customer name and testimonial content are required.';
+            return res.redirect('/admin/customers/testimonials');
+        }
+        await models.dbPromise.query(
+            'INSERT INTO testimonials (name, rating, content, is_active, created_at) VALUES (?, ?, ?, 1, NOW())',
+            [name.trim(), parseInt(rating, 10) || 5, content.trim()]
+        );
+        req.session.flash_success = 'Testimonial published successfully!';
+        res.redirect('/admin/customers/testimonials');
+    } catch (err) {
+        req.session.flash_error = 'Error saving testimonial: ' + err.message;
+        res.redirect('/admin/customers/testimonials');
+    }
+});
+
+app.get('/admin/testimonials/delete/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query('DELETE FROM testimonials WHERE id = ?', [req.params.id]);
+        req.session.flash_success = 'Testimonial deleted successfully.';
+    } catch (err) {
+        req.session.flash_error = 'Error deleting testimonial: ' + err.message;
+    }
+    res.redirect('/admin/customers/testimonials');
+});
+
+app.get('/admin/enquiries/delete/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query('DELETE FROM enquiries WHERE id = ?', [req.params.id]);
+        req.session.flash_success = 'Enquiry deleted successfully.';
+    } catch (err) {
+        req.session.flash_error = 'Error deleting enquiry: ' + err.message;
+    }
+    res.redirect('/admin/customers/enquiries');
+});
+
+app.get('/admin/subscribers/delete/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query('DELETE FROM subscribers WHERE id = ?', [req.params.id]);
+        req.session.flash_success = 'Subscriber removed successfully.';
+    } catch (err) {
+        req.session.flash_error = 'Error removing subscriber: ' + err.message;
+    }
+    res.redirect('/admin/customers/subscribers');
+});
+
 // Helper to save settings keys
 async function saveSettings(settingsObj) {
     for (const [key, value] of Object.entries(settingsObj)) {

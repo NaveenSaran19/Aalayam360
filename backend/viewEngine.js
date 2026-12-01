@@ -140,6 +140,8 @@ function compileAndExecute(phpCode, data, viewName = 'unknown') {
         rawurlencode: (s) => encodeURIComponent(s || ''),
         urldecode: (s) => decodeURIComponent(s || ''),
         substr: (s, start, len) => len !== undefined ? String(s || '').substr(start, len) : String(s || '').substr(start),
+        mb_substr: (s, start, len) => len !== undefined ? String(s || '').substr(start, len) : String(s || '').substr(start),
+        mb_strlen: (s) => String(s || '').length,
         strtoupper: (s) => String(s || '').toUpperCase(),
         strtolower: (s) => String(s || '').toLowerCase(),
         str_starts_with: (str, prefix) => String(str || '').startsWith(prefix),
