@@ -2755,22 +2755,7 @@
             });
             var data = await res.json();
             if (data.status === 'success') {
-                var badges = document.querySelectorAll('.cart-count-badge, .header-cart-badge, .cart-badge');
-                badges.forEach(function(b) {
-                    b.innerText = data.cart_count || data.summary?.totalItems || (parseInt(b.innerText || '0') + 1);
-                });
-                if (typeof openCartDrawer === 'function') {
-                    openCartDrawer(null, data);
-                }
-                if (btn) {
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Added!';
-                    btn.style.background = '#059669';
-                    setTimeout(function() {
-                        btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Add to Cart';
-                        btn.style.background = '';
-                        btn.disabled = false;
-                    }, 2000);
-                }
+                window.location.href = '<?= base_url('cart') ?>';
             } else if (btn) {
                 btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Add to Cart';
                 btn.disabled = false;

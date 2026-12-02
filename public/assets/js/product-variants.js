@@ -1952,9 +1952,10 @@ function initAddToCartAction() {
             addBtn.innerHTML = originalHtml;
             if (data.status === 'success') {
                 updateHeaderCartBadge(data.cart_count);
-                showStoreToast(data.message || 'Item added to your cart!', 'success');
-                openCartDrawer(null, data);
+                window.location.href = baseUrl + '/cart';
             } else {
+                addBtn.disabled = false;
+                addBtn.innerHTML = originalHtml;
                 showStoreToast(data.message || 'Could not add item to cart.', 'error');
             }
         })
@@ -2153,9 +2154,10 @@ function initCardAddToCartButtons() {
                 addBtn.disabled = false;
                 if (data.status === 'success') {
                     updateHeaderCartBadge(data.cart_count);
-                    showStoreToast(data.message || 'Item added to your cart!', 'success');
-                    openCartDrawer(null, data);
+                    window.location.href = baseUrl + '/cart';
                 } else {
+                    addBtn.innerHTML = originalHtml;
+                    addBtn.disabled = false;
                     showStoreToast(data.message || 'Could not add item to cart.', 'error');
                 }
             })
