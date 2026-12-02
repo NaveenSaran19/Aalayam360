@@ -392,13 +392,20 @@ async function callPollinationsSareeGenerator({ personImageUrl, garmentImageUrl,
     ].join(', ');
 
     const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=1024&nologo=true&model=flux&seed=${seed}`;
-    const resp = await fetch(url);
-    if (!resp.ok) {
-        throw new Error(`Free AI generator returned HTTP ${resp.status}. Please try again.`);
+    let resp;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        resp = await fetch(url);
+        if (resp.ok && (resp.headers.get('content-type') || '').startsWith('image/')) {
+            break;
+        }
+        await new Promise(r => setTimeout(r, 2000));
+    }
+    if (!resp || !resp.ok) {
+        throw new Error(`Free AI generator is temporarily busy (HTTP ${resp ? resp.status : 'timeout'}). Please click Generate again.`);
     }
     const contentType = resp.headers.get('content-type') || '';
     if (!contentType.startsWith('image/')) {
-        throw new Error('Free AI generator did not return an image. Please retry.');
+        throw new Error('Free AI generator did not return an image. Please click Generate again.');
     }
     const buf = Buffer.from(await resp.arrayBuffer());
     const ext = contentType.includes('png') ? '.png' : '.jpg';
