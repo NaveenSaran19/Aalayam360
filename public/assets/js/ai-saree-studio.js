@@ -8,6 +8,7 @@
         return window.location.origin;
     }
 
+    function initAiSareeStudio() {
     // ----------------------------------------------------------------------
     // CUSTOMER VIRTUAL TRY-ON MODAL
     // ----------------------------------------------------------------------
@@ -40,17 +41,29 @@
             statusBanner.style.display = msg ? 'block' : 'none';
         }
 
-        if (openBtn) {
-            openBtn.addEventListener('click', function () {
-                modalBackdrop.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
+        function openModal() {
+            modalBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
             modalBackdrop.classList.remove('active');
             document.body.style.overflow = '';
         }
+
+        window.openAiTryonModal = openModal;
+        window.closeAiTryonModal = closeModal;
+
+        if (openBtn) {
+            openBtn.addEventListener('click', openModal);
+        }
+        document.addEventListener('click', function (e) {
+            if (e.target && e.target.closest('#openAiTryonBtn')) {
+                openModal();
+            } else if (e.target && e.target.closest('#closeAiTryonBtn')) {
+                closeModal();
+            }
+        });
 
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
         modalBackdrop.addEventListener('click', function (e) {
@@ -336,5 +349,12 @@
                 }
             });
         }
+    }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAiSareeStudio);
+    } else {
+        initAiSareeStudio();
     }
 })();

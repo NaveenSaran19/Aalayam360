@@ -691,7 +691,7 @@
         </div>
 
         <!-- AI Saree Studio: Virtual Saree Try-On Button -->
-        <button type="button" id="openAiTryonBtn" class="btn-ai-tryon-trigger">
+        <button type="button" id="openAiTryonBtn" class="btn-ai-tryon-trigger" onclick="if(window.openAiTryonModal){window.openAiTryonModal();}else{var m=document.getElementById('aiTryonModalBackdrop');if(m){m.classList.add('active');document.body.style.overflow='hidden';}}">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
             <span>Try This Saree on Me</span>
             <span class="ai-sparkle-pill">AI Try-On</span>

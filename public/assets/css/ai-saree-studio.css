@@ -47,21 +47,21 @@
 
 /* Customer Virtual Try-On Modal */
 .ai-tryon-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.72);
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 23, 42, 0.72) !important;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    z-index: 100005;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow-y: auto;
+    z-index: 999999 !important;
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    overflow-y: auto !important;
 }
 
 .ai-tryon-modal-backdrop.active {
-    display: flex;
+    display: flex !important;
 }
 
 .ai-tryon-modal {
