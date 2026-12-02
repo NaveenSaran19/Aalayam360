@@ -20,7 +20,7 @@
         <div class="products-nav-left">
             <div class="products-header-title-wrap">
                 <h2 id="activeTabHeading">
-                    <i class="fa-solid fa-box-open" id="headingIcon" style="color: #7c3aed;"></i>
+                    <i class="fa-solid fa-box-open" id="headingIcon" style="color: #ec4899;"></i>
                     <span id="headingTitle">All Products</span>
                 </h2>
                 <div class="subtitle" id="headingSubtitle">Manage your single catalog sarees and products (<?= $regularCount ?> items)</div>
@@ -133,7 +133,7 @@
                                         </span>
                                     <?php endif; ?>
                                     <?php if($product['is_new_arrival']): ?>
-                                        <span style="background: rgba(139, 92, 246, 0.2); color: #8b5cf6; padding: 3px 8px; border-radius: 4px; font-size: 11px; margin-right: 5px; font-weight: 600;">New</span>
+                                        <span style="background: rgba(244, 114, 182, 0.2); color: #f472b6; padding: 3px 8px; border-radius: 4px; font-size: 11px; margin-right: 5px; font-weight: 600;">New</span>
                                     <?php endif; ?>
                                     <?php if($product['is_best_seller']): ?>
                                         <span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">Hot</span>
@@ -220,7 +220,7 @@
                                 <td>
                                     <span class="badge-combo-pack"><i class="fa-solid fa-sparkles"></i> Combo Offer</span>
                                     <?php if($combo['is_new_arrival']): ?>
-                                        <span style="background: rgba(139, 92, 246, 0.2); color: #8b5cf6; padding: 3px 8px; border-radius: 4px; font-size: 11px; margin-left: 4px; font-weight: 600;">New</span>
+                                        <span style="background: rgba(244, 114, 182, 0.2); color: #f472b6; padding: 3px 8px; border-radius: 4px; font-size: 11px; margin-left: 4px; font-weight: 600;">New</span>
                                     <?php endif; ?>
                                     <?php if($combo['is_best_seller']): ?>
                                         <span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 3px 8px; border-radius: 4px; font-size: 11px; margin-left: 4px; font-weight: 600;">Hot</span>
@@ -357,7 +357,7 @@
             headingTitle.textContent = 'All Products';
             headingSubtitle.textContent = 'Manage your single catalog sarees and products (' + regularCount + ' items)';
             headingIcon.className = 'fa-solid fa-box-open';
-            headingIcon.style.color = '#7c3aed';
+            headingIcon.style.color = '#ec4899';
 
             // Update Dynamic Action Button
             dynamicAddBtn.href = '<?= base_url('admin/products/create') ?>';

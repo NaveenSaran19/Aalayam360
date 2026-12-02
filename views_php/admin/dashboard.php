@@ -8,7 +8,7 @@
 .dashboard-hero-card {
     border: 1.5px solid #e2e8f0 !important;
     border-radius: 16px !important;
-    box-shadow: 0 6px 20px rgba(76, 29, 149, 0.12) !important;
+    box-shadow: 0 6px 20px rgba(190, 24, 93, 0.12) !important;
 }
 
 .dashboard-card,
@@ -26,8 +26,8 @@
 .stat-card:hover,
 .quick-action-card:hover,
 .availability-card:hover {
-    border-color: #7c3aed !important;
-    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.09) !important;
+    border-color: #ec4899 !important;
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.09) !important;
     transform: translateY(-2px);
 }
 
@@ -80,11 +80,11 @@
 .avail-card-featured::before { background: #d4af37; }
 .avail-card-popular::before { background: #f97316; }
 .avail-card-trending::before { background: #10b981; }
-.avail-card-new::before { background: #8b5cf6; }
+.avail-card-new::before { background: #f472b6; }
 
 .availability-card:hover {
     background: #ffffff;
-    border-color: #7c3aed !important;
+    border-color: #ec4899 !important;
 }
 
 .avail-header {
@@ -121,7 +121,7 @@
 .icon-featured { background: rgba(212, 175, 55, 0.15); color: #b45309; }
 .icon-popular { background: rgba(249, 115, 22, 0.15); color: #ea580c; }
 .icon-trending { background: rgba(16, 185, 129, 0.15); color: #059669; }
-.icon-new { background: rgba(139, 92, 246, 0.15); color: #7c3aed; }
+.icon-new { background: rgba(244, 114, 182, 0.15); color: #ec4899; }
 
 .avail-count {
     font-size: 32px;
@@ -147,7 +147,7 @@
 .avail-footer-link {
     font-size: 12px;
     font-weight: 700;
-    color: #7c3aed;
+    color: #ec4899;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -193,7 +193,7 @@
     <div class="section-title-wrap" style="margin-bottom: 16px;">
         <div class="title-left">
             <h2 class="section-heading" style="font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-chart-pie" style="color: #7c3aed;"></i> Sales Revenue Breakdown
+                <i class="fa-solid fa-chart-pie" style="color: #ec4899;"></i> Sales Revenue Breakdown
             </h2>
             <p class="section-subtext" style="font-size: 13px; color: #64748b; margin: 2px 0 0;">
                 Track completed online &amp; COD revenue across daily, weekly, monthly and yearly intervals.
@@ -233,7 +233,7 @@
         </div>
 
         <!-- Monthly Sales (Current Month) -->
-        <div class="stat-card" style="border-top: 4px solid #7c3aed !important;">
+        <div class="stat-card" style="border-top: 4px solid #ec4899 !important;">
             <div class="stat-header">
                 <span class="stat-label">Monthly Sales</span>
                 <div class="stat-icon-badge icon-maroon">
@@ -336,7 +336,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 16px;">
         <div>
             <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 4px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-cubes-stacked" style="color: #7c3aed;"></i> Product Availability Summary
+                <i class="fa-solid fa-cubes-stacked" style="color: #ec4899;"></i> Product Availability Summary
             </h2>
             <p style="font-size: 13px; color: #64748b; margin: 0;">
                 Live distribution of catalog tags, featured collections, and special showcase badges across your storefront.

@@ -182,7 +182,7 @@
     line-height: 1.25;
     position: relative;
     padding-left: 16px;
-    border-left: 4px solid #e11d48;
+    border-left: 4px solid #ec4899;
 }
 .about-story-text p {
     font-size: 16px;
@@ -208,7 +208,7 @@
 .about-main-img-card {
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 18px 45px rgba(225, 29, 72, 0.12);
+    box-shadow: 0 18px 45px rgba(236, 72, 153, 0.12);
     border: 3px solid #ffffff;
     position: relative;
 }
@@ -239,7 +239,7 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e11d48 0%, #5a0e23 100%);
+    background: linear-gradient(135deg, #ec4899 0%, #5a0e23 100%);
     color: #ffd700;
     display: flex;
     align-items: center;
@@ -278,7 +278,7 @@
 .section-center-head .head-tag {
     font-size: 12.5px;
     font-weight: 800;
-    color: #e11d48;
+    color: #ec4899;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-bottom: 8px;
@@ -311,7 +311,7 @@
 }
 .value-card-premium:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 28px rgba(225, 29, 72,0.08);
+    box-shadow: 0 12px 28px rgba(236, 72, 153,0.08);
     border-color: #d4af37;
     background: #ffffff;
 }
@@ -319,8 +319,8 @@
     width: 50px;
     height: 50px;
     border-radius: 12px;
-    background: #fdf2f4;
-    color: #e11d48;
+    background: #fdf2f8;
+    color: #ec4899;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -378,14 +378,14 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.03);
 }
 .about-loc-tab:hover {
-    border-color: #e11d48;
-    color: #e11d48;
+    border-color: #ec4899;
+    color: #ec4899;
 }
 .about-loc-tab.active {
-    background: linear-gradient(135deg, #e11d48 0%, #5a0e23 100%);
-    border-color: #e11d48;
+    background: linear-gradient(135deg, #ec4899 0%, #5a0e23 100%);
+    border-color: #ec4899;
     color: #ffffff;
-    box-shadow: 0 6px 18px rgba(225, 29, 72,0.25);
+    box-shadow: 0 6px 18px rgba(236, 72, 153,0.25);
 }
 
 /* Showroom Content Grid: Details Card on Left + Interactive Map on Right */
@@ -411,8 +411,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #fdf2f4;
-    color: #e11d48;
+    background: #fdf2f8;
+    color: #ec4899;
     font-size: 11.5px;
     font-weight: 800;
     padding: 4px 12px;
@@ -420,7 +420,7 @@
     letter-spacing: 0.5px;
     text-transform: uppercase;
     margin-bottom: 12px;
-    border: 1px solid rgba(225, 29, 72,0.15);
+    border: 1px solid rgba(236, 72, 153,0.15);
 }
 .showroom-panel-title {
     font-size: 24px;
@@ -452,7 +452,7 @@
 .showroom-row-icon.red { background: #fee2e2; color: #dc2626; }
 .showroom-row-icon.teal { background: #ccfbf1; color: #0d9488; }
 .showroom-row-icon.green { background: #dcfce7; color: #16a34a; }
-.showroom-row-icon.maroon { background: #f5f3ff; color: #7c3aed; }
+.showroom-row-icon.maroon { background: #fdf2f8; color: #ec4899; }
 
 .showroom-row-content {
     flex: 1;
@@ -477,7 +477,7 @@
     transition: color 0.2s;
 }
 .showroom-row-val a:hover {
-    color: #e11d48;
+    color: #ec4899;
 }
 
 /* Action Buttons */
@@ -492,7 +492,7 @@
 .btn-action-directions {
     flex: 1 1 0;
     min-width: 0;
-    background: #e11d48;
+    background: #ec4899;
     color: #ffffff;
     font-size: 13px;
     font-weight: 700;
@@ -503,7 +503,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    box-shadow: 0 4px 12px rgba(225, 29, 72,0.2);
+    box-shadow: 0 4px 12px rgba(236, 72, 153,0.2);
     transition: all 0.2s ease;
     white-space: nowrap;
 }
@@ -569,8 +569,8 @@
     }
 }
 .btn-action-call:hover {
-    border-color: #e11d48;
-    color: #e11d48;
+    border-color: #ec4899;
+    color: #ec4899;
 }
 
 /* Interactive Map Container */
@@ -597,7 +597,7 @@
     color: #475569;
 }
 .map-panel-header a {
-    color: #e11d48;
+    color: #ec4899;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -621,7 +621,7 @@
 
 /* Callout Strip */
 .about-visit-strip {
-    background: linear-gradient(135deg, #e11d48 0%, #5a0e23 100%);
+    background: linear-gradient(135deg, #ec4899 0%, #5a0e23 100%);
     border-radius: 14px;
     padding: 30px 36px;
     margin-top: 45px;
@@ -631,7 +631,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
-    box-shadow: 0 10px 30px rgba(225, 29, 72,0.25);
+    box-shadow: 0 10px 30px rgba(236, 72, 153,0.25);
 }
 .about-visit-strip h3 {
     font-size: 21px;
@@ -646,7 +646,7 @@
 }
 .btn-video-call {
     background: #ffffff;
-    color: #e11d48;
+    color: #ec4899;
     font-size: 14px;
     font-weight: 800;
     padding: 12px 24px;
@@ -888,11 +888,11 @@
 
                             <!-- Social Channels Container -->
                             <div class="showroom-panel-row" style="background: #faf8f5; border: 1px solid #ebdcd0; border-radius: 10px; padding: 12px 14px; margin-top: 4px;">
-                                <div class="showroom-row-icon maroon" style="background: #f5f3ff; color: #7c3aed;">
+                                <div class="showroom-row-icon maroon" style="background: #fdf2f8; color: #ec4899;">
                                     <i class="fa-solid fa-share-nodes"></i>
                                 </div>
                                 <div class="showroom-row-content">
-                                    <div class="showroom-row-label" style="color: #e11d48;">Connect On Social Media</div>
+                                    <div class="showroom-row-label" style="color: #ec4899;">Connect On Social Media</div>
                                     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
                                         <a href="https://wa.me/<?= $formatWaNumber($activeLoc['whatsapp'] ?? $whatsappNo) ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #25D366; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                                         <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiselvitex') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #FF0000; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
@@ -918,7 +918,7 @@
                         </a>
 
                         <a href="tel:<?= preg_replace('/[^0-9+]/', '', $activeLoc['phone'] ?? $phoneNo) ?>" id="about-btn-call" class="btn-action-call">
-                            <i class="fa-solid fa-phone" style="color: #e11d48;"></i>
+                            <i class="fa-solid fa-phone" style="color: #ec4899;"></i>
                             <span>Call Now</span>
                         </a>
                     </div>
@@ -927,7 +927,7 @@
                 <!-- Right: Interactive Live Google Maps Iframe -->
                 <div class="showroom-map-panel">
                     <div class="map-panel-header">
-                        <span><i class="fa-solid fa-map" style="color: #e11d48; margin-right: 6px;"></i> Live Google Maps Location</span>
+                        <span><i class="fa-solid fa-map" style="color: #ec4899; margin-right: 6px;"></i> Live Google Maps Location</span>
                         <a href="<?= esc($activeLoc['map_link'] ?? 'https://maps.google.com') ?>" target="_blank" id="about-map-external-link">
                             <span>Open in Google Maps</span> <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
                         </a>

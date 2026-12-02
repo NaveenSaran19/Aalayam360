@@ -293,23 +293,23 @@
     color: #475569 !important;
     font-family: 'Outfit', 'Inter', -apple-system, sans-serif !important;
     position: relative !important;
-    border-top: 1px solid #ede9fe !important;
-    box-shadow: 0 -4px 30px rgba(124, 58, 237, 0.05) !important;
+    border-top: 1px solid #fce7f3 !important;
+    box-shadow: 0 -4px 30px rgba(236, 72, 153, 0.05) !important;
     margin-top: auto !important;
 }
 
 .floating-scroll-top {
-    background-color: #7c3aed !important;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35) !important;
+    background-color: #ec4899 !important;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35) !important;
 }
 .floating-scroll-top:hover {
-    background-color: #6d28d9 !important;
+    background-color: #db2777 !important;
 }
 
 /* 1. Heritage Trust Strip */
 .footer-trust-strip {
-    background: #faf5ff !important;
-    border-bottom: 1px solid #ede9fe !important;
+    background: #fdf2f8 !important;
+    border-bottom: 1px solid #fce7f3 !important;
     padding: 24px 0 !important;
 }
 
@@ -331,14 +331,14 @@
     height: 44px !important;
     border-radius: 50% !important;
     background: #ffffff !important;
-    border: 1.5px solid #fecdd3 !important;
-    color: #7c3aed !important;
+    border: 1.5px solid #fbcfe8 !important;
+    color: #ec4899 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     font-size: 18px !important;
     flex-shrink: 0 !important;
-    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.12) !important;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.12) !important;
 }
 
 .trust-strip-text {
@@ -421,7 +421,7 @@
 }
 
 .footer-contact-line i {
-    color: #7c3aed !important;
+    color: #ec4899 !important;
     font-size: 15px !important;
     margin-top: 3px !important;
     width: 20px !important;
@@ -436,14 +436,14 @@
 }
 
 .footer-contact-line a:hover {
-    color: #7c3aed !important;
+    color: #ec4899 !important;
 }
 
 .footer-gst-tag {
-    background: #f5f3ff !important;
+    background: #fdf2f8 !important;
     padding: 4px 10px !important;
     border-radius: 6px !important;
-    border-left: 3px solid #7c3aed !important;
+    border-left: 3px solid #ec4899 !important;
     width: fit-content !important;
     color: #0f172a !important;
 }
@@ -457,9 +457,9 @@
     width: 38px !important;
     height: 38px !important;
     border-radius: 50% !important;
-    background: #f5f3ff !important;
-    border: 1px solid #ede9fe !important;
-    color: #7c3aed !important;
+    background: #fdf2f8 !important;
+    border: 1px solid #fce7f3 !important;
+    color: #ec4899 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -469,10 +469,10 @@
 }
 
 .social-icon-btn:hover {
-    background: #7c3aed !important;
+    background: #ec4899 !important;
     color: #ffffff !important;
     transform: translateY(-3px) !important;
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3) !important;
 }
 
 /* Nav Columns */
@@ -494,7 +494,7 @@
     left: 0 !important;
     width: 32px !important;
     height: 3px !important;
-    background: #7c3aed !important;
+    background: #ec4899 !important;
     border-radius: 9999px !important;
 }
 
@@ -524,12 +524,12 @@
 
 .footer-nav-list a i {
     font-size: 10px !important;
-    color: #7c3aed !important;
+    color: #ec4899 !important;
     transition: transform 0.2s !important;
 }
 
 .footer-nav-list a:hover {
-    color: #7c3aed !important;
+    color: #ec4899 !important;
     transform: translateX(4px) !important;
 }
 
@@ -582,14 +582,14 @@
 
 .footer-input-wrap input:focus {
     background: #ffffff !important;
-    border-color: #7c3aed !important;
-    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12) !important;
+    border-color: #ec4899 !important;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12) !important;
 }
 
 .footer-subscribe-btn {
     width: 100% !important;
     height: 44px !important;
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%) !important;
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 9999px !important;
@@ -602,14 +602,14 @@
     gap: 8px !important;
     text-transform: uppercase !important;
     letter-spacing: 0.5px !important;
-    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28) !important;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28) !important;
     transition: all 0.25s ease !important;
 }
 
 .footer-subscribe-btn:hover {
-    background: linear-gradient(135deg, #6d28d9 0%, #9f1239 100%) !important;
+    background: linear-gradient(135deg, #db2777 0%, #db2777 100%) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.38) !important;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.38) !important;
 }
 
 .footer-secure-guarantee {
@@ -676,7 +676,7 @@
 
 .payment-icon-pill i {
     font-size: 15px !important;
-    color: #7c3aed !important;
+    color: #ec4899 !important;
 }
 
 /* Mobile Bottom App Navigation Bar */
@@ -696,7 +696,7 @@
         background: rgba(255, 255, 255, 0.98) !important;
         backdrop-filter: blur(12px) !important;
         -webkit-backdrop-filter: blur(12px) !important;
-        border-top: 1px solid #fecdd3 !important;
+        border-top: 1px solid #fbcfe8 !important;
         box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
         z-index: 999999 !important;
         justify-content: space-around !important;
@@ -731,14 +731,14 @@
 
     .mobile-bar-tab.active,
     .mobile-bar-tab:hover {
-        color: #7c3aed !important;
+        color: #ec4899 !important;
     }
 
     .mobile-bar-cart-badge {
         position: absolute !important;
         top: -6px !important;
         right: -10px !important;
-        background: #7c3aed !important;
+        background: #ec4899 !important;
         color: #ffffff !important;
         font-size: 10px !important;
         font-weight: 800 !important;

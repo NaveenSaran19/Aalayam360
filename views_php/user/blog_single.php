@@ -132,8 +132,8 @@
     border-left: 4px solid #991b1b;
     padding: 15px 20px;
     margin: 25px 0;
-    background-color: #fff1f2;
-    color: #9f1239;
+    background-color: #fdf2f8;
+    color: #db2777;
     font-style: italic;
     border-radius: 0 8px 8px 0;
 }

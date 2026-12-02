@@ -59,7 +59,7 @@
                     <span style="font-weight: 600; color: #475569;">100% Authentic Elampillai Handloom &bull; Direct Loom Pricing</span>
                 </div>
                 <div>
-                    <a href="<?= base_url('contact-us') ?>" style="color: #e11d48; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                    <a href="<?= base_url('contact-us') ?>" style="color: #ec4899; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                         Need Assistance? Talk to Weavers <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i>
                     </a>
                 </div>
@@ -82,13 +82,13 @@
     color: #0f172a;
     margin: 30px 0 16px;
     letter-spacing: -0.3px;
-    border-left: 4px solid #e11d48;
+    border-left: 4px solid #ec4899;
     padding-left: 14px;
 }
 .dynamic-page-html h3 {
     font-size: 20px;
     font-weight: 700;
-    color: #e11d48;
+    color: #ec4899;
     margin: 25px 0 12px;
 }
 .dynamic-page-html p {
@@ -105,7 +105,7 @@
     line-height: 1.7;
 }
 .dynamic-page-html a {
-    color: #e11d48;
+    color: #ec4899;
     text-decoration: underline;
     font-weight: 600;
 }

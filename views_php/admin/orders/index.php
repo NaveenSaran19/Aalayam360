@@ -136,7 +136,7 @@
                             </div>
                         </td>
                         <td style="padding: 15px 10px;">
-                            <span style="background: <?= $o['status'] == 'Pending' ? '#f59e0b' : ($o['status'] == 'Completed' ? '#10b981' : ($o['status'] == 'Shipped' ? '#8b5cf6' : '#0284c7')) ?>; color: white; padding: 4px 9px; border-radius: 4px; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">
+                            <span style="background: <?= $o['status'] == 'Pending' ? '#f59e0b' : ($o['status'] == 'Completed' ? '#10b981' : ($o['status'] == 'Shipped' ? '#f472b6' : '#0284c7')) ?>; color: white; padding: 4px 9px; border-radius: 4px; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">
                                 <?= esc($o['status']) ?>
                             </span>
                         </td>

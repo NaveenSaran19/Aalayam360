@@ -9,7 +9,7 @@
             <p style="font-size: 14px; color: #64748b; margin: 0;">Create and customize website pages, about story, company policies, and SEO metadata.</p>
         </div>
         <div style="display: flex; gap: 10px;">
-            <a href="<?= base_url('admin/pages/create') ?>" class="btn btn-primary" style="background: #7c3aed; color: #fff; font-weight: 600; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none; box-shadow: 0 4px 12px rgba(124, 58, 237,0.25);">
+            <a href="<?= base_url('admin/pages/create') ?>" class="btn btn-primary" style="background: #ec4899; color: #fff; font-weight: 600; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none; box-shadow: 0 4px 12px rgba(236, 72, 153,0.25);">
                 <i class="fa-solid fa-plus"></i> Create New Page
             </a>
         </div>

@@ -3,13 +3,13 @@
    ========================================================================== */
 
 :root {
-    --primary-color: #7c3aed !important;
-    --primary-hover: #6d28d9 !important;
-    --primary-light: #f5f3ff !important;
-    --primary-glow: rgba(124, 58, 237, 0.2) !important;
+    --primary-color: #ec4899 !important;
+    --primary-hover: #db2777 !important;
+    --primary-light: #fdf2f8 !important;
+    --primary-glow: rgba(236, 72, 153, 0.2) !important;
     --sidebar-bg: #0f172a !important;
-    --sidebar-active-bg: rgba(124, 58, 237, 0.15) !important;
-    --sidebar-active-color: #8b5cf6 !important;
+    --sidebar-active-bg: rgba(236, 72, 153, 0.15) !important;
+    --sidebar-active-color: #f472b6 !important;
     --bg-main: #f8fafc !important;
     --card-bg: #ffffff !important;
     --text-primary: #0f172a !important;
@@ -40,7 +40,7 @@
 
 .submenu-item.active, .submenu-item:hover {
     color: var(--sidebar-active-color) !important;
-    background: rgba(124, 58, 237, 0.1) !important;
+    background: rgba(236, 72, 153, 0.1) !important;
 }
 
 /* Buttons */
@@ -52,14 +52,14 @@
     padding: 10px 22px !important;
     font-weight: 700 !important;
     transition: all 0.2s ease !important;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25) !important;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25) !important;
 }
 
 .btn-primary:hover, button[type="submit"]:hover:not(.btn-danger):not(.btn-secondary) {
     background: var(--primary-hover) !important;
     border-color: var(--primary-hover) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35) !important;
+    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35) !important;
 }
 
 /* Dashboard Cards */
