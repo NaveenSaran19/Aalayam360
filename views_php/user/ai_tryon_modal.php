@@ -40,13 +40,16 @@
 
                 <!-- Upload Panel -->
                 <div id="tryonPanelUpload">
-                    <label for="tryonPhotoInput" class="ai-upload-dropzone" style="display: block;">
+                    <div id="tryonDropzone" class="ai-upload-dropzone" style="position: relative; display: block; cursor: pointer;">
+                        <input type="file" id="tryonPhotoInput" accept="image/jpeg,image/png,image/webp,image/*" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 3;">
                         <i class="fa-solid fa-person-dress" style="font-size: 32px; color: #ec4899; margin-bottom: 8px; display: block;"></i>
-                        <strong style="color: #0f172a; font-size: 13.5px; display: block;">Upload a Full-Body Photograph</strong>
-                        <span style="color: #64748b; font-size: 12px;">JPG, PNG or WEBP (Max 8MB) • Front-facing works best</span>
-                        <input type="file" id="tryonPhotoInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
-                        <img id="tryonUploadPreview" class="ai-upload-preview-img" alt="Uploaded Preview">
-                    </label>
+                        <strong style="color: #0f172a; font-size: 13.5px; display: block;">Click or Drop Full-Body Photograph Here</strong>
+                        <span style="color: #64748b; font-size: 12px; display: block; margin-top: 4px;">JPG, PNG or WEBP (Max 8MB) • Front-facing works best</span>
+                        <span style="display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 9999px; background: #ec4899; color: #ffffff; font-size: 12px; font-weight: 700;">
+                            <i class="fa-solid fa-folder-open"></i> Browse Photo
+                        </span>
+                        <img id="tryonUploadPreview" class="ai-upload-preview-img" alt="Uploaded Preview" style="position: relative; z-index: 4;">
+                    </div>
                 </div>
 
                 <!-- AI Model Panel -->

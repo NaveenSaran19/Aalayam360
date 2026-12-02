@@ -78,12 +78,23 @@
             fileInput.addEventListener('change', function () {
                 var file = fileInput.files && fileInput.files[0];
                 if (!file) return;
-                var reader = new FileReader();
-                reader.onload = function (ev) {
-                    uploadPreview.src = ev.target.result;
+                if (file.size > 8 * 1024 * 1024) {
+                    setTryonStatus('error', 'Photo is larger than 8MB. Please choose a smaller image.');
+                    fileInput.value = '';
+                    return;
+                }
+                setTryonStatus('', '');
+                try {
+                    uploadPreview.src = URL.createObjectURL(file);
                     uploadPreview.style.display = 'block';
-                };
-                reader.readAsDataURL(file);
+                } catch (err) {
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        uploadPreview.src = ev.target.result;
+                        uploadPreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
             });
         }
 
