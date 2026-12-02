@@ -167,11 +167,11 @@ app.use((req, res, next) => {
     next();
 });
 
-// Admin auth guard - Seamless direct access (no login required)
+// Admin auth guard
 function requireAdmin(req, res, next) {
-    req.session.admin_logged_in = true;
-    req.session.admin_name = req.session.admin_name || 'Admin';
-    req.session.admin_email = req.session.admin_email || 'admin@selvitex.com';
+    if (!req.session || !req.session.admin_logged_in) {
+        return res.redirect('/admin/login');
+    }
     next();
 }
 
@@ -641,12 +641,28 @@ app.get('/pages/:slug', async (req, res) => {
 // ADMIN PORTAL & CRUD OPERATIONS
 // ==========================================
 
-// Admin Access (Direct access without login barrier)
-app.get(['/admin', '/admin/login'], (req, res) => {
-    req.session.admin_logged_in = true;
-    req.session.admin_name = req.session.admin_name || 'Admin';
-    req.session.admin_email = req.session.admin_email || 'admin@selvitex.com';
-    res.redirect('/admin/dashboard');
+// Admin Login Page
+app.get('/admin', (req, res) => {
+    if (req.session && req.session.admin_logged_in) {
+        return res.redirect('/admin/dashboard');
+    }
+    res.redirect('/admin/login');
+});
+
+app.get('/admin/login', async (req, res) => {
+    if (req.session && req.session.admin_logged_in) {
+        return res.redirect('/admin/dashboard');
+    }
+    try {
+        const common = await commonViewData(req);
+        res.send(renderView('admin/login', {
+            ...common,
+            businessShortName: common.settings?.short_name || common.settings?.business_name || 'Selvi Tex',
+            businessLogo: common.settings?.business_logo || ''
+        }));
+    } catch (err) {
+        res.status(500).send('Login Error: ' + err.message);
+    }
 });
 
 // Authenticate
