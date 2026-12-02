@@ -192,7 +192,19 @@ function compileAndExecute(phpCode, data, viewName = 'unknown') {
             while (i > 0 && set.has(str[i - 1])) i--;
             return str.slice(0, i);
         },
-        preg_split: (pattern, str) => String(str || '').split(/\s+/),
+        preg_split: (pattern, str) => {
+            try {
+                if (typeof pattern === 'string' && pattern.startsWith('/')) {
+                    const lastSlash = pattern.lastIndexOf('/');
+                    const p = pattern.slice(1, lastSlash);
+                    const flags = pattern.slice(lastSlash + 1);
+                    return String(str || '').split(new RegExp(p, flags));
+                }
+                return String(str || '').split(new RegExp(pattern));
+            } catch {
+                return String(str || '').split(/\r?\n/);
+            }
+        },
         usort: (arr, fn) => { if (Array.isArray(arr)) arr.sort(fn); return true; },
         array_filter: (arr, fn) => {
             if (Array.isArray(arr)) return fn ? arr.filter(fn) : arr.filter(Boolean);
