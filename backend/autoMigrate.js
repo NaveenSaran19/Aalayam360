@@ -158,7 +158,7 @@ async function autoMigrate() {
             console.warn('[AutoMigrate] Some tables still missing after migration:', stillMissing.join(', '));
         }
     } catch (err) {
-        console.error('[AutoMigrate] Auto-migration error:', err.message);
+        console.error('[AutoMigrate] Auto-migration error:', err.message || err.code || String(err));
         try {
             await dbPromise.query('SET FOREIGN_KEY_CHECKS = 1');
         } catch {}
