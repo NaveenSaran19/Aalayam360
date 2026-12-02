@@ -57,25 +57,83 @@ function getCartSummary(req, settings) {
         totalItems += qty;
     }
 
-    const freeShippingThreshold = Number(settings.free_shipping_threshold) || 999;
-    const standardShippingFee = Number(settings.shipping_fee) || 60;
-    const shippingFee = (subtotal >= freeShippingThreshold || subtotal === 0) ? 0 : standardShippingFee;
+    const freeShippingThreshold = Number(settings.free_shipping_threshold) || 1000;
+    const standardShippingFee = Number(settings.standard_shipping_charge ?? settings.shipping_fee) || 60;
+    const isFreeShipping = subtotal >= freeShippingThreshold && subtotal > 0;
+    const shippingFee = (isFreeShipping || subtotal === 0) ? 0 : standardShippingFee;
 
     const enableGst = settings.enable_gst === '1';
     const taxRate = Number(settings.default_gst_rate) || 5;
     const tax = enableGst ? Math.round((subtotal * (taxRate / 100)) * 100) / 100 : 0;
     const total = subtotal + shippingFee + tax;
 
+    const rzpKey = (settings.razorpay_env === 'live') ? (settings.razorpay_live_key_id || settings.razorpay_key_id || '') : (settings.razorpay_test_key_id || settings.razorpay_key_id || '');
+
     return {
         items,
         totalItems,
+        cart_count: totalItems,
         subtotal,
         shippingFee,
+        shipping_fee: shippingFee,
+        is_free_shipping: isFreeShipping,
         tax,
         total,
         freeShippingThreshold,
+        free_shipping_threshold: freeShippingThreshold,
+        razorpay_key_id: rzpKey,
+        business_name: settings.business_name || 'Selvi Tex',
         settings
     };
+}
+
+// Helper to add a product/variant to session cart
+async function addProductToCart(req, { productId, variantId = null, quantity = 1, size = '', replaceExisting = false }) {
+    const product = await models.getProductBySlugOrId(productId);
+    if (!product) return null;
+
+    const qty = Math.max(1, parseInt(quantity, 10) || 1);
+    const cleanSize = String(size || '').trim();
+    const cartKey = `item_${product.id}_${variantId || '0'}_${cleanSize}`;
+
+    let price = Number(product.price) || 0;
+    let origPrice = Number(product.original_price) || 0;
+    let variantName = cleanSize || null;
+    let imageUrl = product.image_url || '/assets/images/placeholder.jpg';
+
+    if (variantId && product.variants) {
+        const v = product.variants.find(item => String(item.id) === String(variantId));
+        if (v) {
+            if (v.sale_price) price = Number(v.sale_price);
+            if (v.original_price) origPrice = Number(v.original_price);
+            variantName = (v.color_name || '') + (cleanSize ? ` (${cleanSize})` : '');
+        }
+    }
+
+    if (imageUrl && !imageUrl.startsWith('http') && !imageUrl.startsWith('/')) {
+        imageUrl = '/' + imageUrl;
+    }
+
+    if (!req.session.cart) req.session.cart = {};
+    if (req.session.cart[cartKey] && !replaceExisting) {
+        req.session.cart[cartKey].quantity += qty;
+    } else {
+        req.session.cart[cartKey] = {
+            key: cartKey,
+            product_id: product.id,
+            product_name: product.name,
+            product_slug: product.slug,
+            variant_id: variantId || null,
+            variant_name: variantName,
+            size: cleanSize || null,
+            price: price,
+            original_price: origPrice,
+            quantity: qty,
+            image_url: imageUrl
+        };
+    }
+
+    return req.session.cart[cartKey];
 }
 
 // Global middleware to provide common view data
@@ -337,48 +395,21 @@ app.get('/cart/count', (req, res) => {
 app.post('/cart/add', async (req, res) => {
     try {
         const { product_id, variant_id, quantity, size } = req.body;
-        const product = await models.getProductBySlugOrId(product_id);
-        if (!product) return res.status(404).json({ status: 'error', message: 'Product not found' });
-
-        const qty = Math.max(1, parseInt(quantity, 10) || 1);
-        const cartKey = `item_${product.id}_${variant_id || '0'}_${size || ''}`;
-
-        let price = Number(product.price) || 0;
-        let variantName = size || null;
-        let imageUrl = product.image_url || '/assets/images/placeholder.jpg';
-
-        if (variant_id && product.variants) {
-            const v = product.variants.find(item => String(item.id) === String(variant_id));
-            if (v) {
-                if (v.sale_price) price = Number(v.sale_price);
-                variantName = (v.color_name || '') + (size ? ` (${size})` : '');
-            }
-        }
-
-        if (!req.session.cart) req.session.cart = {};
-        if (req.session.cart[cartKey]) {
-            req.session.cart[cartKey].quantity += qty;
-        } else {
-            req.session.cart[cartKey] = {
-                key: cartKey,
-                product_id: product.id,
-                product_name: product.name,
-                product_slug: product.slug,
-                variant_id: variant_id || null,
-                variant_name: variantName,
-                size: size || null,
-                price: price,
-                original_price: Number(product.original_price) || 0,
-                quantity: qty,
-                image_url: imageUrl
-            };
-        }
+        const added = await addProductToCart(req, {
+            productId: product_id,
+            variantId: variant_id,
+            quantity,
+            size
+        });
+        if (!added) return res.status(404).json({ status: 'error', message: 'Product not found' });
 
         const settings = await models.getSettings();
+        const summary = getCartSummary(req, settings);
         res.json({
             status: 'success',
             message: 'Added to cart successfully',
-            summary: getCartSummary(req, settings)
+            ...summary,
+            summary
         });
     } catch (err) {
         res.status(500).json({ status: 'error', message: err.message });
@@ -396,7 +427,8 @@ app.post('/cart/update', async (req, res) => {
         }
     }
     const settings = await models.getSettings();
-    res.json({ status: 'success', summary: getCartSummary(req, settings) });
+    const summary = getCartSummary(req, settings);
+    res.json({ status: 'success', ...summary, summary });
 });
 
 app.post('/cart/remove', async (req, res) => {
@@ -405,7 +437,8 @@ app.post('/cart/remove', async (req, res) => {
         delete req.session.cart[key];
     }
     const settings = await models.getSettings();
-    res.json({ status: 'success', summary: getCartSummary(req, settings) });
+    const summary = getCartSummary(req, settings);
+    res.json({ status: 'success', ...summary, summary });
 });
 
 app.all('/buy-now', async (req, res) => {
@@ -415,25 +448,7 @@ app.all('/buy-now', async (req, res) => {
     const size = req.body.size || req.query.size || '';
 
     if (productId) {
-        const product = await models.getProductBySlugOrId(productId);
-        if (product) {
-            const cartKey = `item_${product.id}_${variantId || '0'}_${size}`;
-            let price = Number(product.price) || 0;
-            if (!req.session.cart) req.session.cart = {};
-            req.session.cart[cartKey] = {
-                key: cartKey,
-                product_id: product.id,
-                product_name: product.name,
-                product_slug: product.slug,
-                variant_id: variantId || null,
-                variant_name: size || null,
-                size: size || null,
-                price: price,
-                original_price: Number(product.original_price) || 0,
-                quantity: qty,
-                image_url: product.image_url || '/assets/images/placeholder.jpg'
-            };
-        }
+        await addProductToCart(req, { productId, variantId, quantity: qty, size, replaceExisting: true });
     }
     res.redirect('/checkout?buy_now=1');
 });
@@ -441,6 +456,16 @@ app.all('/buy-now', async (req, res) => {
 // Checkout Page
 app.get('/checkout', async (req, res) => {
     try {
+        if (req.query.product_id) {
+            await addProductToCart(req, {
+                productId: req.query.product_id,
+                variantId: req.query.variant_id || null,
+                quantity: req.query.quantity || 1,
+                size: req.query.size || '',
+                replaceExisting: true
+            });
+        }
+
         const common = await commonViewData(req);
         const summary = getCartSummary(req, common.settings);
         if (summary.items.length === 0) {

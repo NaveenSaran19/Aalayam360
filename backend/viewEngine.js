@@ -216,6 +216,12 @@ function compileAndExecute(phpCode, data, viewName = 'unknown') {
         },
         isset: (v) => v !== undefined && v !== null,
         array_unique: (a) => Array.from(new Set(a || [])),
+        __iter: (val) => {
+            if (!val) return [];
+            if (Array.isArray(val)) return val;
+            if (typeof val === 'object') return Object.values(val);
+            return [];
+        },
         newModel: (modelName) => {
             const settings = data.settings || {};
             const categories = data.categories || [];
@@ -590,7 +596,7 @@ function transformPhpStmt(stmt) {
     s = s.replace(/\bforeach\s*\((.*?)\s+as\s+&?(\$[a-zA-Z0-9_]+)\s*=>\s*&?(\$[a-zA-Z0-9_]+)\)\s*[:{]/g, 
         'for (const [$2, $3] of Object.entries(($1) || {})) {');
     s = s.replace(/\bforeach\s*\((.*?)\s+as\s+&?(\$[a-zA-Z0-9_]+)\)\s*[:{]/g, 
-        'for (const $2 of (($1) || [])) {');
+        'for (const $2 of __iter($1)) {');
     s = s.replace(/\bendforeach\s*;/g, '}');
     s = s.replace(/\bunset\s*\((.*?)\)\s*;/g, '');
 

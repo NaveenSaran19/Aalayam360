@@ -2757,8 +2757,11 @@
             if (data.status === 'success') {
                 var badges = document.querySelectorAll('.cart-count-badge, .header-cart-badge, .cart-badge');
                 badges.forEach(function(b) {
-                    b.innerText = data.summary?.totalItems || (parseInt(b.innerText || '0') + 1);
+                    b.innerText = data.cart_count || data.summary?.totalItems || (parseInt(b.innerText || '0') + 1);
                 });
+                if (typeof openCartDrawer === 'function') {
+                    openCartDrawer(null, data);
+                }
                 if (btn) {
                     btn.innerHTML = '<i class="fa-solid fa-check"></i> Added!';
                     btn.style.background = '#059669';
@@ -2768,6 +2771,9 @@
                         btn.disabled = false;
                     }, 2000);
                 }
+            } else if (btn) {
+                btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Add to Cart';
+                btn.disabled = false;
             }
         } catch (err) {
             console.error('Add to cart error:', err);
