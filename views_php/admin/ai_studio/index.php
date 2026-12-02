@@ -36,13 +36,14 @@
         <div>
             <label class="form-label" style="font-size: 12px; font-weight: 700;">AI Provider</label>
             <select name="ai_studio_provider" class="premium-input">
-                <option value="fal_fashn" <?= ($settings['ai_studio_provider'] ?? 'fal_fashn') === 'fal_fashn' ? 'selected' : '' ?>>Fal.ai (FASHN v1.6)</option>
+                <option value="hf_idm_vton" <?= ($settings['ai_studio_provider'] ?? 'hf_idm_vton') === 'hf_idm_vton' ? 'selected' : '' ?>>Free — Hugging Face IDM-VTON (No Key Needed)</option>
+                <option value="fal_fashn" <?= ($settings['ai_studio_provider'] ?? '') === 'fal_fashn' ? 'selected' : '' ?>>Fal.ai (FASHN v1.6)</option>
                 <option value="replicate_idm_vton" <?= ($settings['ai_studio_provider'] ?? '') === 'replicate_idm_vton' ? 'selected' : '' ?>>Replicate (IDM-VTON)</option>
             </select>
         </div>
         <div>
-            <label class="form-label" style="font-size: 12px; font-weight: 700;">API Key (FAL_KEY or REPLICATE_API_TOKEN)</label>
-            <input type="password" name="ai_studio_api_key" class="premium-input" value="<?= esc($settings['ai_studio_api_key'] ?? '') ?>" placeholder="Paste your Fal.ai or Replicate API key...">
+            <label class="form-label" style="font-size: 12px; font-weight: 700;">API Key (Optional for Free Hugging Face, or FAL_KEY / REPLICATE_API_TOKEN)</label>
+            <input type="password" name="ai_studio_api_key" class="premium-input" value="<?= esc($settings['ai_studio_api_key'] ?? '') ?>" placeholder="Optional for Free tier (or paste hf_... / FAL_KEY / r8_...)">
         </div>
         <button type="submit" class="btn-premium" style="height: 44px; padding: 0 22px;">
             <i class="fa-solid fa-floppy-disk"></i> Save Key

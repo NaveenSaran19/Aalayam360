@@ -225,14 +225,118 @@ async function callReplicateIdmVton({ apiKey, personImage, garmentImage, product
     throw new Error('AI generation timed out. Please try again.');
 }
 
+async function uploadToGradio(spaceBase, imageUrl, hfToken) {
+    let buffer;
+    let filename = 'image.jpg';
+    let mimeType = 'image/jpeg';
+
+    if (/^https?:\/\//i.test(imageUrl)) {
+        const res = await fetch(imageUrl);
+        if (!res.ok) throw new Error(`Failed to fetch image for AI upload (HTTP ${res.status})`);
+        buffer = Buffer.from(await res.arrayBuffer());
+        mimeType = res.headers.get('content-type') || 'image/jpeg';
+    } else {
+        const cleanRel = String(imageUrl).replace(/^\/+/, '');
+        const localPath = path.join(__dirname, '../public', cleanRel);
+        if (!fs.existsSync(localPath)) throw new Error('Local image file not found: ' + cleanRel);
+        buffer = fs.readFileSync(localPath);
+        filename = path.basename(localPath);
+        const ext = path.extname(localPath).toLowerCase().replace('.', '');
+        mimeType = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
+    }
+
+    const fd = new FormData();
+    fd.append('files', new Blob([buffer], { type: mimeType }), filename);
+
+    const headers = {};
+    if (hfToken) headers['Authorization'] = `Bearer ${hfToken}`;
+
+    const upRes = await fetch(`${spaceBase}/upload`, { method: 'POST', headers, body: fd });
+    if (!upRes.ok) throw new Error(`Hugging Face upload failed (HTTP ${upRes.status})`);
+    const paths = await upRes.json();
+    if (!Array.isArray(paths) || !paths[0]) throw new Error('Hugging Face upload returned empty path.');
+    return paths[0];
+}
+
+async function callHuggingFaceIdmVton({ apiKey, personImageUrl, garmentImageUrl, productName }) {
+    const spaceBase = 'https://yisol-idm-vton.hf.space';
+    const hfToken = (apiKey && apiKey.startsWith('hf_')) ? apiKey : '';
+
+    const [personPath, garmentPath] = await Promise.all([
+        uploadToGradio(spaceBase, personImageUrl, hfToken),
+        uploadToGradio(spaceBase, garmentImageUrl, hfToken)
+    ]);
+
+    const headers = { 'Content-Type': 'application/json' };
+    if (hfToken) headers['Authorization'] = `Bearer ${hfToken}`;
+
+    const callRes = await fetch(`${spaceBase}/call/tryon`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+            data: [
+                { background: { path: personPath, meta: { _type: 'gradio.FileData' } }, layers: [], composite: null },
+                { path: garmentPath, meta: { _type: 'gradio.FileData' } },
+                `Traditional Indian saree (${productName || 'silk saree'}), preserving original colors, zari borders, pallu patterns`,
+                true,
+                false,
+                30,
+                42
+            ]
+        })
+    });
+
+    const callJson = await callRes.json();
+    if (!callRes.ok || !callJson.event_id) {
+        throw new Error(callJson.detail || callJson.message || 'Free Hugging Face AI queue is busy. Please try again in a moment.');
+    }
+
+    const sseRes = await fetch(`${spaceBase}/call/tryon/${callJson.event_id}`, { headers });
+    if (!sseRes.ok) {
+        throw new Error(`Hugging Face AI stream failed (HTTP ${sseRes.status})`);
+    }
+
+    const sseText = await sseRes.text();
+    const lines = sseText.split(/\r?\n/);
+    let currentEvent = '';
+    for (const line of lines) {
+        if (line.startsWith('event:')) {
+            currentEvent = line.slice(6).trim();
+        } else if (line.startsWith('data:')) {
+            const payloadStr = line.slice(5).trim();
+            if (currentEvent === 'error') {
+                throw new Error('Free Hugging Face GPU quota/queue error: ' + (payloadStr || 'Please retry shortly or add a free Hugging Face token (hf_...).'));
+            }
+            if (currentEvent === 'complete') {
+                const arr = JSON.parse(payloadStr);
+                const out = arr && arr[0];
+                if (out && out.url) return out.url;
+                if (out && out.path) return `${spaceBase}/file=${out.path}`;
+                throw new Error('Hugging Face AI completed without returning an image.');
+            }
+        }
+    }
+    throw new Error('Free Hugging Face AI did not return a completed image. Please retry.');
+}
+
 async function runVirtualTryOn({ settings, personImageUrl, garmentImageUrl, productName }) {
-    const provider = settings.ai_studio_provider || (process.env.FAL_KEY ? 'fal_fashn' : 'replicate_idm_vton');
+    const provider = settings.ai_studio_provider || 'hf_idm_vton';
     const apiKey = (settings.ai_studio_api_key || '').trim()
-        || (provider === 'fal_fashn' ? (process.env.FAL_KEY || '') : (process.env.REPLICATE_API_TOKEN || ''));
+        || (provider === 'fal_fashn' ? (process.env.FAL_KEY || '') : (provider === 'replicate_idm_vton' ? (process.env.REPLICATE_API_TOKEN || '') : (process.env.HF_TOKEN || '')));
+
+    if (provider === 'hf_idm_vton') {
+        const remoteResultUrl = await callHuggingFaceIdmVton({
+            apiKey,
+            personImageUrl,
+            garmentImageUrl,
+            productName
+        });
+        return { provider, remoteResultUrl };
+    }
 
     if (!apiKey) {
         throw new Error(
-            'AI Virtual Try-On API key is not configured. Please add your Fal.ai (FAL_KEY) or Replicate (REPLICATE_API_TOKEN) key in Admin → AI Saree Studio → AI Provider Settings.'
+            'API key is not configured for this provider. Switch to "Free — Hugging Face IDM-VTON" (no key needed) or paste your API key in Admin → AI Saree Studio.'
         );
     }
 
@@ -293,7 +397,7 @@ function registerAiStudioRoutes(app, { requireAdmin, models, renderView, commonV
         try {
             const { ai_studio_provider, ai_studio_api_key } = req.body;
             const pairs = [
-                ['ai_studio_provider', ai_studio_provider || 'fal_fashn'],
+                ['ai_studio_provider', ai_studio_provider || 'hf_idm_vton'],
                 ['ai_studio_api_key', (ai_studio_api_key || '').trim()]
             ];
             for (const [k, v] of pairs) {
