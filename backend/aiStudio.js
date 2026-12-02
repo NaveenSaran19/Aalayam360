@@ -354,7 +354,7 @@ async function callGeminiVirtualTryOn({ apiKey, personImageUrl, garmentImageUrl,
 
     const prompt = `Generate a photorealistic full-body studio photograph of the person in the first image wearing the exact Indian saree shown in the second image (${productName || 'silk saree'}). Preserve the person's face, skin tone, hair, and pose, and strictly preserve the saree's exact original colors, zari border, pallu design, and woven patterns.`;
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
