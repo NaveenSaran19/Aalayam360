@@ -25,7 +25,7 @@
 
     <style>
         :root {
-            --brand-primary: #e11d48;
+            --brand-primary: #7c3aed;
             --brand-gold: #c59b27;
             --text-dark: #1e293b;
             --text-muted: #64748b;
@@ -166,7 +166,7 @@
             font-size: 15px;
             font-weight: 700;
             color: var(--brand-primary);
-            background: #fdf2f4;
+            background: #f5f3ff;
             padding: 4px 10px;
             border-radius: 4px;
             display: inline-block;
@@ -410,7 +410,7 @@
             }
 
             .invoice-number {
-                background: #fdf2f4 !important;
+                background: #f5f3ff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }

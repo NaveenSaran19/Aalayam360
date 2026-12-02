@@ -587,9 +587,6 @@
             <a href="<?= base_url('contact-us') ?>" class="top-contact-pill">
                 <i class="fa-regular fa-envelope"></i> CONTACT US
             </a>
-            <div class="top-announcement-ticker">
-                <span>Free Express Shipping across India &bull; Pure Silk &amp; Authentic Elampillai Handlooms</span>
-            </div>
             <div class="top-right-meta">
                 <?php if(!empty($headerPhone)): ?>
                     <a href="tel:<?= preg_replace('/[^0-9+]/', '', $headerPhone) ?>" class="top-meta-link">
@@ -887,20 +884,22 @@
         $rawAnnouncement = $announcementSetting && !empty($announcementSetting['value']) ? $announcementSetting['value'] : $defaultAnnouncement;
     ?>
     <?php if($announcementEnabled && !empty($rawAnnouncement)): ?>
-    <div class="announcement-bar" style="background-color: <?= esc($announcementBgColor) ?>; color: <?= esc($announcementTextColor) ?>;">
-        <div class="marquee" style="font-size: <?= esc($announcementFontSize) ?>; font-weight: <?= $announcementBold ? '700' : '500' ?>; color: <?= esc($announcementTextColor) ?>;">
-            <span>
+    <div class="announcement-bar">
+        <div class="marquee" style="font-size: <?= esc($announcementFontSize) ?>; font-weight: <?= $announcementBold ? '700' : '500' ?>;">
+            <span class="marquee-chunk">
                 <?php 
                     $parts = preg_split('/(\s{3,}|\s*•\s*|\s*\|\s*)/', $rawAnnouncement);
                     $parts = array_filter(array_map('trim', $parts));
                     if(empty($parts)) $parts = [$rawAnnouncement];
                     $formattedTicker = [];
                     foreach($parts as $part) {
-                        $formattedTicker[] = '<i class="fa-solid fa-star" style="color: #ffd700; margin-right: 6px; font-size: 11px;"></i> ' . esc($part);
+                        $formattedTicker[] = '<i class="fa-solid fa-star" style="color: #fde047; margin-right: 6px; font-size: 11px;"></i> ' . esc($part);
                     }
-                    echo implode(' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ', $formattedTicker) . ' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ' . implode(' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ', $formattedTicker);
+                    $singlePass = implode(' &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp; ', $formattedTicker) . ' &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp; ';
+                    echo $singlePass;
                 ?>
             </span>
+            <span class="marquee-chunk" aria-hidden="true"><?= $singlePass ?></span>
         </div>
     </div>
     <?php endif; ?>

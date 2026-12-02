@@ -1845,3 +1845,43 @@ header.main-header,
         padding: 28px 20px !important;
     }
 }
+
+
+/* ==========================================================================
+   SINGLE SEAMLESS HEADER MARQUEE (Royal Purple Theme)
+   ========================================================================== */
+.announcement-bar {
+    background: linear-gradient(90deg, #4c1d95 0%, #6d28d9 50%, #4c1d95 100%) !important;
+    color: #ffffff !important;
+    padding: 8px 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    border-bottom: 1px solid #ddd6fe !important;
+    position: relative !important;
+}
+
+.announcement-bar .marquee {
+    display: flex !important;
+    align-items: center !important;
+    width: max-content !important;
+    padding-left: 0 !important;
+    color: #ffffff !important;
+    white-space: nowrap !important;
+    animation: marquee-seamless 32s linear infinite !important;
+    will-change: transform !important;
+}
+
+.announcement-bar:hover .marquee {
+    animation-play-state: paused !important;
+}
+
+.announcement-bar .marquee-chunk {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    color: #ffffff !important;
+}
+
+@keyframes marquee-seamless {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
