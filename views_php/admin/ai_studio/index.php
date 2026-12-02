@@ -36,7 +36,8 @@
         <div>
             <label class="form-label" style="font-size: 12px; font-weight: 700;">AI Provider</label>
             <select name="ai_studio_provider" class="premium-input">
-                <option value="hf_idm_vton" <?= ($settings['ai_studio_provider'] ?? 'hf_idm_vton') === 'hf_idm_vton' ? 'selected' : '' ?>>Free — Hugging Face IDM-VTON (No Key Needed)</option>
+                <option value="hf_idm_vton" <?= ($settings['ai_studio_provider'] ?? 'hf_idm_vton') === 'hf_idm_vton' ? 'selected' : '' ?>>Free — Hugging Face IDM-VTON (Free hf_... Token)</option>
+                <option value="gemini_image" <?= ($settings['ai_studio_provider'] ?? '') === 'gemini_image' ? 'selected' : '' ?>>Free — Google Gemini AI (Free AIza... Key)</option>
                 <option value="fal_fashn" <?= ($settings['ai_studio_provider'] ?? '') === 'fal_fashn' ? 'selected' : '' ?>>Fal.ai (FASHN v1.6)</option>
                 <option value="replicate_idm_vton" <?= ($settings['ai_studio_provider'] ?? '') === 'replicate_idm_vton' ? 'selected' : '' ?>>Replicate (IDM-VTON)</option>
             </select>

@@ -108,6 +108,16 @@ function toImageDataUriOrUrl(imageUrl) {
 }
 
 async function saveRemoteImageLocally(remoteUrl, targetDir, prefix = 'ai-saree') {
+    if (String(remoteUrl || '').startsWith('data:')) {
+        const m = remoteUrl.match(/^data:([^;]+);base64,(.+)$/);
+        if (!m) throw new Error('Invalid base64 image returned by AI.');
+        const mime = m[1];
+        const buf = Buffer.from(m[2], 'base64');
+        const ext = mime.includes('jpeg') || mime.includes('jpg') ? '.jpg' : (mime.includes('webp') ? '.webp' : '.png');
+        const filename = `${prefix}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`;
+        fs.writeFileSync(path.join(targetDir, filename), buf);
+        return filename;
+    }
     const resp = await fetch(remoteUrl);
     if (!resp.ok) {
         throw new Error(`Failed to download generated image (HTTP ${resp.status})`);
@@ -305,7 +315,8 @@ async function callHuggingFaceIdmVton({ apiKey, personImageUrl, garmentImageUrl,
         } else if (line.startsWith('data:')) {
             const payloadStr = line.slice(5).trim();
             if (currentEvent === 'error') {
-                throw new Error('Free Hugging Face GPU quota/queue error: ' + (payloadStr || 'Please retry shortly or add a free Hugging Face token (hf_...).'));
+                const detail = (payloadStr && payloadStr !== 'null') ? payloadStr : 'Anonymous ZeroGPU quota is full. Please paste a free Hugging Face token (hf_...) from https://huggingface.co/settings/tokens in Admin → AI Saree Studio → API Key (or switch to Free Google Gemini).';
+                throw new Error('Hugging Face AI notice: ' + detail);
             }
             if (currentEvent === 'complete') {
                 const arr = JSON.parse(payloadStr);
@@ -319,10 +330,58 @@ async function callHuggingFaceIdmVton({ apiKey, personImageUrl, garmentImageUrl,
     throw new Error('Free Hugging Face AI did not return a completed image. Please retry.');
 }
 
+async function callGeminiVirtualTryOn({ apiKey, personImageUrl, garmentImageUrl, productName }) {
+    async function toInlinePart(imgUrl) {
+        if (/^https?:\/\//i.test(imgUrl)) {
+            const r = await fetch(imgUrl);
+            if (!r.ok) throw new Error('Failed to load image for Gemini AI');
+            const mime = r.headers.get('content-type') || 'image/jpeg';
+            const b64 = Buffer.from(await r.arrayBuffer()).toString('base64');
+            return { inlineData: { mimeType: mime, data: b64 } };
+        }
+        const cleanRel = String(imgUrl).replace(/^\/+/, '');
+        const localPath = path.join(__dirname, '../public', cleanRel);
+        if (!fs.existsSync(localPath)) throw new Error('Image not found: ' + cleanRel);
+        const ext = path.extname(localPath).toLowerCase().replace('.', '');
+        const mime = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : 'image/jpeg');
+        return { inlineData: { mimeType: mime, data: fs.readFileSync(localPath).toString('base64') } };
+    }
+
+    const [personPart, garmentPart] = await Promise.all([
+        toInlinePart(personImageUrl),
+        toInlinePart(garmentImageUrl)
+    ]);
+
+    const prompt = `Generate a photorealistic full-body studio photograph of the person in the first image wearing the exact Indian saree shown in the second image (${productName || 'silk saree'}). Preserve the person's face, skin tone, hair, and pose, and strictly preserve the saree's exact original colors, zari border, pallu design, and woven patterns.`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, personPart, garmentPart] }],
+            generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+        })
+    });
+    const json = await res.json();
+    if (!res.ok) {
+        throw new Error(json.error?.message || `Gemini API error (${res.status})`);
+    }
+    const parts = json.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+    if (!imgPart) {
+        throw new Error('Gemini did not return an image. Please try another photo or model.');
+    }
+    const mime = imgPart.inlineData.mimeType || 'image/png';
+    return `data:${mime};base64,${imgPart.inlineData.data}`;
+}
+
 async function runVirtualTryOn({ settings, personImageUrl, garmentImageUrl, productName }) {
     const provider = settings.ai_studio_provider || 'hf_idm_vton';
     const apiKey = (settings.ai_studio_api_key || '').trim()
-        || (provider === 'fal_fashn' ? (process.env.FAL_KEY || '') : (provider === 'replicate_idm_vton' ? (process.env.REPLICATE_API_TOKEN || '') : (process.env.HF_TOKEN || '')));
+        || (provider === 'fal_fashn' ? (process.env.FAL_KEY || '')
+            : (provider === 'replicate_idm_vton' ? (process.env.REPLICATE_API_TOKEN || '')
+                : (provider === 'gemini_image' ? (process.env.GEMINI_API_KEY || '') : (process.env.HF_TOKEN || ''))));
 
     if (provider === 'hf_idm_vton') {
         const remoteResultUrl = await callHuggingFaceIdmVton({
@@ -336,8 +395,18 @@ async function runVirtualTryOn({ settings, personImageUrl, garmentImageUrl, prod
 
     if (!apiKey) {
         throw new Error(
-            'API key is not configured for this provider. Switch to "Free — Hugging Face IDM-VTON" (no key needed) or paste your API key in Admin → AI Saree Studio.'
+            'API key is not configured for this provider. Please paste your API key in Admin → AI Saree Studio.'
         );
+    }
+
+    if (provider === 'gemini_image') {
+        const remoteResultUrl = await callGeminiVirtualTryOn({
+            apiKey,
+            personImageUrl,
+            garmentImageUrl,
+            productName
+        });
+        return { provider, remoteResultUrl };
     }
 
     const personInput = toImageDataUriOrUrl(personImageUrl);
