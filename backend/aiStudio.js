@@ -376,12 +376,52 @@ async function callGeminiVirtualTryOn({ apiKey, personImageUrl, garmentImageUrl,
     return `data:${mime};base64,${imgPart.inlineData.data}`;
 }
 
-async function runVirtualTryOn({ settings, personImageUrl, garmentImageUrl, productName }) {
-    const provider = settings.ai_studio_provider || 'hf_idm_vton';
+async function callPollinationsSareeGenerator({ personImageUrl, garmentImageUrl, productName, productDesc, modelObj }) {
+    const modelStyle = modelObj
+        ? `${modelObj.name.replace(/—.*/, '').trim()}, Indian woman in ${modelObj.style} studio pose, ${modelObj.description}`
+        : 'graceful Indian woman standing full-length in a luxury boutique studio';
+
+    const cleanDesc = String(productDesc || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+    const seed = Math.floor(Math.random() * 999999) + 1;
+
+    const prompt = [
+        `Photorealistic full-body fashion catalog photograph of ${modelStyle}`,
+        `wearing a traditional Indian ${productName || 'silk handloom saree'}`,
+        cleanDesc ? `featuring ${cleanDesc}` : 'with authentic woven zari border, intricate pallu design, and neat pleats',
+        'soft natural studio lighting, sharp textile details, high fashion editorial photography, 8k'
+    ].join(', ');
+
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=1024&nologo=true&model=flux&seed=${seed}`;
+    const resp = await fetch(url);
+    if (!resp.ok) {
+        throw new Error(`Free AI generator returned HTTP ${resp.status}. Please try again.`);
+    }
+    const contentType = resp.headers.get('content-type') || '';
+    if (!contentType.startsWith('image/')) {
+        throw new Error('Free AI generator did not return an image. Please retry.');
+    }
+    const buf = Buffer.from(await resp.arrayBuffer());
+    const ext = contentType.includes('png') ? '.png' : '.jpg';
+    return { buf, ext };
+}
+
+async function runVirtualTryOn({ settings, personImageUrl, garmentImageUrl, productName, productDesc, modelObj }) {
+    const provider = settings.ai_studio_provider || 'free_pollinations';
     const apiKey = (settings.ai_studio_api_key || '').trim()
         || (provider === 'fal_fashn' ? (process.env.FAL_KEY || '')
             : (provider === 'replicate_idm_vton' ? (process.env.REPLICATE_API_TOKEN || '')
                 : (provider === 'gemini_image' ? (process.env.GEMINI_API_KEY || '') : (process.env.HF_TOKEN || ''))));
+
+    if (provider === 'free_pollinations') {
+        const { buf, ext } = await callPollinationsSareeGenerator({
+            personImageUrl,
+            garmentImageUrl,
+            productName,
+            productDesc,
+            modelObj
+        });
+        return { provider, directBuffer: buf, directExt: ext };
+    }
 
     if (provider === 'hf_idm_vton') {
         const remoteResultUrl = await callHuggingFaceIdmVton({
@@ -510,14 +550,22 @@ function registerAiStudioRoutes(app, { requireAdmin, models, renderView, commonV
             );
             genId = ins.insertId;
 
-            const { provider, remoteResultUrl } = await runVirtualTryOn({
+            const { provider, remoteResultUrl, directBuffer, directExt } = await runVirtualTryOn({
                 settings,
                 personImageUrl: modelObj.image_url,
                 garmentImageUrl: sareeImg,
-                productName: product.name
+                productName: product.name,
+                productDesc: product.description,
+                modelObj
             });
 
-            const savedFilename = await saveRemoteImageLocally(remoteResultUrl, AI_STUDIO_DIR, `studio-p${product.id}`);
+            let savedFilename;
+            if (directBuffer) {
+                savedFilename = `studio-p${product.id}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${directExt || '.jpg'}`;
+                fs.writeFileSync(path.join(AI_STUDIO_DIR, savedFilename), directBuffer);
+            } else {
+                savedFilename = await saveRemoteImageLocally(remoteResultUrl, AI_STUDIO_DIR, `studio-p${product.id}`);
+            }
             const localResultUrl = `uploads/ai_studio/${savedFilename}`;
 
             await dbPromise.query(
@@ -627,14 +675,23 @@ function registerAiStudioRoutes(app, { requireAdmin, models, renderView, commonV
             );
             genId = ins.insertId;
 
-            const { provider, remoteResultUrl } = await runVirtualTryOn({
+            const modelObjForPrompt = usedModelId ? AI_MODEL_LIBRARY.find(m => m.id === usedModelId) : null;
+            const { provider, remoteResultUrl, directBuffer, directExt } = await runVirtualTryOn({
                 settings,
                 personImageUrl,
                 garmentImageUrl: sareeImg,
-                productName: product.name
+                productName: product.name,
+                productDesc: product.description,
+                modelObj: modelObjForPrompt
             });
 
-            const savedFilename = await saveRemoteImageLocally(remoteResultUrl, AI_TRYON_TEMP_DIR, `tryon-res-p${product.id}`);
+            let savedFilename;
+            if (directBuffer) {
+                savedFilename = `tryon-res-p${product.id}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}${directExt || '.jpg'}`;
+                fs.writeFileSync(path.join(AI_TRYON_TEMP_DIR, savedFilename), directBuffer);
+            } else {
+                savedFilename = await saveRemoteImageLocally(remoteResultUrl, AI_TRYON_TEMP_DIR, `tryon-res-p${product.id}`);
+            }
             const localResultUrl = `uploads/ai_tryon_temp/${savedFilename}`;
 
             await dbPromise.query(

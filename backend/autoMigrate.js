@@ -118,6 +118,7 @@ async function autoMigrate() {
                     }
                     console.log('[AutoMigrate] Updated branding, mobile (9087590967), and address (Salem, Tamil Nadu) to Aalayam360.');
                 }
+                await dbPromise.query("INSERT INTO settings (`key`, `value`) VALUES ('ai_studio_provider', 'free_pollinations') ON DUPLICATE KEY UPDATE `value` = IF(`value` IN ('', 'hf_idm_vton', 'gemini_image'), 'free_pollinations', `value`)");
             } catch (brandErr) {
                 console.warn('[AutoMigrate] Branding sync warning:', brandErr.message);
             }
