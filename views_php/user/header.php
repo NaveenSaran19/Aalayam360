@@ -8,14 +8,14 @@
         $seoSetting = $settingsModel->where('key', 'seo_pages')->first();
         $gaSetting = $settingsModel->where('key', 'google_analytics')->first();
         $shortNameSetting = $settingsModel->where('key', 'short_name')->first();
-        $businessShortName = $shortNameSetting ? esc($shortNameSetting['value']) : 'Selvi Tex';
+        $businessShortName = $shortNameSetting ? esc($shortNameSetting['value']) : 'Aalayam360';
         
         $seoData = [];
         $faviconSetting = $settingsModel->where('key', 'favicon')->first();
         $logoSetting = $settingsModel->where('key', 'business_logo')->first();
         $bizNameSetting = $settingsModel->where('key', 'business_name')->first();
-        $rawBizName = ($bizNameSetting && !empty($bizNameSetting['value'])) ? $bizNameSetting['value'] : 'Selvi Tex';
-        $headerBizName = trim(preg_replace('/\s*est\.?\s*\d{4}/i', '', $rawBizName)) ?: 'Selvi Tex';
+        $rawBizName = ($bizNameSetting && !empty($bizNameSetting['value'])) ? $bizNameSetting['value'] : 'Aalayam360';
+        $headerBizName = trim(preg_replace('/\s*est\.?\s*\d{4}/i', '', $rawBizName)) ?: 'Aalayam360';
         $currentLogoUrl = ($logoSetting && !empty($logoSetting['value'])) ? base_url($logoSetting['value']) : base_url('assets/images/logo.png');
 
         $globalFontSetting = $settingsModel->where('key', 'global_font_family')->first();
@@ -728,7 +728,7 @@
                 <!-- Modern Auth Dropdown Modal -->
                 <div class="auth-dropdown modern-auth-card" id="auth-dropdown">
                     <div class="auth-header-top">
-                        <h4><?= session()->get('customer_logged_in') ? 'My Customer Account' : 'Sign in to Selvi Tex' ?></h4>
+                        <h4><?= session()->get('customer_logged_in') ? 'My Customer Account' : 'Sign in to Aalayam360' ?></h4>
                         <button class="auth-close" id="auth-close-btn">&times;</button>
                     </div>
                     <div class="auth-body">

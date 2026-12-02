@@ -78,7 +78,28 @@ async function autoMigrate() {
         const missingTables = requiredTables.filter(t => !existingTables.has(t.toLowerCase()));
 
         if (missingTables.length === 0) {
-            console.log('[AutoMigrate] All core tables verified in database. Skipping migration.');
+            console.log('[AutoMigrate] All core tables verified in database. Checking branding settings...');
+            try {
+                const [bRows] = await dbPromise.query("SELECT `value` FROM settings WHERE `key` = 'business_name' LIMIT 1");
+                const currentName = bRows && bRows[0] ? String(bRows[0].value || '') : '';
+                if (!currentName || currentName.toLowerCase().includes('selvi tex')) {
+                    const brandUpdates = [
+                        ['business_name', 'Aalayam360'],
+                        ['short_name', 'Aalayam360'],
+                        ['business_logo', 'uploads/settings/aalayam360_logo.jpg'],
+                        ['favicon', 'uploads/settings/aalayam360_logo.jpg'],
+                        ['home_why_choose_title', 'Why Choose Aalayam360?'],
+                        ['about_store_title', 'About Aalayam360'],
+                        ['contact_us_heading_text', 'Get in Touch with Aalayam360']
+                    ];
+                    for (const [k, v] of brandUpdates) {
+                        await dbPromise.query('INSERT INTO settings (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)', [k, v]);
+                    }
+                    console.log('[AutoMigrate] Updated branding settings to Aalayam360.');
+                }
+            } catch (brandErr) {
+                console.warn('[AutoMigrate] Branding sync warning:', brandErr.message);
+            }
             return;
         }
 

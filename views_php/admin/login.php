@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($businessShortName ?? 'Selvi Tex') ?> — Admin Console</title>
+    <title><?= esc($businessShortName ?? 'Aalayam360') ?> — Admin Console</title>
     
     <?php
         $loginFavicon = base_url('assets/images/logo.png');
@@ -53,7 +53,7 @@
                     <!-- Business Logo + Name -->
                     <div class="brand-logo-container">
                         <?php if (!empty($businessLogo) && file_exists(FCPATH . $businessLogo)): ?>
-                            <img src="<?= base_url($businessLogo) ?>" alt="<?= esc($businessShortName ?? 'Selvi Tex') ?> Logo" class="brand-logo-img">
+                            <img src="<?= base_url($businessLogo) ?>" alt="<?= esc($businessShortName ?? 'Aalayam360') ?> Logo" class="brand-logo-img">
                         <?php else: ?>
                             <div class="brand-logo-fallback">
                                 <i class="fa-solid fa-crown"></i>
@@ -61,7 +61,7 @@
                         <?php endif; ?>
 
                         <div class="brand-name-group">
-                            <h1 class="brand-main-title"><?= esc($businessShortName ?? 'Selvi Tex') ?></h1>
+                            <h1 class="brand-main-title"><?= esc($businessShortName ?? 'Aalayam360') ?></h1>
                             <span class="brand-tagline-badge">Handloom Silk Traditions</span>
                         </div>
                     </div>
@@ -101,7 +101,7 @@
 
                 <!-- Left Panel Footer -->
                 <div class="brand-panel-footer">
-                    <span><?= esc($businessName ?? 'Selvi Tex') ?></span>
+                    <span><?= esc($businessName ?? 'Aalayam360') ?></span>
                     <span class="brand-footer-pill">
                         <i class="fa-solid fa-shield-halved"></i> Storefront Console
                     </span>

@@ -6,8 +6,8 @@
         $settings[$row['key']] = $row['value'];
     }
 
-    $rawBizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Selvi Tex';
-    $bizName = trim(preg_replace('/\s*est\.?\s*\d{4}/i', '', $rawBizName)) ?: 'Selvi Tex';
+    $rawBizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Aalayam360';
+    $bizName = trim(preg_replace('/\s*est\.?\s*\d{4}/i', '', $rawBizName)) ?: 'Aalayam360';
     $bizAddress = !empty($settings['business_address']) ? $settings['business_address'] : (!empty($settings['about_store_address']) ? $settings['about_store_address'] : 'D/No.13/10, Periya Mammu St, Elampillai to Chinnapampattii, Main Road, Near Bavana Ganapathi Kovil, Elampillai - 637502');
     $phoneNo = !empty($settings['phone_no']) ? $settings['phone_no'] : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9789296751');
     $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : (!empty($settings['about_store_whatsapp']) ? $settings['about_store_whatsapp'] : (!empty($settings['social_whatsapp']) ? $settings['social_whatsapp'] : '919789296751'));
@@ -180,7 +180,7 @@
 
             <!-- Column 4: Newsletter & Exclusive Perks -->
             <div class="footer-col footer-col-newsletter">
-                <h4 class="footer-col-title">Join The <?= esc($settings['short_name'] ?? 'Selvi Tex') ?> Family</h4>
+                <h4 class="footer-col-title">Join The <?= esc($settings['short_name'] ?? 'Aalayam360') ?> Family</h4>
                 <p class="footer-newsletter-text">
                     Subscribe to receive early access to festive saree drops, Elampillai weaver stories, and exclusive secret discount vouchers.
                 </p>
@@ -836,9 +836,9 @@ function handleFooterNewsletterSubmit(e, form) {
         btn.innerHTML = origHtml;
         btn.disabled = false;
         if (typeof showStoreToast === 'function') {
-            showStoreToast('Thank you for subscribing! Welcome to Selvi Tex.', 'success');
+            showStoreToast('Thank you for subscribing! Welcome to Aalayam360.', 'success');
         } else {
-            alert('Thank you for subscribing! Welcome to Selvi Tex.');
+            alert('Thank you for subscribing! Welcome to Aalayam360.');
         }
         form.reset();
     });

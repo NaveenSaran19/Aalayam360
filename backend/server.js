@@ -82,7 +82,7 @@ function getCartSummary(req, settings) {
         freeShippingThreshold,
         free_shipping_threshold: freeShippingThreshold,
         razorpay_key_id: rzpKey,
-        business_name: settings.business_name || 'Selvi Tex',
+        business_name: settings.business_name || 'Aalayam360',
         settings
     };
 }
@@ -539,7 +539,7 @@ app.post('/checkout/process', async (req, res) => {
 
         // Trigger automated WhatsApp notification if enabled
         if (settings.whatsapp_enabled === '1' && settings.whatsapp_notify_order === '1' && customer_phone) {
-            const waMsg = `🌸 *Selvi Tex - Order Confirmed!* 🌸\n\nHello *${customer_name}*,\nThank you for ordering with Selvi Tex! Your order has been placed.\n\n📦 *Order No:* ${orderNumber}\n💰 *Amount:* ₹${summary.total}\n📍 *Shipping to:* ${shipping_city}, ${shipping_state}\n\nWe will notify you once your package is dispatched with eCart logistics tracking details!`;
+            const waMsg = `🌸 *Aalayam360 - Order Confirmed!* 🌸\n\nHello *${customer_name}*,\nThank you for ordering with Aalayam360! Your order has been placed.\n\n📦 *Order No:* ${orderNumber}\n💰 *Amount:* ₹${summary.total}\n📍 *Shipping to:* ${shipping_city}, ${shipping_state}\n\nWe will notify you once your package is dispatched with eCart logistics tracking details!`;
             sendWhatsAppMessage(customer_phone, waMsg).catch(e => console.log('WhatsApp send err:', e.message));
         }
 
@@ -657,7 +657,7 @@ app.get('/admin/login', async (req, res) => {
         const common = await commonViewData(req);
         res.send(renderView('admin/login', {
             ...common,
-            businessShortName: common.settings?.short_name || common.settings?.business_name || 'Selvi Tex',
+            businessShortName: common.settings?.short_name || common.settings?.business_name || 'Aalayam360',
             businessLogo: common.settings?.business_logo || ''
         }));
     } catch (err) {
@@ -1289,7 +1289,7 @@ app.post('/admin/settings/whatsapp/test', requireAdmin, async (req, res) => {
     const { phone } = req.body;
     if (!phone) return res.status(400).json({ status: 'error', message: 'Phone number is required.' });
 
-    const msg = `🌸 *Selvi Tex - Test WhatsApp Alert* 🌸\n\nYour WhatsApp API integration is connected and working perfectly!\n\nWebsite: http://localhost:3000\nSupport: +91 9789296751`;
+    const msg = `🌸 *Aalayam360 - Test WhatsApp Alert* 🌸\n\nYour WhatsApp API integration is connected and working perfectly!\n\nWebsite: http://localhost:3000\nSupport: +91 9789296751`;
     const result = await sendWhatsAppMessage(phone, msg);
 
     if (result.success) {
@@ -1322,7 +1322,7 @@ async function startServer() {
 
     app.listen(PORT, () => {
         console.log(`\n======================================================`);
-        console.log(`🚀 Selvi Tex Node.js Application is LIVE!`);
+        console.log(`🚀 Aalayam360 Node.js Application is LIVE!`);
         console.log(`🌐 Storefront: http://localhost:${PORT}`);
         console.log(`🔐 Admin Panel: http://localhost:${PORT}/admin/login`);
         console.log(`======================================================\n`);

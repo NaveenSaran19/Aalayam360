@@ -19,7 +19,7 @@
         }
         if (!isset($businessShortName)) {
             $shortNameSetting = $settingsModel->where('key', 'short_name')->first();
-            $businessShortName = $shortNameSetting ? esc($shortNameSetting['value']) : 'Selvi Tex';
+            $businessShortName = $shortNameSetting ? esc($shortNameSetting['value']) : 'Aalayam360';
         }
         $logoSetting = $settingsModel->where('key', 'business_logo')->first();
         $hasCustomLogo = false;

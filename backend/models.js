@@ -12,8 +12,11 @@ async function getSettings() {
     } catch (err) {
         console.warn('[Model Warning] getSettings failed:', err.message);
         return {
-            site_name: 'Selvi Tex',
-            site_tagline: 'Pure Silk & Handloom Sarees',
+            site_name: 'Aalayam360',
+            business_name: 'Aalayam360',
+            short_name: 'Aalayam360',
+            business_logo: 'uploads/settings/aalayam360_logo.jpg',
+            site_tagline: 'Your World of Shopping',
             contact_phone: '+91 9789296751',
             contact_email: 'selvitex@gmail.com',
             contact_address: 'Elampillai, Salem, Tamil Nadu, India'
