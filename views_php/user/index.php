@@ -597,13 +597,13 @@
             </div>
         </section>
 
-        <!-- Best of Selvi Tex Section (Dynamic - Moving Left to Right) -->
+        <!-- Best of Aalayam360 Section (Dynamic - Moving Left to Right) -->
         <?php if(!empty($best_of_ssptex)): ?>
         <section class="collection-section best-of-section" style="background-color: #ffffff; border-top: 1px solid #eaeaea; padding: 45px 0; overflow: hidden; position: relative;">
             <div class="best-of-header-wrap" style="max-width: 1400px; margin: 0 auto 24px; padding: 0 40px; position: relative; text-align: center;">
                 <div style="display: inline-block; text-align: center;">
                     <h2 class="section-title" style="color: #1e293b; font-size: 26px; font-weight: 800; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                        <i class="fa-solid fa-crown" style="color: #d4af37; font-size: 22px;"></i> Best of Selvi Tex
+                        <i class="fa-solid fa-crown" style="color: #d4af37; font-size: 22px;"></i> Best of Aalayam360
                     </h2>
                     <p style="margin: 6px auto 0; font-size: 14px; color: #64748b; font-weight: 500; text-align: center;">Handpicked signature designs directly from our master looms</p>
                 </div>
@@ -691,7 +691,7 @@
         <!-- About SSSTex / Visit Showroom Section -->
         <?php 
             $aboutEnabled = ($settings['about_store_enabled'] ?? '1') === '1';
-            $aboutTitle = $settings['about_store_title'] ?? 'About Sri Sakthi Selvi Tex';
+            $aboutTitle = $settings['about_store_title'] ?? 'About Aalayam360';
             $aboutSubtitle = $settings['about_store_subtitle'] ?? 'VISIT OUR SHOWROOM';
             $aboutDesc = $settings['about_store_desc'] ?? 'Experience the finest Elampillai pattu, traditional pure silk, and authentic handloom sarees directly from the master weavers of Tamil Nadu. Visit our exclusive showroom for an unforgettable saree shopping experience with personalized assistance.';
 
@@ -706,11 +706,11 @@
             if (empty($storeLocations)) {
                 $storeLocations = [[
                     'name'     => 'Flagship Showroom (Elampillai)',
-                    'address'  => $settings['about_store_address'] ?? "Sri Sakthi Selvi Tex\nMain Road, Elampillai,\nSalem District, Tamil Nadu - 637502",
+                    'address'  => $settings['about_store_address'] ?? "Aalayam360\nMain Road, Elampillai,\nSalem District, Tamil Nadu - 637502",
                     'timings'  => $settings['about_store_timings'] ?? 'Monday - Sunday: 9:00 AM - 9:00 PM',
                     'map_link' => $settings['about_store_map_link'] ?? 'https://maps.google.com',
-                    'phone'    => !empty($settings['phone_no']) ? $settings['phone_no'] : ($settings['about_store_phone'] ?? '9789296751'),
-                    'whatsapp' => !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : ($settings['about_store_whatsapp'] ?? '9789296751')
+                    'phone'    => !empty($settings['phone_no']) ? $settings['phone_no'] : ($settings['about_store_phone'] ?? '9087590967'),
+                    'whatsapp' => !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : ($settings['about_store_whatsapp'] ?? '9087590967')
                 ]];
             }
             $activeLoc = $storeLocations[0];
@@ -1259,7 +1259,7 @@
                                     <i class="fa-solid fa-store" style="color: #facc15;"></i>
                                 </div>
                                 <div style="background: rgba(212, 175, 55, 0.2); color: #fef08a; font-size: 11px; font-weight: 800; padding: 4px 16px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; border: 1px solid rgba(212, 175, 55, 0.35);">FLAGSHIP WEAVING SHOWROOM</div>
-                                <h3 style="font-size: 24px; font-weight: 800; margin: 0 0 10px 0; color: #fff; font-family: 'Playfair Display', serif;">Sri Sakthi Selvi Tex</h3>
+                                <h3 style="font-size: 24px; font-weight: 800; margin: 0 0 10px 0; color: #fff; font-family: 'Playfair Display', serif;">Aalayam360</h3>
                                 <p style="font-size: 13.5px; color: rgba(255,255,255,0.85); max-width: 380px; margin: 0; line-height: 1.6;">Main Road, Elampillai, Salem District, Tamil Nadu - 637502.<br><span style="font-size: 11.5px; color: rgba(255,255,255,0.6);">(Upload showroom gallery photos in Admin Settings &gt; Homepage)</span></p>
                             </div>
                         <?php endif; ?>
@@ -1310,10 +1310,10 @@
 
                         <?php 
                             $mapLink = !empty($activeLoc['map_link']) ? $activeLoc['map_link'] : 'https://maps.google.com';
-                            $waNo = !empty($activeLoc['whatsapp']) ? preg_replace('/[^0-9]/', '', $activeLoc['whatsapp']) : '919789296751';
+                            $waNo = !empty($activeLoc['whatsapp']) ? preg_replace('/[^0-9]/', '', $activeLoc['whatsapp']) : '919087590967';
                             if (strlen($waNo) === 10) { $waNo = '91' . $waNo; }
                             elseif (strlen($waNo) === 11 && strpos($waNo, '0') === 0) { $waNo = '91' . substr($waNo, 1); }
-                            $phoneNo = !empty($activeLoc['phone']) ? preg_replace('/[^0-9+]/', '', $activeLoc['phone']) : '+919789296751';
+                            $phoneNo = !empty($activeLoc['phone']) ? preg_replace('/[^0-9+]/', '', $activeLoc['phone']) : '+919087590967';
                         ?>
 
                         <!-- Information Cards Grid -->
@@ -1380,7 +1380,7 @@
                                 <span>Get Driving Directions</span>
                             </a>
 
-                            <a href="https://wa.me/<?= esc($waNo) ?>?text=<?= urlencode('Hello Selvi Tex, I would like to visit your showroom (' . ($activeLoc['name'] ?? '') . ') and enquire about exclusive saree collections.') ?>" id="showroom-btn-whatsapp" target="_blank" class="btn-showroom-whatsapp">
+                            <a href="https://wa.me/<?= esc($waNo) ?>?text=<?= urlencode('Hello Aalayam360, I would like to visit your showroom (' . ($activeLoc['name'] ?? '') . ') and enquire about exclusive saree collections.') ?>" id="showroom-btn-whatsapp" target="_blank" class="btn-showroom-whatsapp">
                                 <i class="fa-brands fa-whatsapp" style="font-size: 17px;"></i>
                                 <span>Chat on WhatsApp</span>
                             </a>
@@ -1427,7 +1427,7 @@
 
             var phoneAnchor = document.getElementById('showroom-active-phone-anchor');
             if (phoneAnchor) {
-                var cleanPhone = (loc.phone || '').replace(/[^0-9+]/g, '') || '+919789296751';
+                var cleanPhone = (loc.phone || '').replace(/[^0-9+]/g, '') || '+919087590967';
                 phoneAnchor.href = 'tel:' + cleanPhone;
             }
 
@@ -1439,15 +1439,15 @@
 
             var waBtn = document.getElementById('showroom-btn-whatsapp');
             if (waBtn) {
-                var cleanWa = (loc.whatsapp || '').replace(/[^0-9]/g, '') || '919789296751';
+                var cleanWa = (loc.whatsapp || '').replace(/[^0-9]/g, '') || '919087590967';
                 if (cleanWa.length === 10) { cleanWa = '91' + cleanWa; }
                 else if (cleanWa.length === 11 && cleanWa.startsWith('0')) { cleanWa = '91' + cleanWa.substring(1); }
-                waBtn.href = 'https://wa.me/' + cleanWa + '?text=' + encodeURIComponent('Hello Selvi Tex, I would like to visit your ' + (loc.name || 'showroom') + ' and enquire about exclusive saree collections.');
+                waBtn.href = 'https://wa.me/' + cleanWa + '?text=' + encodeURIComponent('Hello Aalayam360, I would like to visit your ' + (loc.name || 'showroom') + ' and enquire about exclusive saree collections.');
             }
 
             var callBtn = document.getElementById('showroom-btn-call');
             if (callBtn) {
-                var cleanPhone = (loc.phone || '').replace(/[^0-9+]/g, '') || '+919789296751';
+                var cleanPhone = (loc.phone || '').replace(/[^0-9+]/g, '') || '+919087590967';
                 callBtn.href = 'tel:' + cleanPhone;
             }
         }
@@ -2010,7 +2010,7 @@
                         }
 
                         $hasVideo = !empty($primaryVideoUrl);
-                        $cleanWANum = !empty($settings['whatsapp_no']) ? preg_replace('/[^0-9]/', '', $settings['whatsapp_no']) : '919789296751';
+                        $cleanWANum = !empty($settings['whatsapp_no']) ? preg_replace('/[^0-9]/', '', $settings['whatsapp_no']) : '919087590967';
                         if (strlen($cleanWANum) === 10) { $cleanWANum = '91' . $cleanWANum; }
                         elseif (strlen($cleanWANum) === 11 && strpos($cleanWANum, '0') === 0) { $cleanWANum = '91' . substr($cleanWANum, 1); }
 
@@ -2621,7 +2621,7 @@
                         <i class="fa-solid fa-crown" style="color: #d4af37;"></i> Direct From The Weavers of Elampillai
                     </div>
                     <h2 style="font-size: 32px; font-weight: 800; color: #1e293b; margin: 0 0 12px 0; letter-spacing: 0.5px;">
-                        <?= esc($settings['home_why_choose_title'] ?? 'Why Choose Selvi Tex?') ?>
+                        <?= esc($settings['home_why_choose_title'] ?? 'Why Choose Aalayam360?') ?>
                     </h2>
                     <p style="font-size: 16px; color: #64748b; max-width: 750px; margin: 0 auto; line-height: 1.6;">
                         <?= esc($settings['home_why_choose_subtitle'] ?? 'Authentic Weaving Heritage • Direct Factory Prices • Global Doorstep Delivery') ?>

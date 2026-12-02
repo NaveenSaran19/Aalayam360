@@ -1,5 +1,5 @@
 <?= view('user/header', [
-    'meta_title' => $blog['meta_title'] ?: ($blog['title'] . ' | ' . ($settings['short_name'] ?? 'Selvi Tex')),
+    'meta_title' => $blog['meta_title'] ?: ($blog['title'] . ' | ' . ($settings['short_name'] ?? 'Aalayam360')),
     'meta_description' => $blog['meta_description'] ?: ($blog['excerpt'] ?? ''),
     'meta_keywords' => $blog['meta_keywords'] ?: ''
 ]) ?>
@@ -25,7 +25,7 @@
             <div style="display: inline-flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.1); border-radius: 30px; padding: 6px 18px; margin-bottom: 18px; font-size: 13px; color: #e2e8f0;">
                 <span><i class="fa-regular fa-calendar-days" style="color: #fbbf24; margin-right: 6px;"></i><?= $pubDate ?></span>
                 <span>&bull;</span>
-                <span><i class="fa-regular fa-user" style="color: #fbbf24; margin-right: 6px;"></i>By <?= esc($blog['author'] ?? 'Selvi Tex') ?></span>
+                <span><i class="fa-regular fa-user" style="color: #fbbf24; margin-right: 6px;"></i>By <?= esc($blog['author'] ?? 'Aalayam360') ?></span>
             </div>
 
             <h1 style="font-size: 36px; font-weight: 800; line-height: 1.3; margin: 0 0 15px; letter-spacing: -0.5px;"><?= esc($blog['title']) ?></h1>
@@ -56,7 +56,7 @@
                         ST
                     </div>
                     <div>
-                        <div style="font-weight: 700; color: #0f172a; font-size: 15px;"><?= esc($blog['author'] ?? 'Selvi Tex') ?></div>
+                        <div style="font-weight: 700; color: #0f172a; font-size: 15px;"><?= esc($blog['author'] ?? 'Aalayam360') ?></div>
                         <div style="font-size: 13px; color: #64748b;">Elampillai Handloom Master Craftsmanship</div>
                     </div>
                 </div>

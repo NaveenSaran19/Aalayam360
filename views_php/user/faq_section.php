@@ -1,5 +1,5 @@
 <?php
-    $whatsappNum = !empty($settings['whatsapp_no']) ? preg_replace('/[^0-9]/', '', $settings['whatsapp_no']) : '919789296751';
+    $whatsappNum = !empty($settings['whatsapp_no']) ? preg_replace('/[^0-9]/', '', $settings['whatsapp_no']) : '919087590967';
     if (strlen($whatsappNum) === 10) {
         $whatsappNum = '91' . $whatsappNum;
     } elseif (strlen($whatsappNum) === 11 && strpos($whatsappNum, '0') === 0) {
@@ -7,7 +7,7 @@
     }
     $phoneDisplay = !empty($settings['phone_number']) ? $settings['phone_number'] : (!empty($settings['phone_no']) ? $settings['phone_no'] : '+91 90875 90967');
     $phoneLink = preg_replace('/[^0-9+]/', '', $phoneDisplay);
-    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Selvi Tex';
+    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Aalayam360';
 
     if (!isset($faqs) || empty($faqs)) {
         $faqModel = new \App\Models\FaqModel();

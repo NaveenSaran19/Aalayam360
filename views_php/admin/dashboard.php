@@ -390,7 +390,7 @@
         <a href="<?= base_url('admin/products') ?>" class="availability-card avail-card-trending">
             <div>
                 <div class="avail-header">
-                    <span class="avail-badge badge-trending">Best of Selvi Tex</span>
+                    <span class="avail-badge badge-trending">Best of Aalayam360</span>
                     <div class="avail-icon icon-trending">
                         <i class="fa-solid fa-arrow-trend-up"></i>
                     </div>

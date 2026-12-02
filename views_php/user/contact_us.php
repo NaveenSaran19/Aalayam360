@@ -9,15 +9,15 @@
             $settings[$row['key']] = $row['value'];
         }
     }
-    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Sri Sakthi Selvi Tex';
+    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Aalayam360';
     $bizAddress = !empty($settings['business_address']) ? $settings['business_address'] : 'Elampillai, Salem District, Tamil Nadu, India - 636502';
     $phoneNo = !empty($settings['phone_no']) ? $settings['phone_no'] : ($settings['about_store_phone'] ?? '');
-    $contactEmail = !empty($settings['contact_email']) ? $settings['contact_email'] : (!empty($settings['support_email']) ? $settings['support_email'] : ($settings['admin_email'] ?? 'support@selvitex.com'));
+    $contactEmail = !empty($settings['contact_email']) ? $settings['contact_email'] : (!empty($settings['support_email']) ? $settings['support_email'] : ($settings['admin_email'] ?? 'support@Aalayam360.com'));
     $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : ($settings['about_store_whatsapp'] ?? '');
     $bizHours = !empty($settings['business_hours']) ? $settings['business_hours'] : 'Mon-Sat, 9:00 AM to 8:00 PM';
     $mapEmbed = $settings['google_map_embed'] ?? '';
     $mapLink = $settings['location_link'] ?? '';
-    $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsappNo) ?: '919789296751';
+    $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsappNo) ?: '919087590967';
     if (strlen($cleanWhatsapp) === 10) {
         $cleanWhatsapp = '91' . $cleanWhatsapp;
     } elseif (strlen($cleanWhatsapp) === 11 && strpos($cleanWhatsapp, '0') === 0) {
@@ -30,7 +30,7 @@
     }
     $showOverlay = ($settings['contact_us_text_overlay_enabled'] ?? '1') === '1';
     $quoteText = !empty($settings['contact_us_quote_text']) ? $settings['contact_us_quote_text'] : '"We Weave Authentic Relationships"';
-    $headingText = !empty($settings['contact_us_heading_text']) ? $settings['contact_us_heading_text'] : 'Get in Touch with Selvi Tex';
+    $headingText = !empty($settings['contact_us_heading_text']) ? $settings['contact_us_heading_text'] : 'Get in Touch with Aalayam360';
     $subText = !empty($settings['contact_us_subtitle_text']) ? $settings['contact_us_subtitle_text'] : 'ELAMPILLAI WEAVING SHOWROOM & SUPPORT';
 ?>
 
@@ -141,10 +141,10 @@
                     <p style="color: #64748b; font-size: 13.5px; margin-bottom: 10px;">Follow our daily saree videos, new Elampillai weaves, and festive offers.</p>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <a href="https://wa.me/<?= esc($cleanWhatsapp) ?>?text=<?= urlencode('Hello ' . $bizName . ', I have an inquiry about sarees.') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #25D366; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiselvitex') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #FF0000; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="<?= esc(!empty($settings['instagram_link']) ? $settings['instagram_link'] : 'https://instagram.com/srisakthiselvitex') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #E1306C; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Instagram Page"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="<?= esc(!empty($settings['facebook_link']) ? $settings['facebook_link'] : 'https://facebook.com/srisakthiselvitex') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #1877F2; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="<?= esc(!empty($settings['twitter_link']) ? $settings['twitter_link'] : 'https://twitter.com/srisakthiselvitex') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #0f172a; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiAalayam360') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #FF0000; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="<?= esc(!empty($settings['instagram_link']) ? $settings['instagram_link'] : 'https://instagram.com/srisakthiAalayam360') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #E1306C; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Instagram Page"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="<?= esc(!empty($settings['facebook_link']) ? $settings['facebook_link'] : 'https://facebook.com/srisakthiAalayam360') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #1877F2; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="<?= esc(!empty($settings['twitter_link']) ? $settings['twitter_link'] : 'https://twitter.com/srisakthiAalayam360') ?>" target="_blank" style="width: 38px; height: 38px; border-radius: 8px; background: #0f172a; color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px;" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
                     </div>
                 </div>
             </div>

@@ -1,7 +1,7 @@
 <?= view('user/header', [
-    'meta_title' => 'Frequently Asked Questions (FAQs) | ' . ($settings['short_name'] ?? 'Selvi Tex'),
-    'meta_description' => 'Find answers about ordering, payments, international delivery, authenticity guarantee, and return policies at Selvi Tex Elampillai handlooms.',
-    'meta_keywords' => 'Selvi Tex FAQs, handloom saree questions, order delivery Elampillai, saree payment methods'
+    'meta_title' => 'Frequently Asked Questions (FAQs) | ' . ($settings['short_name'] ?? 'Aalayam360'),
+    'meta_description' => 'Find answers about ordering, payments, international delivery, authenticity guarantee, and return policies at Aalayam360 Elampillai handlooms.',
+    'meta_keywords' => 'Aalayam360 FAQs, handloom saree questions, order delivery Elampillai, saree payment methods'
 ]) ?>
 
 <main style="flex-grow: 1; background-color: #fafafa; padding-bottom: 70px;">

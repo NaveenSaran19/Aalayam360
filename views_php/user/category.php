@@ -201,8 +201,8 @@
                                         }
                                     }
                                 }
-                                $productEnquiryText = urlencode("Hello Selvi Tex, I am interested in product enquiry for " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
-                                $whatsappPhone = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919789296751';
+                                $productEnquiryText = urlencode("Hello Aalayam360, I am interested in product enquiry for " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
+                                $whatsappPhone = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919087590967';
                                 $whatsappPhone = preg_replace('/[^0-9]/', '', $whatsappPhone);
                                 if (strlen($whatsappPhone) === 10) {
                                     $whatsappPhone = '91' . $whatsappPhone;

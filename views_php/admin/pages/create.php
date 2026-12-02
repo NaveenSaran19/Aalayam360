@@ -45,7 +45,7 @@
                         <label for="title" style="display: block; font-weight: 700; color: #1e293b; margin-bottom: 8px; font-size: 14px;">
                             Page Title <span style="color: #dc2626;">*</span>
                         </label>
-                        <input type="text" id="title" name="title" value="<?= old('title') ?>" required placeholder="e.g. About Selvi Tex" style="width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: 600; color: #0f172a; outline: none;" oninput="autoGenerateSlug(this.value)">
+                        <input type="text" id="title" name="title" value="<?= old('title') ?>" required placeholder="e.g. About Aalayam360" style="width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-weight: 600; color: #0f172a; outline: none;" oninput="autoGenerateSlug(this.value)">
                     </div>
 
                     <!-- URL Slug -->
@@ -81,7 +81,7 @@
 
                     <div style="margin-bottom: 16px;">
                         <label for="meta_title" style="display: block; font-weight: 600; color: #334155; margin-bottom: 6px; font-size: 13.5px;">Meta Title</label>
-                        <input type="text" id="meta_title" name="meta_title" value="<?= old('meta_title') ?>" placeholder="e.g. About Selvi Tex | Authentic Elampillai Handloom Sarees" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
+                        <input type="text" id="meta_title" name="meta_title" value="<?= old('meta_title') ?>" placeholder="e.g. About Aalayam360 | Authentic Elampillai Handloom Sarees" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
                     </div>
 
                     <div style="margin-bottom: 16px;">
@@ -91,7 +91,7 @@
 
                     <div>
                         <label for="meta_keywords" style="display: block; font-weight: 600; color: #334155; margin-bottom: 6px; font-size: 13.5px;">Meta Keywords</label>
-                        <input type="text" id="meta_keywords" name="meta_keywords" value="<?= old('meta_keywords') ?>" placeholder="e.g. Selvi Tex, Elampillai sarees, pure silk" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
+                        <input type="text" id="meta_keywords" name="meta_keywords" value="<?= old('meta_keywords') ?>" placeholder="e.g. Aalayam360, Elampillai sarees, pure silk" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
                     </div>
                 </div>
             </div>

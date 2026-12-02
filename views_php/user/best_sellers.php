@@ -40,7 +40,7 @@
         </section>
 
         <?php 
-            $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919789296751';
+            $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919087590967';
             $whatsappNo = preg_replace('/[^0-9]/', '', $whatsappNo);
             if (strlen($whatsappNo) === 10) {
                 $whatsappNo = '91' . $whatsappNo;
@@ -203,7 +203,7 @@
                                         }
                                     }
                                 }
-                                $productEnquiryText = urlencode("Hello Selvi Tex, I am interested in product enquiry for " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
+                                $productEnquiryText = urlencode("Hello Aalayam360, I am interested in product enquiry for " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
 
                                 $colorVariants = [];
                                 foreach ($variantsList as $v) {

@@ -668,7 +668,7 @@
 
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         <?php 
-                            $dashWa = preg_replace('/[^0-9]/', '', $settings['whatsapp_no'] ?? '919789296751');
+                            $dashWa = preg_replace('/[^0-9]/', '', $settings['whatsapp_no'] ?? '919087590967');
                             if (strlen($dashWa) === 10) { $dashWa = '91' . $dashWa; }
                             elseif (strlen($dashWa) === 11 && strpos($dashWa, '0') === 0) { $dashWa = '91' . substr($dashWa, 1); }
                         ?>

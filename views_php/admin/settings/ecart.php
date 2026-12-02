@@ -43,7 +43,7 @@
 
                 <div class="form-group">
                     <label class="form-label" style="font-weight: 600; display: block; margin-bottom: 8px;">Merchant ID / Client Code</label>
-                    <input type="text" name="ecart_merchant_id" class="premium-input" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" value="<?= esc($settings['ecart_merchant_id'] ?? 'SELVITEX_EXP') ?>" placeholder="e.g. SELVITEX_001">
+                    <input type="text" name="ecart_merchant_id" class="premium-input" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" value="<?= esc($settings['ecart_merchant_id'] ?? 'Aalayam360_EXP') ?>" placeholder="e.g. Aalayam360_001">
                 </div>
 
                 <div class="form-group">
@@ -79,7 +79,7 @@
 
                 <div class="form-group" style="grid-column: span 2;">
                     <label class="form-label" style="font-weight: 600; display: block; margin-bottom: 8px;">Full Pickup Warehouse Address</label>
-                    <textarea name="ecart_pickup_address" rows="3" class="premium-input" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;"><?= esc($settings['ecart_pickup_address'] ?? 'Selvi Tex, 11-1/61/15, Thirumalai Gounder Street, Ulavar Sandhai Opp, Elampillai, Salem, Tamil Nadu - 637502') ?></textarea>
+                    <textarea name="ecart_pickup_address" rows="3" class="premium-input" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;"><?= esc($settings['ecart_pickup_address'] ?? 'Aalayam360, 11-1/61/15, Thirumalai Gounder Street, Ulavar Sandhai Opp, Elampillai, Salem, Tamil Nadu - 637502') ?></textarea>
                 </div>
             </div>
 

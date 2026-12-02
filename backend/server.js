@@ -670,12 +670,12 @@ app.get('/admin/login', async (req, res) => {
 app.post('/admin/authenticate', async (req, res) => {
     const { email, password } = req.body;
     const settings = await models.getSettings();
-    const adminEmail = settings.admin_email || 'selvitex@gmail.com';
+    const adminEmail = settings.admin_email || 'Aalayam360@gmail.com';
     const passHash = settings.admin_password_hash || '';
 
     const allowedEmails = [
         adminEmail.toLowerCase(),
-        'selvitex@gmail.com',
+        'Aalayam360@gmail.com',
         'admin@ssptex.com',
         'admin@ssstex.com'
     ];
@@ -1274,7 +1274,7 @@ app.post('/admin/settings/whatsapp/update', requireAdmin, async (req, res) => {
             whatsapp_phone_number_id: whatsapp_phone_number_id ?? '',
             whatsapp_waba_id: whatsapp_waba_id ?? '',
             whatsapp_api_token: whatsapp_api_token ?? '',
-            whatsapp_support_number: whatsapp_support_number ?? '919789296751',
+            whatsapp_support_number: whatsapp_support_number ?? '919087590967',
             whatsapp_notify_order: whatsapp_notify_order ?? '1'
         });
 
@@ -1290,7 +1290,7 @@ app.post('/admin/settings/whatsapp/test', requireAdmin, async (req, res) => {
     const { phone } = req.body;
     if (!phone) return res.status(400).json({ status: 'error', message: 'Phone number is required.' });
 
-    const msg = `🌸 *Aalayam360 - Test WhatsApp Alert* 🌸\n\nYour WhatsApp API integration is connected and working perfectly!\n\nWebsite: http://localhost:3000\nSupport: +91 9789296751`;
+    const msg = `🌸 *Aalayam360 - Test WhatsApp Alert* 🌸\n\nYour WhatsApp API integration is connected and working perfectly!\n\nWebsite: http://localhost:3000\nSupport: +91 9087590967`;
     const result = await sendWhatsAppMessage(phone, msg);
 
     if (result.success) {

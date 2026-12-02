@@ -17,7 +17,7 @@
     </section>
 
     <?php 
-        $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919789296751';
+        $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919087590967';
         $whatsappNo = preg_replace('/[^0-9]/', '', $whatsappNo);
         if (strlen($whatsappNo) === 10) {
             $whatsappNo = '91' . $whatsappNo;
@@ -225,7 +225,7 @@
                                     }
                                 }
                             }
-                            $productEnquiryText = urlencode("Hello Selvi Tex, I am interested in product enquiry for " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
+                            $productEnquiryText = urlencode("Hello Aalayam360, I am interested in product enquiry for " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
                         ?>
                         <div class="product-card" data-id="<?= (int)$product['id'] ?>" data-price="<?= $displayPrice ?>" data-original-price="<?= $displayOrigPrice ?>" data-min-price="<?= $cardMinPrice ?>" data-max-price="<?= $cardMaxPrice ?>" data-stock="<?= $isStockZero ? '0' : '1' ?>" data-color="<?= esc($colorData) ?>" data-best="<?= !empty($product['is_best_seller']) ? '1' : '0' ?>" data-selected-size="<?= !empty($cardSizes[0]) ? esc($cardSizes[0]) : '' ?>" data-sizes="<?= esc(implode(',', $cardSizes)) ?>" data-variants='<?= json_encode($variantsList, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>' style="background: white; border-radius: 8px; position: relative; border: 1px solid #f1f1f1; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: all 0.3s; display: flex; flex-direction: column;">
                             <?php if ($isStockZero): ?>

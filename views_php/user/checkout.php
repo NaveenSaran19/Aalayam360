@@ -19,7 +19,7 @@
     $isFreeShipping = !empty($is_free_shipping);
     $freeThresholdVal = (float)($free_shipping_threshold ?? 1000);
     $rzpKey = esc($razorpay_key_id ?? '');
-    $bizName = esc($business_name ?? 'Selvi Tex');
+    $bizName = esc($business_name ?? 'Aalayam360');
     $loggedCustomer = $customer_user ?? null;
     $prefillEmail = $loggedCustomer['email'] ?? session()->get('customer_email') ?? '';
     $prefillName = $loggedCustomer['name'] ?? session()->get('customer_name') ?? '';

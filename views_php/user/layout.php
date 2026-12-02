@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User - Selvi Tex</title>
+    <title>User - Aalayam360</title>
     <!-- External CSS -->
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -13,11 +13,11 @@
     <!-- User Header -->
     <header class="user-header">
         <a href="#" class="logo">
-            <img src="<?= base_url('assets/images/logo.png') ?>" alt="Selvi Tex Logo" style="height: 50px; width: auto; object-fit: contain;">
+            <img src="<?= base_url('assets/images/logo.png') ?>" alt="Aalayam360 Logo" style="height: 50px; width: auto; object-fit: contain;">
         </a>
         <nav class="user-nav">
             <ul>
-                <li><a href="#">Selvi Tex</a></li>
+                <li><a href="#">Aalayam360</a></li>
                 <li><a href="#">Cotton</a></li>
                 <li><a href="#">New Arrival</a></li>
                 <li><a href="#">All Collection</a></li>
@@ -34,7 +34,7 @@
 
     <!-- Main Content -->
     <main style="flex-grow: 1; padding: 40px; text-align: center;">
-        <h1>Welcome to Selvi Tex</h1>
+        <h1>Welcome to Aalayam360</h1>
         <p>Your main content goes here.</p>
     </main>
 

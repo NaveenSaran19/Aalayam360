@@ -901,7 +901,7 @@
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" name="is_best_of_ssptex" value="1" <?= old('is_best_of_ssptex') ? 'checked' : '' ?>>
-                    <span>Best of Selvi Tex</span>
+                    <span>Best of Aalayam360</span>
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" name="is_must_visit" value="1" <?= old('is_must_visit') ? 'checked' : '' ?>>

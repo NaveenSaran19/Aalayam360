@@ -168,11 +168,11 @@
                 <i class="fa-solid fa-print" style="color: #d4af37;"></i> Print Bill A4
             </a>
             <?php 
-                $orderWa = preg_replace('/[^0-9]/', '', $settings['whatsapp_no'] ?? '919789296751');
+                $orderWa = preg_replace('/[^0-9]/', '', $settings['whatsapp_no'] ?? '919087590967');
                 if (strlen($orderWa) === 10) { $orderWa = '91' . $orderWa; }
                 elseif (strlen($orderWa) === 11 && strpos($orderWa, '0') === 0) { $orderWa = '91' . substr($orderWa, 1); }
             ?>
-            <a href="https://wa.me/<?= esc($orderWa) ?>?text=<?= urlencode('Hello Selvi Tex, I have placed Order #' . $order['order_number'] . '. Please share dispatch details.') ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #ffffff; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 10px rgba(37,211,102,0.25);">
+            <a href="https://wa.me/<?= esc($orderWa) ?>?text=<?= urlencode('Hello Aalayam360, I have placed Order #' . $order['order_number'] . '. Please share dispatch details.') ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #ffffff; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 10px rgba(37,211,102,0.25);">
                 <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Track on WhatsApp
             </a>
         </div>

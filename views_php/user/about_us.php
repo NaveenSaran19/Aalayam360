@@ -1,7 +1,7 @@
 <?= view('user/header', [
-    'meta_title' => $meta_title ?? 'About Selvi Tex | Authentic Handloom Sarees Elampillai',
+    'meta_title' => $meta_title ?? 'About Aalayam360 | Authentic Handloom Sarees Elampillai',
     'meta_description' => $meta_description ?? 'Crafting tradition, weaving elegance. Authentic pure silk and cotton sarees direct from master weavers in Elampillai.',
-    'meta_keywords' => $meta_keywords ?? 'Selvi Tex, Elampillai Sarees, Handloom Sarees, Pure Silk'
+    'meta_keywords' => $meta_keywords ?? 'Aalayam360, Elampillai Sarees, Handloom Sarees, Pure Silk'
 ]) ?>
 
 <?php
@@ -14,15 +14,15 @@
         }
     }
 
-    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Sri Sakthi Selvi Tex';
+    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Aalayam360';
     $contactEmail = !empty($settings['contact_email']) ? $settings['contact_email'] : 'chinnabotanyelm@gmail.com';
-    $phoneNo = !empty($settings['phone_no']) ? $settings['phone_no'] : '9789296751';
-    $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919789296751';
+    $phoneNo = !empty($settings['phone_no']) ? $settings['phone_no'] : '9087590967';
+    $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919087590967';
     $formatWaNumber = function($num) use ($whatsappNo) {
         $c = preg_replace('/[^0-9]/', '', $num ?: $whatsappNo);
         if (strlen($c) === 10) return '91' . $c;
         if (strlen($c) === 11 && strpos($c, '0') === 0) return '91' . substr($c, 1);
-        return $c ?: '919789296751';
+        return $c ?: '919087590967';
     };
     $bizHours = !empty($settings['business_hours']) ? $settings['business_hours'] : 'Mon-Sat, 9:00 AM to 8:00 PM';
 
@@ -37,7 +37,7 @@
     if (empty($storeLocations)) {
         $storeLocations = [[
             'name'      => 'Flagship Showroom (Elampillai)',
-            'address'   => $settings['about_store_address'] ?? "Sri Sakthi Selvi Tex\nMain Road, Elampillai,\nSalem District, Tamil Nadu - 637502",
+            'address'   => $settings['about_store_address'] ?? "Aalayam360\nMain Road, Elampillai,\nSalem District, Tamil Nadu - 637502",
             'timings'   => $settings['about_store_timings'] ?? 'Monday - Sunday: 9:00 AM - 9:00 PM',
             'map_link'  => $settings['about_store_map_link'] ?? 'https://maps.google.com/?q=Sri+Sakthi+Selvi+Tex+Elampillai',
             'map_embed' => $settings['about_store_map_embed'] ?? ($settings['google_map_embed'] ?? ''),
@@ -59,7 +59,7 @@
             }
             $query = trim(($fallbackName ? $fallbackName . ', ' : '') . $fallbackAddress);
             if (empty($query)) {
-                $query = 'Sri Sakthi Selvi Tex, Main Road, Elampillai, Salem District, Tamil Nadu 637502';
+                $query = 'Aalayam360, Main Road, Elampillai, Salem District, Tamil Nadu 637502';
             }
             return 'https://maps.google.com/maps?q=' . urlencode($query) . '&t=&z=15&ie=UTF8&iwloc=&output=embed';
         }
@@ -895,10 +895,10 @@
                                     <div class="showroom-row-label" style="color: #ec4899;">Connect On Social Media</div>
                                     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
                                         <a href="https://wa.me/<?= $formatWaNumber($activeLoc['whatsapp'] ?? $whatsappNo) ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #25D366; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                                        <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiselvitex') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #FF0000; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
-                                        <a href="<?= esc(!empty($settings['instagram_link']) ? $settings['instagram_link'] : 'https://instagram.com/srisakthiselvitex') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #E1306C; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="Instagram Page"><i class="fa-brands fa-instagram"></i></a>
-                                        <a href="<?= esc(!empty($settings['facebook_link']) ? $settings['facebook_link'] : 'https://facebook.com/srisakthiselvitex') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #1877F2; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-                                        <a href="<?= esc(!empty($settings['twitter_link']) ? $settings['twitter_link'] : 'https://twitter.com/srisakthiselvitex') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #0f172a; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 15px;" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+                                        <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiAalayam360') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #FF0000; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
+                                        <a href="<?= esc(!empty($settings['instagram_link']) ? $settings['instagram_link'] : 'https://instagram.com/srisakthiAalayam360') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #E1306C; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="Instagram Page"><i class="fa-brands fa-instagram"></i></a>
+                                        <a href="<?= esc(!empty($settings['facebook_link']) ? $settings['facebook_link'] : 'https://facebook.com/srisakthiAalayam360') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #1877F2; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;" title="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="<?= esc(!empty($settings['twitter_link']) ? $settings['twitter_link'] : 'https://twitter.com/srisakthiAalayam360') ?>" target="_blank" style="width: 34px; height: 34px; border-radius: 8px; background: #0f172a; color: white; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 15px;" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
                                     </div>
                                 </div>
                             </div>

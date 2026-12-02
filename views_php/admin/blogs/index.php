@@ -81,7 +81,7 @@
                         </td>
                         <td style="padding: 14px 20px; color: #475569; font-size: 13px;">
                             <i class="fa-solid fa-user-pen" style="color: #94a3b8; margin-right: 4px;"></i>
-                            <?= esc($b['author'] ?: 'Selvi Tex') ?>
+                            <?= esc($b['author'] ?: 'Aalayam360') ?>
                         </td>
                         <td style="padding: 14px 20px; color: #64748b; font-size: 13px;">
                             <?= !empty($b['published_at']) ? date('d M Y', strtotime($b['published_at'])) : date('d M Y', strtotime($b['created_at'])) ?>

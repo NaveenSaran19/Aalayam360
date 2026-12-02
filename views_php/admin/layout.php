@@ -474,7 +474,7 @@
 
         <?php 
             $adminDisplayName = session()->get('admin_name') ?? 'Administrator';
-            $adminDisplayEmail = session()->get('admin_email') ?? 'selvitex@gmail.com';
+            $adminDisplayEmail = session()->get('admin_email') ?? 'Aalayam360@gmail.com';
             $adminInitials = strtoupper(substr($adminDisplayName, 0, 2));
         ?>
 

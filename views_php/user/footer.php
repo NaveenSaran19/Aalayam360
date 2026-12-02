@@ -8,10 +8,10 @@
 
     $rawBizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Aalayam360';
     $bizName = trim(preg_replace('/\s*est\.?\s*\d{4}/i', '', $rawBizName)) ?: 'Aalayam360';
-    $bizAddress = !empty($settings['business_address']) ? $settings['business_address'] : (!empty($settings['about_store_address']) ? $settings['about_store_address'] : 'D/No.13/10, Periya Mammu St, Elampillai to Chinnapampattii, Main Road, Near Bavana Ganapathi Kovil, Elampillai - 637502');
-    $phoneNo = !empty($settings['phone_no']) ? $settings['phone_no'] : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9789296751');
-    $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : (!empty($settings['about_store_whatsapp']) ? $settings['about_store_whatsapp'] : (!empty($settings['social_whatsapp']) ? $settings['social_whatsapp'] : '919789296751'));
-    $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsappNo) ?: '919789296751';
+    $bizAddress = !empty($settings['business_address']) ? $settings['business_address'] : (!empty($settings['about_store_address']) ? $settings['about_store_address'] : 'Salem, Tamil Nadu');
+    $phoneNo = !empty($settings['phone_no']) ? $settings['phone_no'] : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9087590967');
+    $whatsappNo = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : (!empty($settings['about_store_whatsapp']) ? $settings['about_store_whatsapp'] : (!empty($settings['social_whatsapp']) ? $settings['social_whatsapp'] : '919087590967'));
+    $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsappNo) ?: '919087590967';
     if (strlen($cleanWhatsapp) === 10) {
         $cleanWhatsapp = '91' . $cleanWhatsapp;
     } elseif (strlen($cleanWhatsapp) === 11 && strpos($cleanWhatsapp, '0') === 0) {
@@ -19,7 +19,7 @@
     }
     $gstNo = $settings['gst_number'] ?? '';
     $logoUrl = !empty($settings['business_logo']) ? base_url($settings['business_logo']) : base_url('assets/images/logo.png');
-    $footerEmail = !empty($settings['contact_email']) ? $settings['contact_email'] : (!empty($settings['support_email']) ? $settings['support_email'] : 'support@selvitex.com');
+    $footerEmail = !empty($settings['contact_email']) ? $settings['contact_email'] : (!empty($settings['support_email']) ? $settings['support_email'] : 'support@Aalayam360.com');
 
     // Cart Count for Mobile Bar
     $footerCartCount = 0;
@@ -124,10 +124,10 @@
 
                 <div class="footer-social-strip">
                     <a href="https://wa.me/<?= esc($cleanWhatsapp) ?>?text=<?= urlencode('Hello ' . $bizName . ', I have an inquiry about sarees.') ?>" target="_blank" aria-label="WhatsApp" class="social-icon-btn" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiselvitex') ?>" target="_blank" aria-label="YouTube" class="social-icon-btn" title="Watch on YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="<?= esc(!empty($settings['instagram_link']) ? $settings['instagram_link'] : 'https://instagram.com/srisakthiselvitex') ?>" target="_blank" aria-label="Instagram" class="social-icon-btn" title="Follow on Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="<?= esc(!empty($settings['facebook_link']) ? $settings['facebook_link'] : 'https://facebook.com/srisakthiselvitex') ?>" target="_blank" aria-label="Facebook" class="social-icon-btn" title="Follow on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="<?= esc(!empty($settings['twitter_link']) ? $settings['twitter_link'] : 'https://twitter.com/srisakthiselvitex') ?>" target="_blank" aria-label="Twitter / X" class="social-icon-btn" title="Follow on Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="<?= esc(!empty($settings['youtube_link']) ? $settings['youtube_link'] : 'https://youtube.com/@srisakthiAalayam360') ?>" target="_blank" aria-label="YouTube" class="social-icon-btn" title="Watch on YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="<?= esc(!empty($settings['instagram_link']) ? $settings['instagram_link'] : 'https://instagram.com/srisakthiAalayam360') ?>" target="_blank" aria-label="Instagram" class="social-icon-btn" title="Follow on Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="<?= esc(!empty($settings['facebook_link']) ? $settings['facebook_link'] : 'https://facebook.com/srisakthiAalayam360') ?>" target="_blank" aria-label="Facebook" class="social-icon-btn" title="Follow on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="<?= esc(!empty($settings['twitter_link']) ? $settings['twitter_link'] : 'https://twitter.com/srisakthiAalayam360') ?>" target="_blank" aria-label="Twitter / X" class="social-icon-btn" title="Follow on Twitter"><i class="fa-brands fa-x-twitter"></i></a>
                 </div>
             </div>
 
@@ -227,7 +227,7 @@
      (Cart & Account profile are conveniently accessible in the top header)
      ========================================================================== -->
 <?php 
-    $callPhone = !empty($phoneNo) ? $phoneNo : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9789296751');
+    $callPhone = !empty($phoneNo) ? $phoneNo : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9087590967');
     $cleanCallPhone = preg_replace('/[^0-9+]/', '', $callPhone);
 ?>
 <nav class="mobile-bottom-app-bar" aria-label="Mobile Navigation">
@@ -263,7 +263,7 @@
 
 <!-- Floating Action Buttons -->
 <?php 
-    $callPhone = !empty($phoneNo) ? $phoneNo : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9789296751');
+    $callPhone = !empty($phoneNo) ? $phoneNo : (!empty($settings['about_store_phone']) ? $settings['about_store_phone'] : '9087590967');
     $cleanCallPhone = preg_replace('/[^0-9+]/', '', $callPhone);
 ?>
 <div class="floating-contact-container">

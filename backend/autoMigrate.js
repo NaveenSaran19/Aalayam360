@@ -80,9 +80,9 @@ async function autoMigrate() {
         if (missingTables.length === 0) {
             console.log('[AutoMigrate] All core tables verified in database. Checking branding settings...');
             try {
-                const [bRows] = await dbPromise.query("SELECT `value` FROM settings WHERE `key` = 'business_name' LIMIT 1");
-                const currentName = bRows && bRows[0] ? String(bRows[0].value || '') : '';
-                if (!currentName || currentName.toLowerCase().includes('selvi tex')) {
+                const [pRows] = await dbPromise.query("SELECT `value` FROM settings WHERE `key` = 'phone_no' LIMIT 1");
+                const currentPhone = pRows && pRows[0] ? String(pRows[0].value || '') : '';
+                if (!currentPhone || currentPhone.includes('9789296751')) {
                     const brandUpdates = [
                         ['business_name', 'Aalayam360'],
                         ['short_name', 'Aalayam360'],
@@ -90,12 +90,33 @@ async function autoMigrate() {
                         ['favicon', 'uploads/settings/aalayam360_logo.jpg'],
                         ['home_why_choose_title', 'Why Choose Aalayam360?'],
                         ['about_store_title', 'About Aalayam360'],
-                        ['contact_us_heading_text', 'Get in Touch with Aalayam360']
+                        ['contact_us_heading_text', 'Get in Touch with Aalayam360'],
+                        ['phone_no', '9087590967'],
+                        ['about_store_phone', '9087590967'],
+                        ['whatsapp_no', '919087590967'],
+                        ['about_store_whatsapp', '919087590967'],
+                        ['social_whatsapp', '919087590967'],
+                        ['whatsapp_support_number', '919087590967'],
+                        ['business_address', 'Salem, Tamil Nadu'],
+                        ['about_store_address', 'Salem, Tamil Nadu'],
+                        ['location_link', 'https://maps.google.com/?q=Salem+Tamil+Nadu'],
+                        ['about_store_map_link', 'https://maps.google.com/?q=Salem+Tamil+Nadu'],
+                        ['google_map_embed', 'https://maps.google.com/maps?q=Salem+Tamil+Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed'],
+                        ['about_store_map_embed', 'https://maps.google.com/maps?q=Salem+Tamil+Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed'],
+                        ['about_store_locations', JSON.stringify([{
+                            name: 'Flagship Showroom (Salem)',
+                            address: 'Salem, Tamil Nadu',
+                            timings: 'Monday - Sunday: 9:00 AM - 9:00 PM',
+                            map_link: 'https://maps.google.com/?q=Salem+Tamil+Nadu',
+                            map_embed: 'https://maps.google.com/maps?q=Salem+Tamil+Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed',
+                            phone: '9087590967',
+                            whatsapp: '919087590967'
+                        }])]
                     ];
                     for (const [k, v] of brandUpdates) {
                         await dbPromise.query('INSERT INTO settings (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)', [k, v]);
                     }
-                    console.log('[AutoMigrate] Updated branding settings to Aalayam360.');
+                    console.log('[AutoMigrate] Updated branding, mobile (9087590967), and address (Salem, Tamil Nadu) to Aalayam360.');
                 }
             } catch (brandErr) {
                 console.warn('[AutoMigrate] Branding sync warning:', brandErr.message);

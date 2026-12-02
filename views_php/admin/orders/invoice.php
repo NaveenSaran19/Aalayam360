@@ -488,12 +488,12 @@
         <!-- Header -->
         <div class="invoice-header">
             <div class="brand-block">
-                <h1><?= esc($settings['business_name'] ?? 'Sri Sakthi Selvi Tex') ?></h1>
+                <h1><?= esc($settings['business_name'] ?? 'Aalayam360') ?></h1>
                 <div class="brand-meta">
                     <strong>Authentic Elampillai Handloom Sarees</strong><br>
                     <?= esc($settings['business_address'] ?? 'Elampillai, Salem District, Tamil Nadu, India - 637502') ?><br>
                     <span><strong>Phone:</strong> <?= esc($settings['phone_no'] ?? '+91 98765 43210') ?></span> &bull; 
-                    <span><strong>Email:</strong> <?= esc($settings['contact_email'] ?? 'support@selvitex.com') ?></span><br>
+                    <span><strong>Email:</strong> <?= esc($settings['contact_email'] ?? 'support@Aalayam360.com') ?></span><br>
                     <?php if(!empty($settings['gst_number'])): ?>
                         <span><strong>GSTIN:</strong> <?= esc($settings['gst_number']) ?></span>
                     <?php endif; ?>
@@ -680,7 +680,7 @@
             <div class="signature-box">
                 <div class="signature-line"></div>
                 <div class="signature-label">Authorized Signatory</div>
-                <div style="font-size: 10px; color: var(--text-muted);"><?= esc($settings['business_name'] ?? 'Sri Sakthi Selvi Tex') ?></div>
+                <div style="font-size: 10px; color: var(--text-muted);"><?= esc($settings['business_name'] ?? 'Aalayam360') ?></div>
             </div>
         </div>
 

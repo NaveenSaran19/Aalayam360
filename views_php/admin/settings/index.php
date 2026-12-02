@@ -76,7 +76,7 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                     <div class="form-group">
                         <label class="form-label">Business Name</label>
-                        <input type="text" name="business_name" class="premium-input" value="<?= esc($settings['business_name'] ?? 'Sri Sakthi Selvi Tex') ?>">
+                        <input type="text" name="business_name" class="premium-input" value="<?= esc($settings['business_name'] ?? 'Aalayam360') ?>">
                     </div>
                     
                     <div class="form-group">
@@ -131,7 +131,7 @@
                 <?php
                     $curLogoUrl = (!empty($settings['business_logo'])) ? base_url($settings['business_logo']) : base_url('assets/images/logo.png');
                     $curFaviconUrl = (!empty($settings['favicon'])) ? base_url($settings['favicon']) : ((!empty($settings['business_logo'])) ? base_url($settings['business_logo']) : base_url('assets/images/logo.png'));
-                    $bizDisplayName = (!empty($settings['business_name'])) ? $settings['business_name'] : 'Selvi Tex';
+                    $bizDisplayName = (!empty($settings['business_name'])) ? $settings['business_name'] : 'Aalayam360';
                 ?>
                 <div class="branding-media-grid">
                     <!-- 1. Storefront Business Logo Card with Live Simulator -->
@@ -319,7 +319,7 @@
                         </div>
 
                         <div id="simSampleHeading" style="font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 6px; line-height: 1.3;">
-                            Sri Sakthi Selvi Tex — Master Weavers of Salem
+                            Aalayam360 — Master Weavers of Salem
                         </div>
                         <div id="simSampleSubheading" style="font-size: 14.5px; font-weight: 600; color: #b45309; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
                             Authentic Pure Silk &amp; Elampillai Handloom Sarees
@@ -361,17 +361,17 @@
                     
                     <div class="form-group">
                         <label class="form-label"><i class="fa-brands fa-youtube" style="color: #FF0000; margin-right: 5px;"></i> YouTube Channel Link</label>
-                        <input type="text" name="youtube_link" class="premium-input" placeholder="e.g. https://youtube.com/@srisakthiselvitex" value="<?= esc($settings['youtube_link'] ?? '') ?>">
+                        <input type="text" name="youtube_link" class="premium-input" placeholder="e.g. https://youtube.com/@srisakthiAalayam360" value="<?= esc($settings['youtube_link'] ?? '') ?>">
                     </div>
 
                     <div class="form-group">
                         <label class="form-label"><i class="fa-brands fa-facebook" style="color: #1877F2; margin-right: 5px;"></i> Facebook Link</label>
-                        <input type="text" name="facebook_link" class="premium-input" placeholder="e.g. https://facebook.com/srisakthiselvitex" value="<?= esc($settings['facebook_link'] ?? '') ?>">
+                        <input type="text" name="facebook_link" class="premium-input" placeholder="e.g. https://facebook.com/srisakthiAalayam360" value="<?= esc($settings['facebook_link'] ?? '') ?>">
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label"><i class="fa-brands fa-instagram" style="color: #E4405F; margin-right: 5px;"></i> Instagram Link</label>
-                        <input type="text" name="instagram_link" class="premium-input" placeholder="e.g. https://instagram.com/srisakthiselvitex" value="<?= esc($settings['instagram_link'] ?? '') ?>">
+                        <input type="text" name="instagram_link" class="premium-input" placeholder="e.g. https://instagram.com/srisakthiAalayam360" value="<?= esc($settings['instagram_link'] ?? '') ?>">
                     </div>
                     
                     <div class="form-group">
@@ -1162,7 +1162,7 @@
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label class="form-label" style="font-size: 12px; font-weight: 600;">Right Heading Text</label>
-                                        <input type="text" name="contact_us_heading_text" class="premium-input" placeholder="e.g. Get in Touch with Selvi Tex" value="<?= esc($settings['contact_us_heading_text'] ?? 'Get in Touch with Selvi Tex') ?>">
+                                        <input type="text" name="contact_us_heading_text" class="premium-input" placeholder="e.g. Get in Touch with Aalayam360" value="<?= esc($settings['contact_us_heading_text'] ?? 'Get in Touch with Aalayam360') ?>">
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0; grid-column: span 2;">
                                         <label class="form-label" style="font-size: 12px; font-weight: 600;">Right Subtitle / Highlight</label>
@@ -2276,8 +2276,8 @@
                                 <div class="homepage-config-header-left">
                                     <div class="homepage-config-icon"><i class="fa-solid fa-crown" style="color: #d4af37;"></i></div>
                                     <div>
-                                        <h3 class="homepage-config-title">Why Choose Selvi Tex Section</h3>
-                                        <p class="homepage-config-desc">Showcase why customers should choose Selvi Tex directly below the YouTube Shorts showcase on your home page.</p>
+                                        <h3 class="homepage-config-title">Why Choose Aalayam360 Section</h3>
+                                        <p class="homepage-config-desc">Showcase why customers should choose Aalayam360 directly below the YouTube Shorts showcase on your home page.</p>
                                     </div>
                                 </div>
                                 <div class="homepage-config-header-right">
@@ -2440,7 +2440,7 @@
                                     <div class="homepage-config-grid-2" style="margin-bottom: 16px;">
                                         <div>
                                             <label class="form-label" style="font-size: 13px; font-weight: 700; color: #1e293b;"><i class="fa-solid fa-heading" style="color: #ec4899; margin-right: 6px;"></i> Section Title</label>
-                                            <input type="text" name="about_store_title" class="premium-input" value="<?= esc($settings['about_store_title'] ?? 'About Selvi Tex') ?>" placeholder="e.g. About Selvi Tex">
+                                            <input type="text" name="about_store_title" class="premium-input" value="<?= esc($settings['about_store_title'] ?? 'About Aalayam360') ?>" placeholder="e.g. About Aalayam360">
                                         </div>
                                         <div>
                                             <label class="form-label" style="font-size: 13px; font-weight: 700; color: #1e293b;"><i class="fa-solid fa-tag" style="color: #d4af37; margin-right: 6px;"></i> Subtitle / Tagline</label>
@@ -2466,12 +2466,12 @@
                                     if (empty($storeLocations)) {
                                         $storeLocations = [[
                                             'name'      => 'Flagship Showroom (Elampillai)',
-                                            'address'   => $settings['about_store_address'] ?? "Sri Sakthi Selvi Tex\nMain Road, Elampillai,\nSalem District, Tamil Nadu - 637502",
+                                            'address'   => $settings['about_store_address'] ?? "Aalayam360\nMain Road, Elampillai,\nSalem District, Tamil Nadu - 637502",
                                             'timings'   => $settings['about_store_timings'] ?? 'Monday - Sunday: 9:00 AM - 9:00 PM',
                                             'map_link'  => $settings['about_store_map_link'] ?? 'https://maps.google.com/?q=Sri+Sakthi+Selvi+Tex+Elampillai',
                                             'map_embed' => $settings['about_store_map_embed'] ?? ($settings['google_map_embed'] ?? ''),
-                                            'phone'     => $settings['about_store_phone'] ?? '9789296751',
-                                            'whatsapp'  => $settings['about_store_whatsapp'] ?? '9789296751'
+                                            'phone'     => $settings['about_store_phone'] ?? '9087590967',
+                                            'whatsapp'  => $settings['about_store_whatsapp'] ?? '9087590967'
                                         ]];
                                     }
                                 ?>
@@ -2524,11 +2524,11 @@
                                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px;">
                                                 <div>
                                                     <label class="form-label" style="font-size: 12px; margin-bottom: 4px;"><i class="fa-solid fa-phone" style="color: #10b981;"></i> Customer Care / Phone</label>
-                                                    <input type="text" name="about_store_locations[<?= $locIdx ?>][phone]" value="<?= esc($loc['phone'] ?? '9789296751') ?>" class="premium-input" style="font-size: 13px;">
+                                                    <input type="text" name="about_store_locations[<?= $locIdx ?>][phone]" value="<?= esc($loc['phone'] ?? '9087590967') ?>" class="premium-input" style="font-size: 13px;">
                                                 </div>
                                                 <div>
                                                     <label class="form-label" style="font-size: 12px; margin-bottom: 4px;"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> WhatsApp Inquiries Number</label>
-                                                    <input type="text" name="about_store_locations[<?= $locIdx ?>][whatsapp]" value="<?= esc($loc['whatsapp'] ?? '9789296751') ?>" class="premium-input" style="font-size: 13px;">
+                                                    <input type="text" name="about_store_locations[<?= $locIdx ?>][whatsapp]" value="<?= esc($loc['whatsapp'] ?? '9087590967') ?>" class="premium-input" style="font-size: 13px;">
                                                 </div>
                                             </div>
 

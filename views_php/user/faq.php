@@ -1,4 +1,4 @@
-<?= view('user/header', ['meta_title' => $title ?? 'Frequently Asked Questions (FAQ) | Selvi Tex']) ?>
+<?= view('user/header', ['meta_title' => $title ?? 'Frequently Asked Questions (FAQ) | Aalayam360']) ?>
 
 <main style="flex-grow: 1; background-color: #fafafa; padding-bottom: 60px;">
     <!-- Breadcrumb Header -->

@@ -1,7 +1,7 @@
 <?= view('user/header', [
-    'meta_title' => 'Saree Care Blogs & Handloom Stories | ' . ($settings['short_name'] ?? 'Selvi Tex'),
-    'meta_description' => 'Stay updated with Elampillai weaving heritage, saree styling guides, care tips, and festive collections from Selvi Tex.',
-    'meta_keywords' => 'saree care, Elampillai handlooms, saree blogs, silk saree maintenance, Selvi Tex'
+    'meta_title' => 'Saree Care Blogs & Handloom Stories | ' . ($settings['short_name'] ?? 'Aalayam360'),
+    'meta_description' => 'Stay updated with Elampillai weaving heritage, saree styling guides, care tips, and festive collections from Aalayam360.',
+    'meta_keywords' => 'saree care, Elampillai handlooms, saree blogs, silk saree maintenance, Aalayam360'
 ]) ?>
 
 <?php
@@ -20,7 +20,7 @@
                 <span style="color: #f1f5f9;">Saree Care Blogs</span>
             </div>
             <h1 style="font-size: 38px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.5px;">Saree Care &amp; Handloom Stories</h1>
-            <p style="font-size: 17px; color: #cbd5e1; margin: 0; line-height: 1.5;">Stay updated with the latest trends, weaving artistry, care tips, and festive stories from <?= esc($settings['business_name'] ?? 'Selvi Tex') ?>.</p>
+            <p style="font-size: 17px; color: #cbd5e1; margin: 0; line-height: 1.5;">Stay updated with the latest trends, weaving artistry, care tips, and festive stories from <?= esc($settings['business_name'] ?? 'Aalayam360') ?>.</p>
         </div>
     </section>
 
@@ -38,7 +38,7 @@
                 <div class="blog-content" style="padding: 24px; flex-grow: 1; display: flex; flex-direction: column;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 13px; color: #64748b;">
                         <span><i class="fa-regular fa-calendar-days" style="margin-right: 5px; color: #b45309;"></i><?= $pubDate ?></span>
-                        <span><i class="fa-regular fa-user" style="margin-right: 5px;"></i><?= esc($blog['author'] ?? 'Selvi Tex') ?></span>
+                        <span><i class="fa-regular fa-user" style="margin-right: 5px;"></i><?= esc($blog['author'] ?? 'Aalayam360') ?></span>
                     </div>
                     <h2 class="blog-title" style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 12px; line-height: 1.4;">
                         <a href="<?= $blogUrl ?>" style="color: inherit; text-decoration: none;"><?= esc($blog['title']) ?></a>

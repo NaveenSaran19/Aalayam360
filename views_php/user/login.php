@@ -2,8 +2,8 @@
 
 <?php
     $logoUrl = (!empty($settings['business_logo'])) ? base_url($settings['business_logo']) : base_url('assets/images/logo.png');
-    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Sri Sakthi Selvi Tex';
-    $shortName = !empty($settings['short_name']) ? $settings['short_name'] : 'Selvi Tex';
+    $bizName = !empty($settings['business_name']) ? $settings['business_name'] : 'Aalayam360';
+    $shortName = !empty($settings['short_name']) ? $settings['short_name'] : 'Aalayam360';
 ?>
 
 <style>

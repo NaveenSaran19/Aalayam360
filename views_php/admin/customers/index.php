@@ -224,7 +224,7 @@
                                 </td>
                                 <td>
                                     <div style="font-size: 13px; display: flex; flex-direction: column; gap: 6px;">
-                                        <a href="mailto:<?= esc($enq['email']) ?>?subject=<?= urlencode('Reply from Selvi Tex - Regarding your enquiry') ?>" style="color: #ec4899; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">
+                                        <a href="mailto:<?= esc($enq['email']) ?>?subject=<?= urlencode('Reply from Aalayam360 - Regarding your enquiry') ?>" style="color: #ec4899; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">
                                             <i class="fa-solid fa-envelope" style="font-size: 11px; color: #ec4899;"></i> <?= esc($enq['email']) ?>
                                         </a>
                                         <?php if(!empty($enq['phone'])): 
@@ -235,7 +235,7 @@
                                                     <i class="fa-solid fa-phone" style="font-size: 11px;"></i> <?= esc($enq['phone']) ?>
                                                 </a>
                                                 <?php if(!empty($cleanPhone)): ?>
-                                                    <a href="https://wa.me/<?= (strlen($cleanPhone) === 10 ? '91' . $cleanPhone : $cleanPhone) ?>?text=<?= urlencode('Hello ' . $enq['name'] . ', thank you for contacting Sri Sakthi Selvi Tex! We received your enquiry: "' . mb_substr($enq['message'], 0, 50) . '...". How can we assist you?') ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 4px; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-decoration: none; border: 1px solid #bbf7d0;" title="Reply directly on WhatsApp">
+                                                    <a href="https://wa.me/<?= (strlen($cleanPhone) === 10 ? '91' . $cleanPhone : $cleanPhone) ?>?text=<?= urlencode('Hello ' . $enq['name'] . ', thank you for contacting Aalayam360! We received your enquiry: "' . mb_substr($enq['message'], 0, 50) . '...". How can we assist you?') ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 4px; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-decoration: none; border: 1px solid #bbf7d0;" title="Reply directly on WhatsApp">
                                                         <i class="fa-brands fa-whatsapp" style="color: #25D366; font-size: 12px;"></i> Reply on WhatsApp
                                                     </a>
                                                 <?php endif; ?>

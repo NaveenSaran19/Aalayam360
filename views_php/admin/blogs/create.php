@@ -88,7 +88,7 @@
 
                     <div style="margin-bottom: 16px;">
                         <label for="meta_title" style="display: block; font-weight: 600; color: #334155; margin-bottom: 6px; font-size: 13.5px;">SEO Meta Title</label>
-                        <input type="text" id="meta_title" name="meta_title" value="<?= old('meta_title') ?>" placeholder="e.g. Elampillai Handloom Sarees Guide | Selvi Tex" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
+                        <input type="text" id="meta_title" name="meta_title" value="<?= old('meta_title') ?>" placeholder="e.g. Elampillai Handloom Sarees Guide | Aalayam360" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
                     </div>
 
                     <div style="margin-bottom: 16px;">
@@ -119,7 +119,7 @@
 
                     <div style="margin-bottom: 18px;">
                         <label for="author" style="display: block; font-weight: 600; color: #334155; margin-bottom: 6px; font-size: 13.5px;">Author Name</label>
-                        <input type="text" id="author" name="author" value="<?= old('author', 'Selvi Tex Master Weaver') ?>" placeholder="Selvi Tex" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
+                        <input type="text" id="author" name="author" value="<?= old('author', 'Aalayam360 Master Weaver') ?>" placeholder="Aalayam360" style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
                     </div>
 
                     <div style="margin-bottom: 20px;">

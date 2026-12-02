@@ -48,14 +48,14 @@
         }
     }
 
-    $whatsappPhone = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919789296751';
+    $whatsappPhone = !empty($settings['whatsapp_no']) ? $settings['whatsapp_no'] : '919087590967';
     $whatsappPhone = preg_replace('/[^0-9]/', '', $whatsappPhone);
     if (strlen($whatsappPhone) === 10) {
         $whatsappPhone = '91' . $whatsappPhone;
     } elseif (strlen($whatsappPhone) === 11 && strpos($whatsappPhone, '0') === 0) {
         $whatsappPhone = '91' . substr($whatsappPhone, 1);
     }
-    $productEnquiryText = urlencode("Hello Selvi Tex, I am interested in " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
+    $productEnquiryText = urlencode("Hello Aalayam360, I am interested in " . $product['name'] . " (" . base_url('product/' . $product['slug']) . ")");
     
     // Distinct colors & sizes
     $distinctColors = [];
@@ -823,7 +823,7 @@
             <div style="margin-top: 14px; margin-bottom: 8px;">
                 <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #475569; cursor: pointer; user-select: none;">
                     <input type="checkbox" name="subscribe_newsletter" value="1" checked style="accent-color: #ec4899; width: 16px; height: 16px;">
-                    <span>Add me to Selvi Tex family newsletter to receive early weaver drops &amp; festive discounts</span>
+                    <span>Add me to Aalayam360 family newsletter to receive early weaver drops &amp; festive discounts</span>
                 </label>
             </div>
 
@@ -1085,7 +1085,7 @@
                        style="flex: 1; background: #ec4899; color: #ffffff; text-align: center; padding: 8px 6px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 12px; display: flex; justify-content: center; align-items: center; gap: 4px; transition: all 0.2s;">
                         <i class="fa-solid fa-bolt"></i> <span class="btn-text">Buy Now</span>
                     </a>
-                    <a href="https://wa.me/<?= esc($whatsappPhone) ?>?text=<?= urlencode("Hello Selvi Tex, I am interested in " . $rp['name'] . " (" . base_url('product/' . $rp['slug']) . ")") ?>" target="_blank" class="card-whatsapp-btn" style="width: 36px; height: 36px; background: #25D366; color: white; display: flex; justify-content: center; align-items: center; border-radius: 6px; text-decoration: none; flex-shrink: 0;" title="Product Enquiry on WhatsApp">
+                    <a href="https://wa.me/<?= esc($whatsappPhone) ?>?text=<?= urlencode("Hello Aalayam360, I am interested in " . $rp['name'] . " (" . base_url('product/' . $rp['slug']) . ")") ?>" target="_blank" class="card-whatsapp-btn" style="width: 36px; height: 36px; background: #25D366; color: white; display: flex; justify-content: center; align-items: center; border-radius: 6px; text-decoration: none; flex-shrink: 0;" title="Product Enquiry on WhatsApp">
                         <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i>
                     </a>
                 </div>

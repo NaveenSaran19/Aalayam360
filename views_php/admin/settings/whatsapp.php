@@ -60,7 +60,7 @@
 
                 <div class="form-group">
                     <label class="form-label" style="font-weight: 600; display: block; margin-bottom: 8px;">Store Support WhatsApp Number</label>
-                    <input type="text" name="whatsapp_support_number" class="premium-input" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" value="<?= esc($settings['whatsapp_support_number'] ?? '919789296751') ?>" placeholder="e.g. 919789296751">
+                    <input type="text" name="whatsapp_support_number" class="premium-input" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;" value="<?= esc($settings['whatsapp_support_number'] ?? '919087590967') ?>" placeholder="e.g. 919087590967">
                 </div>
 
                 <div class="form-group">
@@ -86,7 +86,7 @@
         <p style="color: #64748b; font-size: 13.5px; margin-bottom: 20px;">Send an instant test order confirmation alert to verify your WhatsApp API credentials.</p>
 
         <div style="display: flex; gap: 12px; max-width: 600px; margin-bottom: 20px;">
-            <input type="text" id="testPhoneInput" class="premium-input" style="flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;" placeholder="Enter 10-digit mobile number (e.g. 9789296751)" value="9789296751">
+            <input type="text" id="testPhoneInput" class="premium-input" style="flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1;" placeholder="Enter 10-digit mobile number (e.g. 9087590967)" value="9087590967">
             <button type="button" onclick="sendTestWhatsApp()" style="background: #0f172a; color: #fff; padding: 10px 22px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">
                 Send Test
             </button>
