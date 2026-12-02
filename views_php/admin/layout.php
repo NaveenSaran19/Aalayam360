@@ -329,6 +329,10 @@
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="menu-item-text">Orders</span>
             </a>
+            <a href="<?= base_url('admin/ai-studio') ?>" class="menu-item <?= (strpos(current_url(), 'admin/ai-studio') !== false) ? 'active' : '' ?>" data-tooltip="AI Saree Studio">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span class="menu-item-text">AI Saree Studio</span>
+            </a>
 
             <div class="sidebar-heading"><span>Customers & Reviews</span></div>
             <?php 

@@ -690,6 +690,13 @@
             </a>
         </div>
 
+        <!-- AI Saree Studio: Virtual Saree Try-On Button -->
+        <button type="button" id="openAiTryonBtn" class="btn-ai-tryon-trigger">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Try This Saree on Me</span>
+            <span class="ai-sparkle-pill">AI Try-On</span>
+        </button>
+
         <!-- Storefront Trust Strip (4 Reassurance Pillars) -->
         <div class="storefront-trust-strip">
             <div class="trust-pillar-item">
@@ -2162,5 +2169,9 @@ document.addEventListener('keydown', function(e) {
     }
 }
 </style>
+
+<link rel="stylesheet" href="<?= base_url('assets/css/ai-saree-studio.css') ?>?v=<?= time() ?>">
+<?= view('user/ai_tryon_modal', ['product' => $product]) ?>
+<script src="<?= base_url('assets/js/ai-saree-studio.js') ?>?v=<?= time() ?>"></script>
 
 <?= view('user/footer') ?>

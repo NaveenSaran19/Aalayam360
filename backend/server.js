@@ -9,6 +9,7 @@ const db = require('./db');
 const models = require('./models');
 const { renderView } = require('./viewEngine');
 const { autoMigrate } = require('./autoMigrate');
+const { ensureAiStudioTable, registerAiStudioRoutes } = require('./aiStudio');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -1312,10 +1313,14 @@ app.post('/api/products', async (req, res) => {
     res.status(201).json({ message: 'Product created', id: result.insertId });
 });
 
+// Register AI Saree Studio Routes (Admin Model Generator & Customer Virtual Try-On)
+registerAiStudioRoutes(app, { requireAdmin, models, renderView, commonViewData });
+
 // Start Server
 async function startServer() {
     try {
         await autoMigrate();
+        await ensureAiStudioTable(models.dbPromise);
     } catch (err) {
         console.error('[Startup] Auto-migration error:', err.message);
     }
