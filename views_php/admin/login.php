@@ -140,16 +140,16 @@
 
                     <div class="form-group">
                         <label class="form-label" for="adminEmail">
-                            <span>Admin Email Address</span>
+                            <span>Admin Username / Email</span>
                         </label>
                         <div class="input-icon-wrapper">
-                            <i class="fa-solid fa-envelope input-icon-prefix"></i>
+                            <i class="fa-solid fa-user input-icon-prefix"></i>
                             <input 
-                                type="email" 
+                                type="text" 
                                 id="adminEmail" 
                                 name="email" 
                                 class="form-control" 
-                                placeholder="Enter admin email address" 
+                                placeholder="Enter admin username or email" 
                                 value="<?= esc(old('email', '')) ?>" 
                                 required 
                                 autofocus 
