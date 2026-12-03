@@ -11,7 +11,7 @@
                         $bTitle = !empty($b['title']) ? $b['title'] : 'Pure Silk & Handloom Sarees';
                         $bLink = !empty($b['link_url']) ? $b['link_url'] : (!empty($b['link']) ? $b['link'] : base_url('collections/new-arrivals'));
                     ?>
-                        <div class="hero-slide <?= $bIdx === 0 ? 'active' : '' ?>" data-index="<?= $bIdx ?>">
+                        <div class="hero-slide <?= $bIdx == 0 ? 'active' : '' ?>" data-index="<?= $bIdx ?>">
                             <div class="hero-media-box">
                                 <?php if($bMediaType === 'video'): ?>
                                     <video autoplay loop muted playsinline class="hero-slide-media hero-video">
@@ -84,7 +84,7 @@
                 <!-- Hero Indicator Dots -->
                 <div class="hero-slider-dots" id="heroSliderDots">
                     <?php foreach($hero_banners as $dIdx => $dBanner): ?>
-                        <button type="button" class="hero-dot <?= $dIdx === 0 ? 'active' : '' ?>" data-slide="<?= $dIdx ?>" aria-label="Go to slide <?= $dIdx + 1 ?>"></button>
+                        <button type="button" class="hero-dot <?= $dIdx == 0 ? 'active' : '' ?>" data-slide="<?= $dIdx ?>" aria-label="Go to slide <?= $dIdx + 1 ?>"></button>
                     <?php endforeach; ?>
                 </div>
 
@@ -1937,7 +1937,7 @@
                     $badgeColor = ($chPlatform === 'instagram') ? '#e1306c' : (($chPlatform === 'facebook') ? '#1877f2' : '#ef4444');
                 ?>
                     <button type="button" 
-                            class="shorts-subcat-card <?= $index === 0 ? 'active' : '' ?>" 
+                            class="shorts-subcat-card <?= $index == 0 ? 'active' : '' ?>" 
                             data-channel="<?= esc($ch['name']) ?>"
                             data-platform="<?= esc($chPlatform) ?>"
                             title="<?= esc($ch['name']) ?> (<?= ucfirst($chPlatform) ?>)">
@@ -2136,7 +2136,7 @@
                                         $szVarId = !empty($szVariant['id']) ? (int)$szVariant['id'] : '';
                                         $szStock = isset($szVariant['stock']) ? (int)$szVariant['stock'] : 1;
                                     ?>
-                                        <span class="card-size-pill <?= $sIdx === 0 ? 'active' : '' ?>" 
+                                        <span class="card-size-pill <?= $sIdx == 0 ? 'active' : '' ?>" 
                                               data-size="<?= esc($sz) ?>"
                                               data-price="<?= esc(number_format($szSale, 2, '.', '')) ?>"
                                               data-original-price="<?= esc($szOrig > $szSale ? number_format($szOrig, 2, '.', '') : '') ?>"
