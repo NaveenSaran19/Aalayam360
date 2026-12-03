@@ -20,10 +20,8 @@
                                 <?php else: ?>
                                     <img src="<?= $bMediaUrl ?>" alt="<?= esc($bTitle) ?>" class="hero-slide-media" onerror="this.onerror=null;this.src='<?= base_url('assets/images/placeholder.jpg') ?>';">
                                 <?php endif; ?>
-                                <div class="hero-overlay-scrim"></div>
                             </div>
                             <div class="hero-content">
-                                <span class="hero-tagline"><i class="fa-solid fa-sparkles"></i> NEW COLLECTION</span>
                                 <h1 class="hero-title">TIMELESS STYLE</h1>
                                 <p class="hero-subtitle">
                                     <em class="hero-sub-italic">For Every Chapter</em><br>
@@ -50,10 +48,8 @@
                             <video autoplay loop muted playsinline class="hero-slide-media hero-video">
                                 <source src="https://static.videezy.com/system/resources/previews/000/041/192/original/4K_Silk_Fabric_Background_1.mp4" type="video/mp4">
                             </video>
-                            <div class="hero-overlay-scrim"></div>
                         </div>
                         <div class="hero-content">
-                            <span class="hero-tagline"><i class="fa-solid fa-sparkles"></i> NEW COLLECTION</span>
                             <h1 class="hero-title">TIMELESS STYLE</h1>
                             <p class="hero-subtitle">
                                 <em class="hero-sub-italic">For Every Chapter</em><br>
