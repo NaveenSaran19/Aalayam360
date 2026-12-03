@@ -802,6 +802,9 @@ header.main-header,
 .hero-section {
     position: relative !important;
     max-width: 1380px !important;
+    height: 80vh !important;
+    min-height: 620px !important;
+    max-height: 860px !important;
     margin: 16px auto !important;
     border-radius: var(--theme-radius-hero) !important;
     overflow: hidden !important;
@@ -810,12 +813,27 @@ header.main-header,
     padding: 0 !important;
 }
 
+.hero-slides-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
 .hero-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
     display: flex !important;
     align-items: center !important;
-    min-height: 520px !important;
-    position: relative !important;
-    padding: 40px 60px !important;
+    padding: 48px 72px !important;
+}
+
+.hero-slide-media {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
 }
 
 .hero-content {
@@ -1394,9 +1412,13 @@ header.main-header,
 }
 
 @media (max-width: 768px) {
+    .hero-section {
+        height: 62vh !important;
+        min-height: 460px !important;
+        max-height: 560px !important;
+    }
     .hero-slide {
         padding: 30px 20px !important;
-        min-height: 420px !important;
     }
     .hero-title {
         font-size: 28px !important;
