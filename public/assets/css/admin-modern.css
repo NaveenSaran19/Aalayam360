@@ -23,10 +23,31 @@
    Sidebar Floating Border-Radius & One-by-One Color Themes
    ========================================================================== */
 :root {
-    --sidebar-bg-themed: linear-gradient(180deg, #1c1917 0%, #292524 100%);
-    --sidebar-border-themed: rgba(212, 175, 55, 0.22);
-    --sidebar-active-bg-themed: rgba(212, 175, 55, 0.16);
-    --sidebar-active-color-themed: #f3d27a;
+    --sidebar-bg-themed: linear-gradient(180deg, #ec4899 0%, #db2777 55%, #be185d 100%);
+    --sidebar-border-themed: rgba(244, 114, 182, 0.35);
+    --sidebar-active-bg-themed: rgba(255, 255, 255, 0.2);
+    --sidebar-active-color-themed: #ffffff;
+}
+
+html[data-sidebar-theme="pink"] {
+    --sidebar-bg-themed: linear-gradient(180deg, #ec4899 0%, #db2777 55%, #be185d 100%);
+    --sidebar-border-themed: rgba(244, 114, 182, 0.35);
+    --sidebar-active-bg-themed: rgba(255, 255, 255, 0.22);
+    --sidebar-active-color-themed: #ffffff;
+}
+
+html[data-sidebar-theme="pink"] .sidebar-heading {
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-sidebar-theme="pink"] .menu-item,
+html[data-sidebar-theme="pink"] .submenu-item {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-sidebar-theme="pink"] .brand-tag,
+html[data-sidebar-theme="pink"] .admin-role {
+    color: #fce7f3 !important;
 }
 
 html[data-sidebar-theme="charcoal"] {
@@ -220,7 +241,13 @@ html[data-sidebar-theme="ivory"] .admin-profile-card {
     box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35) !important;
 }
 
-/* Dashboard Cards */
+/* Dashboard Hero & Cards */
+.dashboard-hero-card {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 52%, #be185d 100%) !important;
+    border: 1px solid rgba(244, 114, 182, 0.35) !important;
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.24) !important;
+}
+
 .stat-card, .metric-card, .dashboard-card, .premium-card {
     border-radius: var(--radius-card) !important;
     border: 1px solid #f1f5f9 !important;

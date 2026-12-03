@@ -10,7 +10,7 @@
                 if (localStorage.getItem('admin_sidebar_collapsed') === 'true') {
                     document.documentElement.classList.add('sidebar-collapsed');
                 }
-                var savedTheme = localStorage.getItem('admin_sidebar_theme') || 'charcoal';
+                var savedTheme = localStorage.getItem('admin_sidebar_theme_v2') || 'pink';
                 document.documentElement.setAttribute('data-sidebar-theme', savedTheme);
             } catch (e) {}
         })();
@@ -521,7 +521,7 @@
             <div class="topbar-actions">
                 <button type="button" class="sidebar-theme-cycle-btn" id="sidebarThemeCycleBtn" title="Switch sidebar color (one by one)" aria-label="Switch sidebar color">
                     <span class="theme-color-dot" id="sidebarThemeDot"></span>
-                    <span class="theme-color-label" id="sidebarThemeLabel">Charcoal</span>
+                    <span class="theme-color-label" id="sidebarThemeLabel">Pink</span>
                     <i class="fa-solid fa-palette"></i>
                 </button>
                 <a href="<?= base_url('/') ?>" target="_blank" class="btn btn-store-view" title="View Storefront">
@@ -567,6 +567,7 @@
     <script>
         (function() {
             var themes = [
+                { id: 'pink',     label: 'Pink',     dot: '#ec4899' },
                 { id: 'charcoal', label: 'Charcoal', dot: '#1c1917' },
                 { id: 'maroon',   label: 'Maroon',   dot: '#6b0f27' },
                 { id: 'navy',     label: 'Navy',     dot: '#0f172a' },
@@ -583,16 +584,16 @@
                 document.documentElement.setAttribute('data-sidebar-theme', current.id);
                 if (dotEl) dotEl.style.background = current.dot;
                 if (labelEl) labelEl.textContent = current.label;
-                try { localStorage.setItem('admin_sidebar_theme', current.id); } catch (e) {}
+                try { localStorage.setItem('admin_sidebar_theme_v2', current.id); } catch (e) {}
             }
 
-            var initial = 'charcoal';
-            try { initial = localStorage.getItem('admin_sidebar_theme') || 'charcoal'; } catch (e) {}
+            var initial = 'pink';
+            try { initial = localStorage.getItem('admin_sidebar_theme_v2') || 'pink'; } catch (e) {}
             applyTheme(initial);
 
             if (btn) {
                 btn.addEventListener('click', function() {
-                    var activeId = document.documentElement.getAttribute('data-sidebar-theme') || 'charcoal';
+                    var activeId = document.documentElement.getAttribute('data-sidebar-theme') || 'pink';
                     var idx = themes.findIndex(function(t) { return t.id === activeId; });
                     var next = themes[(idx + 1) % themes.length];
                     applyTheme(next.id);
