@@ -1162,6 +1162,122 @@ app.get('/admin/reviews/delete/:id', requireAdmin, async (req, res) => {
     res.redirect('/admin/reviews');
 });
 
+// ==========================================
+// ADMIN BANNERS & SLIDERS CRUD ROUTES
+// ==========================================
+const bannerStorage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        const fs = require('fs');
+        const dir = path.join(__dirname, '../public/uploads/banners');
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        cb(null, dir);
+    },
+    filename: (req, file, cb) => {
+        const unique = Date.now() + '_' + Math.round(Math.random() * 1E9);
+        cb(null, unique + path.extname(file.originalname || '.jpg'));
+    }
+});
+const bannerUpload = multer({ storage: bannerStorage });
+
+app.get('/admin/banners', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        let banners = [];
+        try {
+            const [rows] = await models.dbPromise.query('SELECT * FROM banners ORDER BY id DESC');
+            banners = rows || [];
+        } catch (e) {
+            console.warn('[Banners Warning]:', e.message);
+        }
+        res.send(renderView('admin/banners/index', { ...common, banners }));
+    } catch (err) {
+        res.status(500).send('Banners Error: ' + err.message);
+    }
+});
+
+app.get('/admin/banners/create', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        res.send(renderView('admin/banners/create', common));
+    } catch (err) {
+        res.status(500).send('Create Banner Error: ' + err.message);
+    }
+});
+
+app.post('/admin/banners/store', requireAdmin, bannerUpload.single('media_url'), async (req, res) => {
+    try {
+        const { title, position, link_url, is_active } = req.body;
+        if (!req.file) {
+            req.session.flash_errors = ['Please select a banner image or video file to upload.'];
+            return res.redirect('/admin/banners/create');
+        }
+        const mediaUrl = 'uploads/banners/' + req.file.filename;
+        const mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
+        const activeFlag = (is_active === '0' || is_active === 0) ? 0 : 1;
+
+        await models.dbPromise.query(
+            'INSERT INTO banners (title, position, media_url, media_type, link_url, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())',
+            [title || '', position || 'hero_section', mediaUrl, mediaType, link_url || '', activeFlag]
+        );
+        req.session.flash_success = 'Banner created successfully!';
+        res.redirect('/admin/banners');
+    } catch (err) {
+        req.session.flash_errors = ['Error saving banner: ' + err.message];
+        res.redirect('/admin/banners/create');
+    }
+});
+
+app.get('/admin/banners/edit/:id', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        const [rows] = await models.dbPromise.query('SELECT * FROM banners WHERE id = ? LIMIT 1', [req.params.id]);
+        if (!rows || rows.length === 0) {
+            req.session.flash_error = 'Banner not found.';
+            return res.redirect('/admin/banners');
+        }
+        res.send(renderView('admin/banners/edit', { ...common, banner: rows[0] }));
+    } catch (err) {
+        res.status(500).send('Edit Banner Error: ' + err.message);
+    }
+});
+
+app.post('/admin/banners/update/:id', requireAdmin, bannerUpload.single('media_url'), async (req, res) => {
+    try {
+        const { title, position, link_url, is_active } = req.body;
+        const [rows] = await models.dbPromise.query('SELECT * FROM banners WHERE id = ? LIMIT 1', [req.params.id]);
+        if (!rows || rows.length === 0) {
+            return res.redirect('/admin/banners');
+        }
+        let mediaUrl = rows[0].media_url;
+        let mediaType = rows[0].media_type || 'image';
+        if (req.file) {
+            mediaUrl = 'uploads/banners/' + req.file.filename;
+            mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
+        }
+        const activeFlag = (is_active === '1' || is_active === 1 || is_active === 'on') ? 1 : 0;
+
+        await models.dbPromise.query(
+            'UPDATE banners SET title = ?, position = ?, media_url = ?, media_type = ?, link_url = ?, is_active = ?, updated_at = NOW() WHERE id = ?',
+            [title || '', position || 'hero_section', mediaUrl, mediaType, link_url || '', activeFlag, req.params.id]
+        );
+        req.session.flash_success = 'Banner updated successfully!';
+        res.redirect('/admin/banners');
+    } catch (err) {
+        req.session.flash_errors = ['Error updating banner: ' + err.message];
+        res.redirect('/admin/banners/edit/' + req.params.id);
+    }
+});
+
+app.get('/admin/banners/delete/:id', requireAdmin, async (req, res) => {
+    try {
+        await models.dbPromise.query('DELETE FROM banners WHERE id = ?', [req.params.id]);
+        req.session.flash_success = 'Banner deleted successfully.';
+    } catch (err) {
+        req.session.flash_error = 'Error deleting banner: ' + err.message;
+    }
+    res.redirect('/admin/banners');
+});
+
 // Helper to save settings keys
 async function saveSettings(settingsObj) {
     for (const [key, value] of Object.entries(settingsObj)) {
