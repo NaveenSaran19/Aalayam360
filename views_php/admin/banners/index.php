@@ -54,8 +54,8 @@
                         <?php endif; ?>
                     </td>
                     <td>
-                        <a href="<?= base_url('admin/banners/edit/'.$banner['id']) ?>" class="btn btn-action"><i class="fa-solid fa-pen"></i></a>
-                        <a href="<?= base_url('admin/banners/delete/'.$banner['id']) ?>" class="btn btn-action btn-danger" onclick="return confirm('Are you sure you want to delete this banner?')"><i class="fa-solid fa-trash"></i></a>
+                        <a href="<?= base_url('admin/banners/edit/' . $banner['id']) ?>" class="btn btn-action"><i class="fa-solid fa-pen"></i></a>
+                        <a href="<?= base_url('admin/banners/delete/' . $banner['id']) ?>" class="btn btn-action btn-danger" onclick="return confirm('Are you sure you want to delete this banner?')"><i class="fa-solid fa-trash"></i></a>
                     </td>
                 </tr>
                 <?php endforeach; ?>

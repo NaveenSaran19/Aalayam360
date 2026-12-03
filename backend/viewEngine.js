@@ -448,6 +448,7 @@ function transformPhpExpr(expr) {
     s = s.replace(/new\s+\\?App\\Models\\([a-zA-Z0-9_]+)\(\)/g, 'newModel("$1")');
     s = s.replace(/->/g, '.');
     s = s.replace(/\s+\.\s+/g, ' + ');
+    s = s.replace(/(['"\]\)])\.(?=['"\$])/g, '$1 + ');
     s = s.replace(/\?:/g, '||');
     s = s.replace(/\belseif\b/g, 'else if');
     return s;
@@ -622,6 +623,7 @@ function transformPhpStmt(stmt) {
     s = s.replace(/new\s+\\?App\\Models\\([a-zA-Z0-9_]+)\(\)/g, 'newModel("$1")');
     s = s.replace(/->/g, '.');
     s = s.replace(/\s+\.\s+/g, ' + ');
+    s = s.replace(/(['"\]\)])\.(?=['"\$])/g, '$1 + ');
     s = s.replace(/\?:/g, '||');
     s = s.replace(/\belseif\b/g, 'else if');
 

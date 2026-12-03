@@ -40,7 +40,7 @@
 
     <!-- Form Container Card -->
     <div class="banner-card-container">
-        <form action="<?= base_url('admin/banners/update/'.$banner['id']) ?>" method="POST" enctype="multipart/form-data" id="bannerForm">
+        <form action="<?= base_url('admin/banners/update/' . $banner['id']) ?>" method="POST" enctype="multipart/form-data" id="bannerForm">
             <?= csrf_field() ?>
 
             <div class="banner-card-body">
