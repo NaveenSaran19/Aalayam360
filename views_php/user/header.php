@@ -888,7 +888,8 @@
         <div class="marquee" style="font-size: <?= esc($announcementFontSize) ?>; font-weight: <?= $announcementBold ? '700' : '500' ?>;">
             <span class="marquee-chunk">
                 <?php 
-                    $parts = preg_split('/(\s{3,}|\s*•\s*|\s*\|\s*)/', $rawAnnouncement);
+                    $normalizedAnnouncement = str_replace(['•', '|'], '   ', $rawAnnouncement);
+                    $parts = explode('   ', $normalizedAnnouncement);
                     $parts = array_filter(array_map('trim', $parts));
                     if(empty($parts)) $parts = [$rawAnnouncement];
                     $formattedTicker = [];

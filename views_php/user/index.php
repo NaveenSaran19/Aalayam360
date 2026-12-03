@@ -352,15 +352,22 @@
                                 <span class="product-price-original">₹<?= number_format($origPrice, 2) ?></span>
                             <?php endif; ?>
                         </div>
-                        <div class="product-swatch-dots">
-                            <span class="swatch-dot" style="background-color: #db2777;" title="Royal Violet"></span>
-                            <span class="swatch-dot" style="background-color: #f9a8d4;" title="Lilac"></span>
-                            <span class="swatch-dot" style="background-color: #fce7f3;" title="Lavender"></span>
-                            <span class="swatch-dot" style="background-color: #ffffff; border: 1px solid #cbd5e1;" title="White"></span>
+                        <?php 
+                            $cardWaPhone = preg_replace('/[^0-9]/', '', $settings['whatsapp_no'] ?? '919087590967') ?: '919087590967';
+                            if (strlen($cardWaPhone) === 10) $cardWaPhone = '91' . $cardWaPhone;
+                            $cardWaMsg = urlencode("Hello Aalayam360, I am interested in " . ($item['name'] ?? 'Saree') . " (" . base_url('product/' . ($item['slug'] ?? $item['id'])) . ")");
+                        ?>
+                        <div class="card-action-btns" style="display: flex; gap: 6px; margin-top: 10px; align-items: center; width: 100%;">
+                            <button type="button" class="btn-add-cart-pill" style="flex: 1; min-width: 0; padding: 9px 10px; font-size: 12px; white-space: nowrap;" onclick="quickAddToCart(<?= (int)$item['id'] ?>)">
+                                <i class="fa-solid fa-bag-shopping"></i> Add Cart
+                            </button>
+                            <a href="<?= base_url('checkout?product_id=' . (int)$item['id']) ?>" style="flex: 1; min-width: 0; padding: 9px 10px; font-size: 12px; font-weight: 700; border-radius: 9999px; background: #0f172a; color: #ffffff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;">
+                                <i class="fa-solid fa-bolt"></i> Buy Now
+                            </a>
+                            <a href="https://wa.me/<?= esc($cardWaPhone) ?>?text=<?= $cardWaMsg ?>" target="_blank" style="width: 36px; height: 36px; min-width: 36px; border-radius: 50%; background: #25D366; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);" title="Enquire on WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
                         </div>
-                        <button type="button" class="btn-add-cart-pill" onclick="quickAddToCart(<?= (int)$item['id'] ?>)">
-                            <i class="fa-solid fa-bag-shopping"></i> Add to Cart
-                        </button>
                     </div>
                 <?php endforeach; else: ?>
                     <p style="text-align: center; grid-column: 1/-1; color: var(--theme-text-muted);">No products found.</p>

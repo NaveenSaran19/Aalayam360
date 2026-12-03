@@ -3637,7 +3637,7 @@ img, svg, video {
 /* Support Box */
 .faq-support-box {
     margin-top: 40px;
-    background: linear-gradient(135deg, #2b0b14 0%, #520e20 100%);
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 55%, #be185d 100%);
     border-radius: 16px;
     padding: 28px 32px;
     display: flex;
@@ -3645,7 +3645,7 @@ img, svg, video {
     justify-content: space-between;
     gap: 24px;
     color: #ffffff;
-    box-shadow: 0 12px 30px rgba(43, 11, 20, 0.2);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.25);
 }
 
 .faq-support-left {
