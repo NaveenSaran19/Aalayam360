@@ -662,6 +662,10 @@
                 <p style="font-size: 14px; font-weight: 700; color: #666; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 10px 0;"><?= esc($settings['home_must_visit_subtitle'] ?? 'Everyone') ?></p>
                 <h2 style="font-size: 32px; font-weight: 800; color: #222; margin: 0;"><?= esc($settings['home_must_visit_title'] ?? 'Must Visit') ?></h2>
             </div>
+            <?php
+                $mvLogoPath = !empty($businessLogo) ? $businessLogo : (!empty($settings['business_logo']) ? $settings['business_logo'] : 'assets/images/logo.png');
+                $mvLogoUrl = (strpos($mvLogoPath, 'http') === 0) ? $mvLogoPath : base_url(ltrim($mvLogoPath, '/'));
+            ?>
             <div class="must-visit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1400px; margin: 0 auto;">
                 <?php foreach($must_visit_products as $mvItem): 
                     $mvImg = !empty($mvItem['image_url']) ? $mvItem['image_url'] : ($mvItem['image'] ?? '');
@@ -672,11 +676,8 @@
                 <a href="<?= $mvLink ?>" style="text-decoration: none; color: inherit; display: block;">
                     <div class="must-visit-card" style="position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);">
                         <img src="<?= esc($mvImgUrl) ?>" alt="<?= esc($mvItem['name']) ?>" class="must-visit-card-img" style="width: 100%; height: 500px; object-fit: cover; display: block; transition: transform 0.5s;">
-                        <div class="card-logo must-visit-card-logo" style="position: absolute; top: 15px; left: 15px; width: 60px; height: 60px; background-color: rgba(255,255,255,0.85); border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid #d4af37; backdrop-filter: blur(4px);">
-                            <div style="text-align: center; color: var(--primary-color); line-height: 1;">
-                                <span style="font-size: 18px;"><i class="fa-solid fa-seedling"></i></span><br>
-                                <span style="font-size: 10px; font-weight: bold;">ST</span>
-                            </div>
+                        <div class="card-logo must-visit-card-logo" style="position: absolute; top: 15px; left: 15px; width: 58px; height: 58px; background-color: #ffffff; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid #d4af37; overflow: hidden; padding: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);">
+                            <img src="<?= esc($mvLogoUrl) ?>" alt="<?= esc($businessShortName ?? 'Aalayam360') ?>" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;">
                         </div>
                         <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 25px 20px; color: #fff;">
                             <h3 style="font-size: 18px; font-weight: 700; margin: 0 0 4px 0; color: #fff;"><?= esc($mvItem['name']) ?></h3>
