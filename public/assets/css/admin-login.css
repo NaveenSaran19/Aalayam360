@@ -1,24 +1,27 @@
 /* ==========================================================================
-   Selvi Tex - Split-Screen Modern Admin Login Stylesheet
-   Left: Brand Showcase & Content | Right: Modern Sign-In Form
+   Aalayam360 - Minimalist Ivory & Charcoal Editorial Admin Login Stylesheet
+   Left: Warm Ivory Heritage Panel | Right: Crisp Charcoal Sign-In Form
    ========================================================================== */
 
 :root {
-    --primary-maroon: #ec4899;
-    --primary-dark: #9d174d;
-    --primary-deep: #9d174d;
-    --primary-light: #f472b6;
-    --gold-accent: #d4af37;
-    --gold-light: #f7d070;
-    
-    --text-dark: #0f172a;
-    --text-body: #334155;
-    --text-muted: #64748b;
-    --text-light: #f8fafc;
-    
-    --bg-page: #f8fafc;
-    --card-border: #fce7f3;
-    
+    --ivory-bg: #faf7f2;
+    --ivory-panel: #f5efe6;
+    --ivory-panel-end: #efe6d8;
+    --surface-white: #ffffff;
+
+    --charcoal-900: #1c1917;
+    --charcoal-800: #292524;
+    --charcoal-600: #57534e;
+    --charcoal-500: #78716c;
+    --charcoal-400: #a8a29e;
+
+    --gold-primary: #9a742b;
+    --gold-muted: #b08d44;
+    --gold-border: rgba(176, 141, 68, 0.28);
+    --gold-tint: rgba(176, 141, 68, 0.1);
+
+    --border-subtle: #e7e2d8;
+
     --font-heading: 'Cinzel', 'Georgia', serif;
     --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -32,50 +35,49 @@
 body {
     min-height: 100vh;
     font-family: var(--font-body);
-    background: radial-gradient(circle at 20% 20%, #ec4899 0%, #db2777 55%, #be185d 100%);
+    background: radial-gradient(circle at 18% 15%, #fdfbf7 0%, var(--ivory-bg) 55%, #f0e9dd 100%);
+    color: var(--charcoal-900);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px 16px;
+    padding: 28px 18px;
     position: relative;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient Subtle Lighting Glows */
+/* Ambient Subtle Champagne Glows */
 .ambient-glow {
     position: fixed;
     border-radius: 50%;
-    filter: blur(120px);
+    filter: blur(110px);
     pointer-events: none;
     z-index: 1;
 }
 
 .ambient-glow-1 {
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(236, 72, 153, 0.45) 0%, rgba(236, 72, 153, 0) 70%);
-    top: -140px;
-    left: -140px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(176, 141, 68, 0.14) 0%, rgba(176, 141, 68, 0) 70%);
+    top: -150px;
+    left: -130px;
 }
 
 .ambient-glow-2 {
-    width: 460px;
-    height: 460px;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0) 70%);
-    bottom: -120px;
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, rgba(28, 25, 23, 0.05) 0%, rgba(28, 25, 23, 0) 70%);
+    bottom: -140px;
     right: -120px;
 }
 
-/* Background Texture */
+/* Subtle Editorial Grid Texture */
 .bg-overlay-pattern {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(154, 116, 43, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(28, 25, 23, 0.02) 1px, transparent 1px);
     background-size: 32px 32px, 64px 64px;
     pointer-events: none;
     z-index: 1;
@@ -86,24 +88,27 @@ body {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 1060px;
+    max-width: 1040px;
     margin: auto;
 }
 
 .login-split-card {
     display: flex;
-    background: #ffffff;
-    border-radius: 24px;
+    background: var(--surface-white);
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
-    min-height: 580px;
+    border: 1px solid var(--gold-border);
+    box-shadow:
+        0 24px 60px -18px rgba(28, 25, 23, 0.14),
+        0 4px 16px -4px rgba(154, 116, 43, 0.08);
+    min-height: 576px;
     animation: loginCardFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes loginCardFadeIn {
     from {
         opacity: 0;
-        transform: translateY(18px) scale(0.98);
+        transform: translateY(14px) scale(0.99);
     }
     to {
         opacity: 1;
@@ -112,41 +117,43 @@ body {
 }
 
 /* ==========================================================================
-   LEFT SIDE: Brand Showcase & Content
+   LEFT SIDE: Minimalist Ivory Brand Showcase
    ========================================================================== */
 .login-brand-panel {
-    flex: 1.05;
-    background: linear-gradient(145deg, #ec4899 0%, #db2777 55%, #be185d 100%);
-    padding: 52px 46px;
+    flex: 1.02;
+    background: linear-gradient(155deg, #fbf8f3 0%, var(--ivory-panel) 58%, var(--ivory-panel-end) 100%);
+    padding: 50px 44px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
     overflow: hidden;
-    color: #ffffff;
-    border-right: 1px solid rgba(212, 175, 55, 0.15);
+    color: var(--charcoal-900);
+    border-right: 1px solid var(--gold-border);
 }
 
-/* Decorative Gold Silk Wave Accents */
+/* Subtle Decorative Accents */
 .brand-panel-decor {
     position: absolute;
-    top: -80px;
-    right: -80px;
+    top: -90px;
+    right: -90px;
     width: 240px;
     height: 240px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    border: 1px solid rgba(176, 141, 68, 0.16);
+    background: radial-gradient(circle, rgba(176, 141, 68, 0.08) 0%, transparent 70%);
     pointer-events: none;
 }
 
 .brand-panel-decor-bottom {
     position: absolute;
-    bottom: -60px;
-    left: -60px;
-    width: 200px;
-    height: 200px;
+    bottom: -70px;
+    left: -70px;
+    width: 210px;
+    height: 210px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 114, 182, 0.35) 0%, transparent 70%);
+    border: 1px solid rgba(176, 141, 68, 0.14);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -164,27 +171,28 @@ body {
 }
 
 .brand-logo-img {
-    height: 64px;
-    width: 64px;
+    height: 60px;
+    width: 60px;
     object-fit: cover;
-    border-radius: 16px;
-    border: 2px solid rgba(212, 175, 55, 0.5);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+    border: 1px solid rgba(176, 141, 68, 0.45);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.08);
     background: #ffffff;
+    padding: 2px;
 }
 
 .brand-logo-fallback {
-    width: 62px;
-    height: 62px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
-    border: 2px solid #d4af37;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: var(--charcoal-900);
+    border: 1px solid var(--gold-muted);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #f7d070;
-    font-size: 26px;
-    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+    color: #e6c77a;
+    font-size: 24px;
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.12);
     flex-shrink: 0;
 }
 
@@ -195,47 +203,47 @@ body {
 
 .brand-main-title {
     font-family: var(--font-heading);
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    color: #ffffff;
+    letter-spacing: 0.8px;
+    color: var(--charcoal-900);
     line-height: 1.15;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .brand-tagline-badge {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    color: #f7d070;
+    color: var(--gold-primary);
     text-transform: uppercase;
-    letter-spacing: 1.4px;
-    margin-top: 4px;
+    letter-spacing: 1.8px;
+    margin-top: 5px;
 }
 
 /* Content Showcase Description */
 .brand-content-body {
     position: relative;
     z-index: 2;
-    margin: 10px 0 24px 0;
+    margin: 8px 0 24px 0;
 }
 
 .brand-statement {
-    font-size: 20px;
+    font-family: var(--font-heading);
+    font-size: 21px;
     font-weight: 700;
-    line-height: 1.4;
-    color: #ffffff;
+    line-height: 1.38;
+    color: var(--charcoal-900);
     margin-bottom: 12px;
-    letter-spacing: -0.2px;
+    letter-spacing: 0.1px;
 }
 
 .brand-statement span {
-    color: #f7d070;
+    color: var(--gold-primary);
 }
 
 .brand-lead-desc {
     font-size: 13.5px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.65;
+    color: var(--charcoal-600);
     margin-bottom: 28px;
 }
 
@@ -243,32 +251,33 @@ body {
 .brand-features-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .brand-feature-item {
     display: flex;
     align-items: center;
     gap: 13px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(176, 141, 68, 0.22);
+    padding: 11px 14px;
     border-radius: 10px;
-    backdrop-filter: blur(4px);
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .brand-feature-item:hover {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(212, 175, 55, 0.25);
+    background: #ffffff;
+    border-color: rgba(176, 141, 68, 0.45);
+    transform: translateX(2px);
 }
 
 .brand-feature-icon {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: rgba(212, 175, 55, 0.16);
-    color: #f7d070;
+    background: var(--gold-tint);
+    border: 1px solid rgba(176, 141, 68, 0.2);
+    color: var(--gold-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -279,7 +288,7 @@ body {
 .brand-feature-text {
     font-size: 12.5px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--charcoal-800);
 }
 
 /* Brand Panel Footer */
@@ -287,33 +296,35 @@ body {
     position: relative;
     z-index: 2;
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(176, 141, 68, 0.22);
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+    color: var(--charcoal-500);
 }
 
 .brand-footer-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(212, 175, 55, 0.12);
-    color: #f7d070;
-    padding: 3px 10px;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(176, 141, 68, 0.3);
+    color: var(--gold-primary);
+    padding: 4px 11px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.3px;
 }
 
 /* ==========================================================================
-   RIGHT SIDE: Modern Sign-In Form Panel
+   RIGHT SIDE: Crisp Editorial Sign-In Form Panel
    ========================================================================== */
 .login-form-panel {
     flex: 1;
-    background: #ffffff;
+    background: var(--surface-white);
     padding: 52px 48px;
     display: flex;
     flex-direction: column;
@@ -325,17 +336,17 @@ body {
 }
 
 .form-welcome-title {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 800;
-    color: #1e293b;
+    color: var(--charcoal-900);
     margin-bottom: 6px;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
 }
 
 .form-welcome-subtitle {
     font-size: 13.5px;
-    color: #64748b;
-    line-height: 1.5;
+    color: var(--charcoal-500);
+    line-height: 1.55;
 }
 
 /* Alerts */
@@ -344,7 +355,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 13px 16px;
-    border-radius: 12px;
+    border-radius: 10px;
     font-size: 13.5px;
     font-weight: 600;
     margin-bottom: 22px;
@@ -364,14 +375,14 @@ body {
 
 .login-alert.alert-error {
     background: #fef2f2;
-    border: 1.5px solid #fecaca;
-    color: #dc2626;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
 }
 
 .login-alert.alert-success {
     background: #f0fdf4;
-    border: 1.5px solid #bbf7d0;
-    color: #16a34a;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
 }
 
 /* Form Groups */
@@ -381,11 +392,12 @@ body {
 
 .form-label {
     display: block;
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--charcoal-800);
     margin-bottom: 8px;
-    letter-spacing: -0.2px;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
 }
 
 .input-icon-wrapper {
@@ -397,34 +409,37 @@ body {
 .input-icon-prefix {
     position: absolute;
     left: 16px;
-    color: #94a3b8;
-    font-size: 15px;
+    color: var(--charcoal-400);
+    font-size: 14px;
     pointer-events: none;
     transition: color 0.2s ease;
 }
 
 .form-control {
     width: 100%;
-    padding: 13px 44px 13px 44px;
+    padding: 13px 44px 13px 42px;
     font-size: 14.5px;
-    font-weight: 600;
-    color: #1e293b;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 12px;
+    font-weight: 500;
+    color: var(--charcoal-900);
+    background: #fdfcfb;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
     outline: none;
     transition: all 0.2s ease;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.form-control::placeholder {
+    color: var(--charcoal-400);
 }
 
 .form-control:focus {
-    border-color: #ec4899;
+    border-color: var(--charcoal-900);
     background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+    box-shadow: 0 0 0 3px rgba(176, 141, 68, 0.16);
 }
 
 .input-icon-wrapper:focus-within .input-icon-prefix {
-    color: #ec4899;
+    color: var(--gold-primary);
 }
 
 .input-eye-toggle {
@@ -432,7 +447,7 @@ body {
     right: 14px;
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: var(--charcoal-400);
     cursor: pointer;
     font-size: 15px;
     padding: 6px;
@@ -441,7 +456,7 @@ body {
 }
 
 .input-eye-toggle:hover {
-    color: #ec4899;
+    color: var(--charcoal-900);
 }
 
 /* Form Options (Remember Me & Forgot Password) */
@@ -458,28 +473,28 @@ body {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    color: #475569;
+    color: var(--charcoal-600);
     font-weight: 600;
     user-select: none;
 }
 
 .remember-checkbox-label input[type="checkbox"] {
-    accent-color: #ec4899;
-    width: 16px;
-    height: 16px;
+    accent-color: var(--charcoal-900);
+    width: 15px;
+    height: 15px;
     border-radius: 4px;
     cursor: pointer;
 }
 
 .forgot-hint-btn {
-    color: #ec4899;
+    color: var(--gold-primary);
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 600;
     transition: color 0.2s ease;
 }
 
 .forgot-hint-btn:hover {
-    color: #9d174d;
+    color: var(--charcoal-900);
     text-decoration: underline;
 }
 
@@ -487,15 +502,16 @@ body {
 .login-btn {
     width: 100%;
     padding: 14px 20px;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: #ffffff;
-    background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
-    border: none;
-    border-radius: 12px;
+    letter-spacing: 0.3px;
+    color: #faf7f2;
+    background: var(--charcoal-900);
+    border: 1px solid var(--charcoal-800);
+    border-radius: 10px;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
-    transition: all 0.25s ease;
+    box-shadow: 0 6px 18px -4px rgba(28, 25, 23, 0.28);
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -503,9 +519,10 @@ body {
 }
 
 .login-btn:hover {
-    background: linear-gradient(135deg, #641026 0%, #871633 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 22px rgba(236, 72, 153, 0.42);
+    background: var(--charcoal-800);
+    border-color: var(--gold-muted);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -6px rgba(28, 25, 23, 0.36);
 }
 
 .login-btn:active {
@@ -522,7 +539,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #64748b;
+    color: var(--charcoal-500);
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
@@ -532,8 +549,8 @@ body {
 }
 
 .return-store-link:hover {
-    color: #ec4899;
-    background: #fdf2f8;
+    color: var(--charcoal-900);
+    background: var(--ivory-panel);
 }
 
 /* ==========================================================================
@@ -542,28 +559,28 @@ body {
 @media (max-width: 900px) {
     .login-split-card {
         flex-direction: column;
-        border-radius: 20px;
+        border-radius: 18px;
     }
-    
+
     .login-brand-panel {
-        padding: 36px 30px;
+        padding: 36px 28px;
         border-right: none;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        border-bottom: 1px solid var(--gold-border);
     }
-    
+
     .brand-content-body {
         margin: 12px 0 16px 0;
     }
-    
+
     .brand-statement {
         font-size: 18px;
     }
-    
+
     .brand-lead-desc {
         margin-bottom: 16px;
     }
-    
+
     .login-form-panel {
-        padding: 36px 30px;
+        padding: 36px 28px;
     }
 }

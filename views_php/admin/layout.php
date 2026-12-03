@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // Anti-flicker: instantly apply persisted sidebar state
+        // Anti-flicker: instantly apply persisted sidebar state & theme
         (function() {
             try {
                 if (localStorage.getItem('admin_sidebar_collapsed') === 'true') {
                     document.documentElement.classList.add('sidebar-collapsed');
                 }
+                var savedTheme = localStorage.getItem('admin_sidebar_theme') || 'charcoal';
+                document.documentElement.setAttribute('data-sidebar-theme', savedTheme);
             } catch (e) {}
         })();
     </script>
@@ -517,6 +519,11 @@
                 </div>
             </div>
             <div class="topbar-actions">
+                <button type="button" class="sidebar-theme-cycle-btn" id="sidebarThemeCycleBtn" title="Switch sidebar color (one by one)" aria-label="Switch sidebar color">
+                    <span class="theme-color-dot" id="sidebarThemeDot"></span>
+                    <span class="theme-color-label" id="sidebarThemeLabel">Charcoal</span>
+                    <i class="fa-solid fa-palette"></i>
+                </button>
                 <a href="<?= base_url('/') ?>" target="_blank" class="btn btn-store-view" title="View Storefront">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     <span>Live Store</span>
@@ -534,6 +541,20 @@
         <div class="content-area">
             <?= $this->renderSection('content') ?>
         </div>
+
+        <footer class="admin-footer">
+            <div class="admin-footer-left">
+                <span>&copy; <?= date('Y') ?> <strong><?= $businessShortName ?></strong></span>
+                <span class="admin-footer-sep">&middot;</span>
+                <span>Admin Management Console</span>
+            </div>
+            <div class="admin-footer-right">
+                <span class="admin-footer-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Secure Session</span>
+                </span>
+            </div>
+        </footer>
     </main>
 
     <!-- Vendor Export Libraries (Excel & PDF) -->
@@ -543,5 +564,41 @@
     <!-- SSPTEX Universal Data Table Engine (Pagination, Search, Sorting & Export) -->
     <script src="<?= base_url('assets/js/admin-datatable.js') ?>?v=<?= time() ?>"></script>
     <script src="<?= base_url('assets/js/admin-layout.js') ?>?v=<?= time() ?>"></script>
+    <script>
+        (function() {
+            var themes = [
+                { id: 'charcoal', label: 'Charcoal', dot: '#1c1917' },
+                { id: 'maroon',   label: 'Maroon',   dot: '#6b0f27' },
+                { id: 'navy',     label: 'Navy',     dot: '#0f172a' },
+                { id: 'emerald',  label: 'Emerald',  dot: '#065f46' },
+                { id: 'plum',     label: 'Plum',     dot: '#581c87' },
+                { id: 'ivory',    label: 'Ivory',    dot: '#e7dfd3' }
+            ];
+            var btn = document.getElementById('sidebarThemeCycleBtn');
+            var dotEl = document.getElementById('sidebarThemeDot');
+            var labelEl = document.getElementById('sidebarThemeLabel');
+
+            function applyTheme(themeId) {
+                var current = themes.find(function(t) { return t.id === themeId; }) || themes[0];
+                document.documentElement.setAttribute('data-sidebar-theme', current.id);
+                if (dotEl) dotEl.style.background = current.dot;
+                if (labelEl) labelEl.textContent = current.label;
+                try { localStorage.setItem('admin_sidebar_theme', current.id); } catch (e) {}
+            }
+
+            var initial = 'charcoal';
+            try { initial = localStorage.getItem('admin_sidebar_theme') || 'charcoal'; } catch (e) {}
+            applyTheme(initial);
+
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    var activeId = document.documentElement.getAttribute('data-sidebar-theme') || 'charcoal';
+                    var idx = themes.findIndex(function(t) { return t.id === activeId; });
+                    var next = themes[(idx + 1) % themes.length];
+                    applyTheme(next.id);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
