@@ -120,6 +120,13 @@ async function autoMigrate() {
                 }
                 await dbPromise.query("INSERT INTO settings (`key`, `value`) VALUES ('ai_studio_provider', 'free_pollinations') ON DUPLICATE KEY UPDATE `value` = IF(`value` IN ('', 'hf_idm_vton', 'gemini_image'), 'free_pollinations', `value`)");
 
+                // Ensure banner_size column exists on banners table
+                const [bCols] = await dbPromise.query("SHOW COLUMNS FROM banners LIKE 'banner_size'");
+                if (!bCols || bCols.length === 0) {
+                    await dbPromise.query("ALTER TABLE banners ADD COLUMN banner_size VARCHAR(100) NULL AFTER position");
+                    console.log('[AutoMigrate] Added banner_size column to banners table.');
+                }
+
                 // Seed default banners automatically if banners table is empty
                 const [bCountRows] = await dbPromise.query('SELECT COUNT(*) as cnt FROM banners');
                 if ((bCountRows[0]?.cnt || 0) === 0) {

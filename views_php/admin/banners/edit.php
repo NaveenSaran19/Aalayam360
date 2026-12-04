@@ -83,6 +83,7 @@
                             <option value="hero_section" <?= (old('position', $banner['position']) == 'hero_section') ? 'selected' : '' ?>>1. Hero Section (Main Top Banner)</option>
                             <option value="secondary-banner-carousel" <?= (old('position', $banner['position']) == 'secondary-banner-carousel') ? 'selected' : '' ?>>2. Secondary Banner Carousel (Exclusive Sarees / Festival)</option>
                             <option value="diwali-dropdownvideo-banner" <?= (old('position', $banner['position']) == 'diwali-dropdownvideo-banner') ? 'selected' : '' ?>>3. Diwali Saree Section (Scrolling Background Saree Banners)</option>
+                            <option value="page_banner" <?= (old('position', $banner['position']) == 'page_banner') ? 'selected' : '' ?>>4. Page Banner (Category / Collections Pages)</option>
                         </select>
                     </div>
 
@@ -103,6 +104,31 @@
                             <div class="banner-pos-name">Diwali Section</div>
                             <div class="banner-pos-desc">Atmospheric scrolling background banners highlighting wedding silk collections.</div>
                         </div>
+                        <div class="banner-pos-card <?= ($banner['position'] == 'page_banner') ? 'active' : '' ?>" data-position="page_banner">
+                            <span class="banner-pos-num">4</span>
+                            <div class="banner-pos-name">Page Banner</div>
+                            <div class="banner-pos-desc">Header banner displayed on inner Category, Collections, and New Arrivals pages.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Size -->
+                <?php $curSize = old('banner_size', $banner['banner_size'] ?? 'auto'); ?>
+                <div class="banner-form-group">
+                    <label class="banner-form-label" for="bannerSizeSelect">
+                        <i class="fa-solid fa-maximize" style="color: #ec4899;"></i>
+                        <span>Banner Size (Width × Height)</span>
+                    </label>
+                    <div class="banner-input-wrapper">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center banner-input-icon"></i>
+                        <select name="banner_size" id="bannerSizeSelect" class="banner-form-select">
+                            <option value="auto" <?= ($curSize == 'auto' || !$curSize) ? 'selected' : '' ?>>Auto / Default Fit</option>
+                            <option value="1920x350" <?= ($curSize == '1920x350') ? 'selected' : '' ?>>1920 × 350 px (Standard Page Banner)</option>
+                            <option value="1920x450" <?= ($curSize == '1920x450') ? 'selected' : '' ?>>1920 × 450 px (Medium Page Banner)</option>
+                            <option value="1920x620" <?= ($curSize == '1920x620') ? 'selected' : '' ?>>1920 × 620 px (Hero Banner)</option>
+                            <option value="1920x720" <?= ($curSize == '1920x720') ? 'selected' : '' ?>>1920 × 720 px (Tall Hero Banner)</option>
+                            <option value="1200x600" <?= ($curSize == '1200x600') ? 'selected' : '' ?>>1200 × 600 px (Secondary Carousel)</option>
+                        </select>
                     </div>
                 </div>
 

@@ -5,9 +5,12 @@
         <?php 
             $banners = isset($banner_image) && !empty($banner_image) ? json_decode($banner_image, true) : [];
             if (!is_array($banners)) $banners = [$banner_image];
+            if ((empty($banners) || empty($banners[0])) && !empty($page_banners)) {
+                $banners = array_map(function($pb) { return $pb['media_url']; }, $page_banners);
+            }
             if (empty($banners) || empty($banners[0])) $banners = ['uploads/banners/1792256260_2e7797b550d005a4a588.jpg'];
         ?>
-        <section class="collection-hero-banner" style="position: relative; width: 100%; height: 350px; overflow: hidden; background-color: #1e1e1e;">
+        <section class="collection-hero-banner" style="position: relative; width: 100%; height: <?= esc($page_banner_height ?? '350px') ?>; overflow: hidden; background-color: #1e1e1e;">
             <div style="display: flex; width: <?= count($banners) * 100 ?>%; height: 100%; <?= count($banners) > 1 ? 'animation: slide' . min(count($banners), 5) . ' 12s infinite ease-in-out;' : '' ?>">
                 <?php foreach($banners as $img): ?>
                 <div style="width: <?= 100 / count($banners) ?>%; height: 100%; background: url('<?= base_url($img) ?>') center/cover no-repeat;"></div>

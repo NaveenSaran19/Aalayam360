@@ -142,12 +142,20 @@ async function commonViewData(req) {
     const settings = await models.getSettings();
     const categories = await models.getCategories();
     const subcategories = await models.getSubcategories();
+    const page_banners = await models.getBanners('page_banner');
+    let page_banner_height = '350px';
+    if (page_banners && page_banners[0] && page_banners[0].banner_size) {
+        const m = String(page_banners[0].banner_size).match(/x(\d+)/i);
+        if (m) page_banner_height = m[1] + 'px';
+    }
     const cart = req.session.cart || {};
     const cartCount = Object.values(cart).reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
     return {
         settings,
         categories,
         subcategories,
+        page_banners,
+        page_banner_height,
         cart_count: cartCount,
         raw_session: req.session,
         admin_logged_in: !!req.session.admin_logged_in,
@@ -1311,7 +1319,7 @@ app.post('/admin/banners/add-defaults', requireAdmin, async (req, res) => {
 
 app.post('/admin/banners/store', requireAdmin, bannerUpload.single('media_url'), async (req, res) => {
     try {
-        const { title, position, link_url, is_active, default_media_url } = req.body;
+        const { title, position, banner_size, link_url, is_active, default_media_url } = req.body;
         let mediaUrl = '';
         let mediaType = 'image';
         if (req.file) {
@@ -1325,10 +1333,11 @@ app.post('/admin/banners/store', requireAdmin, bannerUpload.single('media_url'),
             return res.redirect('/admin/banners/create');
         }
         const activeFlag = (is_active === '0' || is_active === 0) ? 0 : 1;
+        const sizeVal = (banner_size || 'auto').trim();
 
         await models.dbPromise.query(
-            'INSERT INTO banners (title, position, media_url, media_type, link_url, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())',
-            [title || '', position || 'hero_section', mediaUrl, mediaType, link_url || '', activeFlag]
+            'INSERT INTO banners (title, position, banner_size, media_url, media_type, link_url, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())',
+            [title || '', position || 'hero_section', sizeVal, mediaUrl, mediaType, link_url || '', activeFlag]
         );
         req.session.flash_success = 'Banner created successfully!';
         res.redirect('/admin/banners');
@@ -1354,7 +1363,7 @@ app.get('/admin/banners/edit/:id', requireAdmin, async (req, res) => {
 
 app.post('/admin/banners/update/:id', requireAdmin, bannerUpload.single('media_url'), async (req, res) => {
     try {
-        const { title, position, link_url, is_active } = req.body;
+        const { title, position, banner_size, link_url, is_active } = req.body;
         const [rows] = await models.dbPromise.query('SELECT * FROM banners WHERE id = ? LIMIT 1', [req.params.id]);
         if (!rows || rows.length === 0) {
             return res.redirect('/admin/banners');
@@ -1366,10 +1375,11 @@ app.post('/admin/banners/update/:id', requireAdmin, bannerUpload.single('media_u
             mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
         }
         const activeFlag = (is_active === '1' || is_active === 1 || is_active === 'on') ? 1 : 0;
+        const sizeVal = (banner_size || rows[0].banner_size || 'auto').trim();
 
         await models.dbPromise.query(
-            'UPDATE banners SET title = ?, position = ?, media_url = ?, media_type = ?, link_url = ?, is_active = ?, updated_at = NOW() WHERE id = ?',
-            [title || '', position || 'hero_section', mediaUrl, mediaType, link_url || '', activeFlag, req.params.id]
+            'UPDATE banners SET title = ?, position = ?, banner_size = ?, media_url = ?, media_type = ?, link_url = ?, is_active = ?, updated_at = NOW() WHERE id = ?',
+            [title || '', position || 'hero_section', sizeVal, mediaUrl, mediaType, link_url || '', activeFlag, req.params.id]
         );
         req.session.flash_success = 'Banner updated successfully!';
         res.redirect('/admin/banners');

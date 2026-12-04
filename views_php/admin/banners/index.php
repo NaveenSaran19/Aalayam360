@@ -27,6 +27,7 @@
                 <tr>
                     <th>Title</th>
                     <th>Position</th>
+                    <th>Size</th>
                     <th>Media</th>
                     <th>Status</th>
                     <th>Actions</th>
@@ -41,10 +42,14 @@
                             $posLabels = [
                                 'hero_section' => '1. Hero Section (Main Top Banner)',
                                 'secondary-banner-carousel' => '2. Secondary Carousel (Exclusive Sarees)',
-                                'diwali-dropdownvideo-banner' => '3. Diwali Saree Section (Scrolling Background)'
+                                'diwali-dropdownvideo-banner' => '3. Diwali Saree Section (Scrolling Background)',
+                                'page_banner' => '4. Page Banner (Category / Collections)'
                             ];
                         ?>
                         <span style="font-weight: 600; color: #f59e0b;"><?= esc($posLabels[$banner['position']] ?? $banner['position']) ?></span>
+                    </td>
+                    <td>
+                        <span style="font-size: 12px; font-weight: 600; color: #64748b;"><?= esc(!empty($banner['banner_size']) ? $banner['banner_size'] : 'auto') ?></span>
                     </td>
                     <td>
                         <?php if($banner['media_type'] == 'image'): ?>
@@ -68,7 +73,7 @@
                 <?php endforeach; ?>
                 <?php if(empty($banners)): ?>
                 <tr>
-                    <td colspan="5" style="text-align: center; padding: 20px; color: var(--text-muted);">No banners found. Click "Add New Banner" to create one.</td>
+                    <td colspan="6" style="text-align: center; padding: 20px; color: var(--text-muted);">No banners found. Click "Add New Banner" to create one.</td>
                 </tr>
                 <?php endif; ?>
             </tbody>
