@@ -681,7 +681,7 @@ app.get(['/login', '/login/google'], async (req, res) => {
         res.send(renderView('user/login', {
             ...common,
             title: 'Sign In',
-            googleClientId: clientId || '796019416522-6r427f081dfsng8qdtdqs0kd7dbjpk55.apps.googleusercontent.com'
+            googleClientId: clientId || '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com'
         }));
     } catch (err) {
         res.status(500).send('Login Error: ' + err.message);

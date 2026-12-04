@@ -195,7 +195,7 @@
                 <!-- Google GSI Script -->
                 <script src="https://accounts.google.com/gsi/client" async defer></script>
                 <div id="g_id_onload"
-                    data-client_id="<?= esc($googleClientId ?? '796019416522-6r427f081dfsng8qdtdqs0kd7dbjpk55.apps.googleusercontent.com') ?>"
+                    data-client_id="<?= esc($googleClientId ?? '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com') ?>"
                     data-context="signin"
                     data-ux_mode="popup"
                     data-callback="handleGoogleCredentialResponse"
