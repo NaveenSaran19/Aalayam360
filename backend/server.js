@@ -13,6 +13,7 @@ const { ensureAiStudioTable, registerAiStudioRoutes } = require('./aiStudio');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.set('trust proxy', 1);
 
 // Body parsers & CORS
 app.use(cors());
@@ -662,13 +663,73 @@ app.get(['/login', '/login/google'], async (req, res) => {
             return res.redirect(req.session.login_return || '/customer/dashboard');
         }
         const common = await commonViewData(req);
+        const clientId = process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '';
+        const clientSecret = process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '';
+
+        if (req.query.action === 'redirect' && clientId && clientSecret) {
+            const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
+            const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+                client_id: clientId,
+                redirect_uri: redirectUri,
+                response_type: 'code',
+                scope: 'openid email profile',
+                prompt: 'select_account'
+            }).toString();
+            return res.redirect(authUrl);
+        }
+
         res.send(renderView('user/login', {
             ...common,
             title: 'Sign In',
-            googleClientId: process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '796019416522-6r427f081dfsng8qdtdqs0kd7dbjpk55.apps.googleusercontent.com'
+            googleClientId: clientId || '796019416522-6r427f081dfsng8qdtdqs0kd7dbjpk55.apps.googleusercontent.com'
         }));
     } catch (err) {
         res.status(500).send('Login Error: ' + err.message);
+    }
+});
+
+app.get('/login/google/callback', async (req, res) => {
+    try {
+        const code = req.query.code;
+        if (!code) {
+            req.session.flash_error = 'Google sign-in was cancelled.';
+            return res.redirect('/login/google');
+        }
+        const common = await commonViewData(req);
+        const clientId = process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '';
+        const clientSecret = process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '';
+        const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
+
+        const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                code,
+                client_id: clientId,
+                client_secret: clientSecret,
+                redirect_uri: redirectUri,
+                grant_type: 'authorization_code'
+            }).toString()
+        });
+        const tokenData = await tokenRes.json();
+        if (tokenData && tokenData.id_token) {
+            const parts = tokenData.id_token.split('.');
+            const payload = JSON.parse(Buffer.from(parts[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+            if (payload && payload.email) {
+                req.session.customer_logged_in = true;
+                req.session.customer_email = payload.email;
+                req.session.customer_name = payload.name || payload.email.split('@')[0];
+                const dest = req.session.login_return || '/customer/dashboard';
+                delete req.session.login_return;
+                return res.redirect(dest);
+            }
+        }
+        req.session.flash_error = 'Google sign-in failed. Please try again or use email.';
+        res.redirect('/login/google');
+    } catch (err) {
+        console.warn('[Google OAuth Callback Error]', err.message);
+        req.session.flash_error = 'Google sign-in failed. Please use email sign-in.';
+        res.redirect('/login/google');
     }
 });
 
