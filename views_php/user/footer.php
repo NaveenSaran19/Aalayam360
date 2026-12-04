@@ -289,12 +289,12 @@
    Storefront Modern Redesigned Footer Styling (GlowCare Luxury Rose Theme)
    ========================================================================== */
 .storefront-modern-footer {
-    background: #ffffff !important;
+    background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%) !important;
     color: #475569 !important;
     font-family: 'Outfit', 'Inter', -apple-system, sans-serif !important;
     position: relative !important;
-    border-top: 1px solid #fce7f3 !important;
-    box-shadow: 0 -4px 30px rgba(236, 72, 153, 0.05) !important;
+    border-top: 1px solid #fbcfe8 !important;
+    box-shadow: 0 -4px 30px rgba(236, 72, 153, 0.08) !important;
     margin-top: auto !important;
 }
 
@@ -308,8 +308,8 @@
 
 /* 1. Heritage Trust Strip */
 .footer-trust-strip {
-    background: #fdf2f8 !important;
-    border-bottom: 1px solid #fce7f3 !important;
+    background: #fce7f3 !important;
+    border-bottom: 1px solid #fbcfe8 !important;
     padding: 24px 0 !important;
 }
 
@@ -570,8 +570,8 @@
     width: 100% !important;
     height: 44px !important;
     padding: 0 16px 0 44px !important;
-    background: #f8fafc !important;
-    border: 1.5px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    border: 1.5px solid #fbcfe8 !important;
     border-radius: 9999px !important;
     color: #0f172a !important;
     font-size: 13.5px !important;
@@ -626,7 +626,7 @@
 
 /* 3. Bottom Strip */
 .footer-bottom-strip {
-    border-top: 1px solid #f1f5f9 !important;
+    border-top: 1px solid rgba(236, 72, 153, 0.2) !important;
     padding-top: 24px !important;
     display: flex !important;
     justify-content: space-between !important;
