@@ -5,7 +5,7 @@
         <?php 
             $banners = isset($banner_image) && !empty($banner_image) ? (is_array($banner_image) ? $banner_image : json_decode($banner_image, true)) : [];
             if (!is_array($banners)) $banners = [$banner_image];
-            if (empty($banners) || empty($banners[0])) $banners = ['assets/images/placeholder.jpg'];
+            if (empty($banners) || empty($banners[0])) $banners = ['uploads/banners/1792256260_2e7797b550d005a4a588.jpg'];
 
             $slug = $category_slug ?? '';
             $showOverlay = ($settings['category_text_overlay_enabled_' . $slug] ?? '1') === '1';
