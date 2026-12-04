@@ -56,7 +56,7 @@
                         }
                     }
                 ?>
-                <details class="faq-card" <?= $index === 0 ? 'open' : '' ?>>
+                <details class="faq-card" <?= $index == 0 ? 'open' : '' ?>>
                     <summary class="faq-card-header">
                         <span class="faq-icon-bubble">
                             <i class="<?= $iconClass ?>"></i>

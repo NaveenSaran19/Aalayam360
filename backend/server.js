@@ -142,6 +142,7 @@ async function commonViewData(req) {
     const settings = await models.getSettings();
     const categories = await models.getCategories();
     const subcategories = await models.getSubcategories();
+    const faqs = await models.getFaqs();
     const page_banners = await models.getBanners('page_banner');
     let page_banner_height = '350px';
     if (page_banners && page_banners[0] && page_banners[0].banner_size) {
@@ -154,6 +155,7 @@ async function commonViewData(req) {
         settings,
         categories,
         subcategories,
+        faqs,
         page_banners,
         page_banner_height,
         cart_count: cartCount,
