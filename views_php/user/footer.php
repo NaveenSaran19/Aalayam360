@@ -844,3 +844,122 @@ function handleFooterNewsletterSubmit(e, form) {
     });
 }
 </script>
+
+<style>
+@keyframes headerBagPop {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.28) rotate(-8deg); }
+    65%  { transform: scale(0.92) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+#header-cart-toggle.bag-pop {
+    animation: headerBagPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#header-cart-toggle.bag-pop i {
+    color: #ec4899 !important;
+}
+.fly-cart-clone {
+    position: fixed;
+    z-index: 999999;
+    pointer-events: none;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #ec4899;
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.35);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity, border-radius;
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.68s ease, border-radius 0.68s ease;
+}
+.fly-cart-clone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+</style>
+
+<script>
+(function() {
+    function findCartBagTarget() {
+        var desktopBag = document.getElementById('header-cart-toggle');
+        if (desktopBag && desktopBag.offsetParent !== null) return desktopBag;
+        var mobileBag = document.querySelector('.mobile-bottom-cart-btn, .mobile-cart-btn, a[href*="/cart"] .fa-bag-shopping');
+        return mobileBag || desktopBag;
+    }
+
+    function findProductSourceImage(btn) {
+        var card = btn.closest('.product-card, .saree-card, .modern-product-card, .must-visit-card, .card, article, .product-detail-wrapper, .product-page-grid, main');
+        if (card) {
+            var img = card.querySelector('.product-img-primary, .saree-card-img, .card-img-top, #main-product-image, .main-product-image, .product-gallery img, img');
+            if (img && img.src && img.offsetWidth > 20) return img;
+        }
+        return null;
+    }
+
+    window.flyToCartBag = function(triggerEl) {
+        try {
+            var target = findCartBagTarget();
+            if (!target || !triggerEl) return;
+
+            var targetRect = target.getBoundingClientRect();
+            var sourceImg = findProductSourceImage(triggerEl);
+            var startRect = sourceImg ? sourceImg.getBoundingClientRect() : triggerEl.getBoundingClientRect();
+
+            var size = 68;
+            var startX = startRect.left + (startRect.width / 2) - (size / 2);
+            var startY = startRect.top + (startRect.height / 2) - (size / 2);
+            var endX = targetRect.left + (targetRect.width / 2) - (size / 2);
+            var endY = targetRect.top + (targetRect.height / 2) - (size / 2);
+
+            var clone = document.createElement('div');
+            clone.className = 'fly-cart-clone';
+            clone.style.width = size + 'px';
+            clone.style.height = size + 'px';
+            clone.style.left = startX + 'px';
+            clone.style.top = startY + 'px';
+            clone.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            clone.style.opacity = '1';
+
+            if (sourceImg) {
+                var imgClone = document.createElement('img');
+                imgClone.src = sourceImg.currentSrc || sourceImg.src;
+                clone.appendChild(imgClone);
+            } else {
+                clone.innerHTML = '<i class="fa-solid fa-bag-shopping" style="color:#ec4899;font-size:26px;"></i>';
+            }
+
+            document.body.appendChild(clone);
+
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    var dx = endX - startX;
+                    var dy = endY - startY;
+                    clone.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(0.22)';
+                    clone.style.borderRadius = '50%';
+                    clone.style.opacity = '0.2';
+                });
+            });
+
+            setTimeout(function() {
+                if (clone.parentNode) clone.parentNode.removeChild(clone);
+                target.classList.remove('bag-pop');
+                void target.offsetWidth;
+                target.classList.add('bag-pop');
+                setTimeout(function() {
+                    target.classList.remove('bag-pop');
+                }, 520);
+            }, 700);
+        } catch (e) {}
+    };
+
+    document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.btn-add-cart, .btn-add-cart-pill, .btn-add-to-cart, .add-to-cart-btn, .modern-add-cart-btn, .card-add-to-cart-btn, #add-to-cart-btn, #tryonAddToCartBtn');
+        if (btn && !btn.disabled && !btn.getAttribute('onclick')) {
+            window.flyToCartBag(btn);
+        }
+    }, true);
+})();
+</script>

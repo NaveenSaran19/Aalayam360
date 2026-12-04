@@ -2733,6 +2733,9 @@
         try {
             var btn = (window.event && window.event.currentTarget) ? window.event.currentTarget : null;
             if (btn) {
+                if (typeof window.flyToCartBag === 'function') {
+                    window.flyToCartBag(btn);
+                }
                 btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Adding...';
                 btn.disabled = true;
             }
@@ -2743,7 +2746,14 @@
             });
             var data = await res.json();
             if (data.status === 'success') {
-                window.location.href = '<?= base_url('cart') ?>';
+                var badge = document.getElementById('header-cart-badge');
+                if (badge && data.cart_count !== undefined) {
+                    badge.textContent = data.cart_count;
+                    badge.style.display = data.cart_count > 0 ? 'flex' : 'none';
+                }
+                setTimeout(function() {
+                    window.location.href = '<?= base_url('checkout') ?>';
+                }, 850);
             } else if (btn) {
                 btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Add to Cart';
                 btn.disabled = false;

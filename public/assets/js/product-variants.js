@@ -1952,7 +1952,9 @@ function initAddToCartAction() {
             addBtn.innerHTML = originalHtml;
             if (data.status === 'success') {
                 updateHeaderCartBadge(data.cart_count);
-                window.location.href = baseUrl + '/cart';
+                setTimeout(function() {
+                    window.location.href = baseUrl + '/checkout';
+                }, 850);
             } else {
                 addBtn.disabled = false;
                 addBtn.innerHTML = originalHtml;
@@ -2154,7 +2156,9 @@ function initCardAddToCartButtons() {
                 addBtn.disabled = false;
                 if (data.status === 'success') {
                     updateHeaderCartBadge(data.cart_count);
-                    window.location.href = baseUrl + '/cart';
+                    setTimeout(function() {
+                        window.location.href = baseUrl + '/checkout';
+                    }, 850);
                 } else {
                     addBtn.innerHTML = originalHtml;
                     addBtn.disabled = false;
