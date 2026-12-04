@@ -304,15 +304,10 @@
             overflow: hidden !important;
         }
         
-        /* Critical Preloader Full-Viewport Rules (Guaranteed centered, viewport-bound) */
+        /* Critical Preloader Full-Viewport Rules (Editorial Silk Emblem Curtain) */
         #sitePreloader.site-preloader {
             position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            bottom: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
+            inset: 0 !important;
             width: 100vw !important;
             height: 100vh !important;
             height: 100dvh !important;
@@ -320,126 +315,144 @@
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.99) 0%, rgba(253, 248, 240, 0.98) 100%) !important;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: radial-gradient(circle at 50% 38%, #fffdf9 0%, #fdf2f8 58%, #fce7f3 100%) !important;
             opacity: 1;
             visibility: visible;
             pointer-events: all;
             margin: 0 !important;
-            padding: 20px !important;
+            padding: 24px !important;
             box-sizing: border-box !important;
-            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s ease;
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
         }
         #sitePreloader.site-preloader.preloader-hidden {
             opacity: 0 !important;
+            transform: scale(1.03);
             visibility: hidden !important;
             pointer-events: none !important;
-            display: none !important;
         }
-        #sitePreloader .preloader-card {
+        #sitePreloader .preloader-stage {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 34px 44px;
-            background: rgba(255, 255, 255, 0.96);
-            border: 1.5px solid rgba(212, 175, 55, 0.5);
-            border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.16), 0 4px 14px rgba(0, 0, 0, 0.06);
-            max-width: 380px;
+            max-width: 420px;
             width: 100%;
-            margin: auto !important;
-            transform: scale(1);
-            box-sizing: border-box !important;
+            animation: preloaderStageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        #sitePreloader .preloader-logo-wrap {
+        #sitePreloader .preloader-emblem {
             position: relative;
-            width: 96px;
-            height: 96px;
+            width: 112px;
+            height: 112px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 18px;
+            margin-bottom: 22px;
         }
-        #sitePreloader .preloader-halo-ring {
+        #sitePreloader .preloader-zari-ring {
             position: absolute;
-            inset: -4px;
+            inset: 0;
             border-radius: 50%;
-            background: rgba(212, 175, 55, 0.16);
-            box-shadow: 0 0 26px rgba(212, 175, 55, 0.35);
-            animation: preloaderHalo 2s ease-in-out infinite alternate;
+            border: 1.5px dashed rgba(180, 138, 46, 0.65);
+            animation: preloaderSlowSpin 14s linear infinite;
         }
-        #sitePreloader .preloader-spinner-orbit {
+        #sitePreloader .preloader-rose-arc {
             position: absolute;
-            inset: -6px;
+            inset: 7px;
             border-radius: 50%;
-            border: 3.5px solid transparent;
+            border: 2px solid rgba(236, 72, 153, 0.14);
             border-top-color: #ec4899;
-            border-right-color: #d4af37;
-            animation: preloaderSpin 1.05s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+            border-bottom-color: #d4af37;
+            animation: preloaderArcSpin 1.35s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
         }
-        #sitePreloader .preloader-brand-img {
-            width: 64px;
-            height: 64px;
-            object-fit: contain;
+        #sitePreloader .preloader-logo-circle {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 10px 28px rgba(236, 72, 153, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
             position: relative;
             z-index: 2;
-            animation: preloaderPulse 1.8s ease-in-out infinite;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+        }
+        #sitePreloader .preloader-brand-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
         }
         #sitePreloader .preloader-brand-title {
             font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
-            font-size: 22px;
+            font-size: 26px;
             font-weight: 800;
-            color: #ec4899;
-            letter-spacing: 2.2px;
+            color: #1c1917;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
-            margin-bottom: 5px;
-            text-shadow: 0 1px 3px rgba(236, 72, 153, 0.12);
+            margin-bottom: 8px;
+        }
+        #sitePreloader .preloader-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #b08d44;
+            font-size: 11px;
+        }
+        #sitePreloader .preloader-ornament-line {
+            width: 36px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(176, 141, 68, 0.75), transparent);
         }
         #sitePreloader .preloader-brand-sub {
-            font-size: 11.5px;
-            letter-spacing: 2.5px;
+            font-size: 11px;
+            letter-spacing: 2.8px;
             font-weight: 700;
-            color: #d4af37;
+            color: #be185d;
             text-transform: uppercase;
             margin-bottom: 22px;
         }
-        #sitePreloader .preloader-meter {
-            width: 150px;
-            height: 4.5px;
-            background: #f4e8d8;
-            border-radius: 4px;
-            overflow: hidden;
-            position: relative;
+        #sitePreloader .preloader-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-        #sitePreloader .preloader-meter-bar {
-            position: absolute;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #d4af37 0%, #ec4899 50%, #d4af37 100%);
-            border-radius: 4px;
-            animation: preloaderBar 1.25s ease-in-out infinite;
+        #sitePreloader .preloader-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ec4899;
+            animation: preloaderBeadWave 1.15s ease-in-out infinite;
         }
-        @keyframes preloaderSpin {
+        #sitePreloader .preloader-dots span:nth-child(2) {
+            background: #d4af37;
+            animation-delay: 0.16s;
+        }
+        #sitePreloader .preloader-dots span:nth-child(3) {
+            background: #be185d;
+            animation-delay: 0.32s;
+        }
+        @keyframes preloaderStageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes preloaderSlowSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        @keyframes preloaderPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+        @keyframes preloaderArcSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
-        @keyframes preloaderHalo {
-            0% { transform: scale(0.95); opacity: 0.45; }
-            100% { transform: scale(1.18); opacity: 1; }
-        }
-        @keyframes preloaderBar {
-            0% { left: -100%; width: 35%; }
-            50% { left: 30%; width: 70%; }
-            100% { left: 100%; width: 35%; }
+        @keyframes preloaderBeadWave {
+            0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+            40% { transform: scale(1.25); opacity: 1; }
         }
     </style>
     <noscript><style>#sitePreloader { display: none !important; } body { opacity: 1 !important; transform: none !important; animation: none !important; }</style></noscript>
@@ -447,19 +460,26 @@
 <body>
 
     <!-- ==========================================================================
-         STOREFRONT LUXURY BRAND PRELOADER
+         STOREFRONT EDITORIAL SILK EMBLEM PRELOADER
          ========================================================================== -->
     <div id="sitePreloader" class="site-preloader">
-        <div class="preloader-card">
-            <div class="preloader-logo-wrap">
-                <div class="preloader-halo-ring"></div>
-                <div class="preloader-spinner-orbit"></div>
-                <img src="<?= ($logoSetting && !empty($logoSetting['value'])) ? base_url($logoSetting['value']) : base_url('assets/images/logo.png') ?>" alt="<?= esc($headerBizName) ?>" class="preloader-brand-img" onerror="this.onerror=null;this.src='<?= base_url('assets/images/logo.png') ?>';">
+        <div class="preloader-stage">
+            <div class="preloader-emblem">
+                <div class="preloader-zari-ring"></div>
+                <div class="preloader-rose-arc"></div>
+                <div class="preloader-logo-circle">
+                    <img src="<?= ($logoSetting && !empty($logoSetting['value'])) ? base_url($logoSetting['value']) : base_url('assets/images/logo.png') ?>" alt="<?= esc($headerBizName) ?>" class="preloader-brand-img" onerror="this.onerror=null;this.src='<?= base_url('assets/images/logo.png') ?>';">
+                </div>
             </div>
             <div class="preloader-brand-title"><?= esc($headerBizName) ?></div>
-            <div class="preloader-brand-sub">Pure Silk &amp; Handloom Sarees</div>
-            <div class="preloader-meter">
-                <div class="preloader-meter-bar"></div>
+            <div class="preloader-ornament">
+                <span class="preloader-ornament-line"></span>
+                <i class="fa-solid fa-diamond"></i>
+                <span class="preloader-ornament-line"></span>
+            </div>
+            <div class="preloader-brand-sub">Elampillai Handloom Heritage</div>
+            <div class="preloader-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
             </div>
         </div>
     </div>
