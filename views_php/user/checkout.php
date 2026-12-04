@@ -380,33 +380,6 @@
                         </div>
                     </div>
 
-                    <!-- SECTION F: Optional Tip -->
-                    <div class="checkout-section-card" id="section-tip">
-                        <div class="checkout-section-header">
-                            <h2 class="checkout-section-title">
-                                <i class="fa-solid fa-heart" style="color: #ec4899;"></i> Support Our Master Weavers (Optional Tip)
-                            </h2>
-                        </div>
-                        <p style="font-size: 13px; color: #64748b; margin: 0 0 10px 0;">
-                            100% of optional tips go directly to the artisan handloom weavers in Elampillai. Completely voluntary.
-                        </p>
-
-                        <div class="tip-selector-grid">
-                            <button type="button" class="tip-option-btn active" data-tip="none" onclick="setTipOption('none', 0)">
-                                None
-                            </button>
-                            <button type="button" class="tip-option-btn" data-tip="1%" onclick="setTipOption('1%', 0.01)">
-                                1% (<span id="tip-preview-1" data-base-tip="<?= $subtotalVal * 0.01 ?>">₹<?= number_format($subtotalVal * 0.01, 2) ?></span>)
-                            </button>
-                            <button type="button" class="tip-option-btn" data-tip="2%" onclick="setTipOption('2%', 0.02)">
-                                2% (<span id="tip-preview-2" data-base-tip="<?= $subtotalVal * 0.02 ?>">₹<?= number_format($subtotalVal * 0.02, 2) ?></span>)
-                            </button>
-                            <button type="button" class="tip-option-btn" data-tip="3%" onclick="setTipOption('3%', 0.03)">
-                                3% (<span id="tip-preview-3" data-base-tip="<?= $subtotalVal * 0.03 ?>">₹<?= number_format($subtotalVal * 0.03, 2) ?></span>)
-                            </button>
-                        </div>
-                    </div>
-
                 </div>
 
                 <!-- Right Column: SECTION G: Order Summary -->
