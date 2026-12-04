@@ -3,9 +3,16 @@
 <?= $this->section('content') ?>
 
 <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 12px;">
         <h2 style="font-size: 18px; font-weight: 600;">Manage Banners</h2>
-        <a href="<?= base_url('admin/banners/create') ?>" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add New Banner</a>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <form action="<?= base_url('admin/banners/add-defaults') ?>" method="POST" style="margin: 0;">
+                <button type="submit" class="btn btn-secondary" style="border-radius: 9999px; padding: 10px 18px; font-weight: 600;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Add Default Banners
+                </button>
+            </form>
+            <a href="<?= base_url('admin/banners/create') ?>" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add New Banner</a>
+        </div>
     </div>
 
     <?php if(session()->getFlashdata('success')): ?>

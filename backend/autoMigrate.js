@@ -119,6 +119,25 @@ async function autoMigrate() {
                     console.log('[AutoMigrate] Updated branding, mobile (9087590967), and address (Salem, Tamil Nadu) to Aalayam360.');
                 }
                 await dbPromise.query("INSERT INTO settings (`key`, `value`) VALUES ('ai_studio_provider', 'free_pollinations') ON DUPLICATE KEY UPDATE `value` = IF(`value` IN ('', 'hf_idm_vton', 'gemini_image'), 'free_pollinations', `value`)");
+
+                // Seed default banners automatically if banners table is empty
+                const [bCountRows] = await dbPromise.query('SELECT COUNT(*) as cnt FROM banners');
+                if ((bCountRows[0]?.cnt || 0) === 0) {
+                    const defaultBanners = [
+                        ['Kanchipuram Kotta Cotton Sarees – Timeless Traditional Elegance', 'hero_section', 'uploads/banners/1792256260_2e7797b550d005a4a588.jpg', 'image', '/collections/new-arrivals', 1],
+                        ['Aalayam360 Royal Silk Collection', 'hero_section', 'uploads/banners/1792256451_970f59219b93b6f8c8b7.jpg', 'image', '/collections/best-sellers', 1],
+                        ['Exclusive Festive Sarees', 'secondary-banner-carousel', 'uploads/banners/1792256432_76c94968dbe895206f1d.jpg', 'image', '/category/silk', 1],
+                        ['Timeless Traditional Elegance', 'secondary-banner-carousel', 'uploads/banners/1792256292_b925d05a6ab280291f8d.jpg', 'image', '/category/cottons', 1],
+                        ['Diwali Silk & Festive Offers', 'diwali-dropdownvideo-banner', 'uploads/banners/1792256338_98d132610e2105380f00.jpg', 'image', '/collections', 1]
+                    ];
+                    for (const b of defaultBanners) {
+                        await dbPromise.query(
+                            'INSERT INTO banners (title, position, media_url, media_type, link_url, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())',
+                            b
+                        );
+                    }
+                    console.log('[AutoMigrate] Seeded 5 default banners.');
+                }
             } catch (brandErr) {
                 console.warn('[AutoMigrate] Branding sync warning:', brandErr.message);
             }

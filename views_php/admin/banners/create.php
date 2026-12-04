@@ -159,6 +159,32 @@
                         <i class="fa-solid fa-circle-info"></i>
                         <span>For Hero & Secondary banners, 1920×720 or 1920×650 is recommended. For videos, use 1080p MP4.</span>
                     </div>
+
+                    <!-- Quick Default Banner Presets -->
+                    <input type="hidden" name="default_media_url" id="defaultMediaUrlInput" value="">
+                    <div style="margin-top: 16px; padding: 14px 16px; background: #fdf2f8; border: 1px dashed #f472b6; border-radius: 12px;">
+                        <div style="font-size: 12.5px; font-weight: 700; color: #9d174d; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Or Choose a Default Banner (no upload needed):</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;" id="defaultBannerPresetGrid">
+                            <?php
+                                $presetBanners = [
+                                    ['title' => 'Hero Silk Heritage', 'pos' => 'hero_section', 'url' => 'uploads/banners/1792256260_2e7797b550d005a4a588.jpg'],
+                                    ['title' => 'Royal Silk Showcase', 'pos' => 'hero_section', 'url' => 'uploads/banners/1792256451_970f59219b93b6f8c8b7.jpg'],
+                                    ['title' => 'Exclusive Festive Sarees', 'pos' => 'secondary-banner-carousel', 'url' => 'uploads/banners/1792256432_76c94968dbe895206f1d.jpg'],
+                                    ['title' => 'Timeless Elegance', 'pos' => 'secondary-banner-carousel', 'url' => 'uploads/banners/1792256292_b925d05a6ab280291f8d.jpg'],
+                                    ['title' => 'Diwali Silk Offers', 'pos' => 'diwali-dropdownvideo-banner', 'url' => 'uploads/banners/1792256338_98d132610e2105380f00.jpg']
+                                ];
+                                foreach($presetBanners as $pb):
+                            ?>
+                            <button type="button" class="default-banner-preset-btn" data-url="<?= esc($pb['url']) ?>" data-title="<?= esc($pb['title']) ?>" data-pos="<?= esc($pb['pos']) ?>" style="border: 2px solid #fbcfe8; border-radius: 10px; background: #fff; padding: 5px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                                <img src="<?= base_url($pb['url']) ?>" alt="<?= esc($pb['title']) ?>" style="width: 100%; height: 56px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 5px;">
+                                <span style="font-size: 11px; font-weight: 700; color: #1e293b; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= esc($pb['title']) ?></span>
+                            </button>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Is Active Toggle -->
@@ -201,5 +227,36 @@
 </div>
 
 <script src="<?= base_url('assets/js/admin-banners.js') ?>?v=<?= time() ?>"></script>
+<script>
+document.querySelectorAll('.default-banner-preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.default-banner-preset-btn').forEach(function(b) {
+            b.style.borderColor = '#fbcfe8';
+            b.style.boxShadow = 'none';
+        });
+        btn.style.borderColor = '#ec4899';
+        btn.style.boxShadow = '0 0 0 3px rgba(236, 72, 153, 0.2)';
+
+        var hiddenInput = document.getElementById('defaultMediaUrlInput');
+        if (hiddenInput) hiddenInput.value = btn.getAttribute('data-url') || '';
+
+        var fileInput = document.getElementById('bannerMediaInput');
+        if (fileInput) {
+            fileInput.removeAttribute('required');
+            fileInput.value = '';
+        }
+
+        var titleInput = document.getElementById('bannerTitle');
+        if (titleInput && !titleInput.value.trim()) {
+            titleInput.value = btn.getAttribute('data-title') || '';
+        }
+
+        var posSelect = document.getElementById('bannerPositionSelect');
+        if (posSelect && btn.getAttribute('data-pos')) {
+            posSelect.value = btn.getAttribute('data-pos');
+        }
+    });
+});
+</script>
 
 <?= $this->endSection() ?>

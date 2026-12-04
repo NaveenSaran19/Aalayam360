@@ -1279,15 +1279,51 @@ app.get('/admin/banners/create', requireAdmin, async (req, res) => {
     }
 });
 
+app.post('/admin/banners/add-defaults', requireAdmin, async (req, res) => {
+    try {
+        const defaultBanners = [
+            ['Kanchipuram Kotta Cotton Sarees – Timeless Traditional Elegance', 'hero_section', 'uploads/banners/1792256260_2e7797b550d005a4a588.jpg', 'image', '/collections/new-arrivals', 1],
+            ['Aalayam360 Royal Silk Collection', 'hero_section', 'uploads/banners/1792256451_970f59219b93b6f8c8b7.jpg', 'image', '/collections/best-sellers', 1],
+            ['Exclusive Festive Sarees', 'secondary-banner-carousel', 'uploads/banners/1792256432_76c94968dbe895206f1d.jpg', 'image', '/category/silk', 1],
+            ['Timeless Traditional Elegance', 'secondary-banner-carousel', 'uploads/banners/1792256292_b925d05a6ab280291f8d.jpg', 'image', '/category/cottons', 1],
+            ['Diwali Silk & Festive Offers', 'diwali-dropdownvideo-banner', 'uploads/banners/1792256338_98d132610e2105380f00.jpg', 'image', '/collections', 1]
+        ];
+        const [existing] = await models.dbPromise.query('SELECT media_url FROM banners');
+        const existingSet = new Set((existing || []).map(r => String(r.media_url || '').replace(/^\/+/, '')));
+        let added = 0;
+        for (const b of defaultBanners) {
+            if (!existingSet.has(b[2])) {
+                await models.dbPromise.query(
+                    'INSERT INTO banners (title, position, media_url, media_type, link_url, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())',
+                    b
+                );
+                added++;
+            }
+        }
+        req.session.flash_success = added > 0
+            ? `Added ${added} default banner(s) successfully!`
+            : 'All default banners are already present.';
+    } catch (err) {
+        req.session.flash_error = 'Error adding default banners: ' + err.message;
+    }
+    res.redirect('/admin/banners');
+});
+
 app.post('/admin/banners/store', requireAdmin, bannerUpload.single('media_url'), async (req, res) => {
     try {
-        const { title, position, link_url, is_active } = req.body;
-        if (!req.file) {
-            req.session.flash_errors = ['Please select a banner image or video file to upload.'];
+        const { title, position, link_url, is_active, default_media_url } = req.body;
+        let mediaUrl = '';
+        let mediaType = 'image';
+        if (req.file) {
+            mediaUrl = 'uploads/banners/' + req.file.filename;
+            mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
+        } else if (default_media_url && /^uploads\/banners\/[a-zA-Z0-9._-]+$/.test(default_media_url.trim())) {
+            mediaUrl = default_media_url.trim();
+            mediaType = /\.(mp4|webm)$/i.test(mediaUrl) ? 'video' : 'image';
+        } else {
+            req.session.flash_errors = ['Please upload a banner file or choose a default banner.'];
             return res.redirect('/admin/banners/create');
         }
-        const mediaUrl = 'uploads/banners/' + req.file.filename;
-        const mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
         const activeFlag = (is_active === '0' || is_active === 0) ? 0 : 1;
 
         await models.dbPromise.query(
