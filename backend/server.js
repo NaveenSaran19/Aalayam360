@@ -652,6 +652,95 @@ app.get('/pages/:slug', async (req, res) => {
 // ADMIN PORTAL & CRUD OPERATIONS
 // ==========================================
 
+// Customer Login & Google Auth
+app.get(['/login', '/login/google'], async (req, res) => {
+    try {
+        if (req.query.return === 'checkout') {
+            req.session.login_return = '/checkout';
+        }
+        if (req.session.customer_logged_in) {
+            return res.redirect(req.session.login_return || '/customer/dashboard');
+        }
+        const common = await commonViewData(req);
+        res.send(renderView('user/login', {
+            ...common,
+            title: 'Sign In',
+            googleClientId: process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '796019416522-6r427f081dfsng8qdtdqs0kd7dbjpk55.apps.googleusercontent.com'
+        }));
+    } catch (err) {
+        res.status(500).send('Login Error: ' + err.message);
+    }
+});
+
+app.post('/login/google', (req, res) => {
+    try {
+        const token = req.body.credential || '';
+        const parts = token.split('.');
+        if (parts.length >= 2) {
+            const payloadJson = Buffer.from(parts[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
+            const payload = JSON.parse(payloadJson);
+            if (payload && payload.email) {
+                req.session.customer_logged_in = true;
+                req.session.customer_email = payload.email;
+                req.session.customer_name = payload.name || payload.email.split('@')[0];
+                const dest = req.session.login_return || '/customer/dashboard';
+                delete req.session.login_return;
+                return res.redirect(dest);
+            }
+        }
+    } catch (e) {
+        console.warn('[Google Login Warning]', e.message);
+    }
+    req.session.flash_error = 'Google sign-in could not be verified. Please sign in with your email below.';
+    res.redirect('/login/google');
+});
+
+app.post('/login/process', (req, res) => {
+    const email = (req.body.email || '').trim();
+    const name = (req.body.name || '').trim();
+    if (!email || !email.includes('@')) {
+        req.session.flash_error = 'Please enter a valid email address.';
+        return res.redirect('/login/google');
+    }
+    req.session.customer_logged_in = true;
+    req.session.customer_email = email;
+    req.session.customer_name = name || email.split('@')[0];
+    const dest = req.session.login_return || '/customer/dashboard';
+    delete req.session.login_return;
+    res.redirect(dest);
+});
+
+app.get('/customer/dashboard', async (req, res) => {
+    try {
+        if (!req.session || !req.session.customer_logged_in) {
+            return res.redirect('/login/google');
+        }
+        const common = await commonViewData(req);
+        let orders = [];
+        try {
+            const [rows] = await models.dbPromise.query(
+                'SELECT * FROM orders WHERE customer_email = ? ORDER BY id DESC',
+                [req.session.customer_email]
+            );
+            orders = rows || [];
+        } catch (e) {
+            console.warn('[Customer Dashboard Warning]', e.message);
+        }
+        res.send(renderView('user/dashboard', { ...common, title: 'My Account', orders }));
+    } catch (err) {
+        res.status(500).send('Dashboard Error: ' + err.message);
+    }
+});
+
+app.get('/customer/logout', (req, res) => {
+    if (req.session) {
+        delete req.session.customer_logged_in;
+        delete req.session.customer_email;
+        delete req.session.customer_name;
+    }
+    res.redirect('/');
+});
+
 // Admin Login Page
 app.get('/admin', (req, res) => {
     if (req.session && req.session.admin_logged_in) {
