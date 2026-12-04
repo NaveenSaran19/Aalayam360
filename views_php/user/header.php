@@ -658,9 +658,18 @@
                                     </a>
                                     <?php if($hasSubs): ?>
                                     <ul class="modern-subcat-list">
-                                        <?php foreach(array_slice($subCats, 0, 4) as $sc): ?>
+                                        <?php foreach(array_slice($subCats, 0, 4) as $sc): 
+                                            $scImg = !empty($sc['image']) ? ((strpos($sc['image'], 'http') === 0) ? $sc['image'] : base_url(ltrim($sc['image'], '/'))) : '';
+                                        ?>
                                         <li>
-                                            <a href="<?= base_url('category/' . $sc['slug']) ?>" class="modern-subcat-link"><?= esc($sc['name']) ?></a>
+                                            <a href="<?= base_url('category/' . $sc['slug']) ?>" class="modern-subcat-link">
+                                                <?php if(!empty($scImg)): ?>
+                                                    <img src="<?= esc($scImg) ?>" alt="<?= esc($sc['name']) ?>" class="modern-subcat-thumb" onerror="this.style.display='none';">
+                                                <?php else: ?>
+                                                    <span class="modern-subcat-icon-fallback"><i class="fa-solid fa-gem"></i></span>
+                                                <?php endif; ?>
+                                                <span><?= esc($sc['name']) ?></span>
+                                            </a>
                                         </li>
                                         <?php endforeach; ?>
                                     </ul>
