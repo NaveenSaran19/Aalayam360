@@ -22,18 +22,10 @@
                                 <?php endif; ?>
                             </div>
                             <div class="hero-content">
-                                <h1 class="hero-title">TIMELESS STYLE</h1>
-                                <p class="hero-subtitle">
-                                    <em class="hero-sub-italic">For Every Chapter</em><br>
-                                    Modern silhouettes, premium handloom fabrics and versatile weaves made for your everyday elegance.
-                                </p>
                                 <div class="hero-btn-wrap">
                                     <a href="<?= esc($bLink) ?>" class="hero-btn hero-explore-btn">
                                         SHOP THE COLLECTION <i class="fa-solid fa-arrow-right"></i>
                                     </a>
-                                </div>
-                                <div class="hero-pagination-dashes">
-                                    <span class="active">01</span> <span class="dash-line">&mdash;&mdash;</span> <span>02</span> <span>03</span>
                                 </div>
                             </div>
                             <div class="hero-floating-badge">
@@ -50,18 +42,10 @@
                             </video>
                         </div>
                         <div class="hero-content">
-                            <h1 class="hero-title">TIMELESS STYLE</h1>
-                            <p class="hero-subtitle">
-                                <em class="hero-sub-italic">For Every Chapter</em><br>
-                                Modern silhouettes, premium handloom fabrics and versatile weaves made for your everyday elegance.
-                            </p>
                             <div class="hero-btn-wrap">
                                 <a href="<?= base_url('collections/new-arrivals') ?>" class="hero-btn hero-explore-btn">
                                     SHOP THE COLLECTION <i class="fa-solid fa-arrow-right"></i>
                                 </a>
-                            </div>
-                            <div class="hero-pagination-dashes">
-                                <span class="active">01</span> <span class="dash-line">&mdash;&mdash;</span> <span>02</span> <span>03</span>
                             </div>
                         </div>
                         <div class="hero-floating-badge">
