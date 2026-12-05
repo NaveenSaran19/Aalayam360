@@ -808,7 +808,12 @@ app.get('/customer/dashboard', async (req, res) => {
         } catch (e) {
             console.warn('[Customer Dashboard Warning]', e.message);
         }
-        res.send(renderView('user/dashboard', { ...common, title: 'My Account', orders }));
+        const customer = {
+            name: req.session.customer_name || (req.session.customer_email || 'Customer').split('@')[0],
+            email: req.session.customer_email || '',
+            phone: req.session.customer_phone || (orders[0] && orders[0].customer_phone) || ''
+        };
+        res.send(renderView('user/dashboard', { ...common, title: 'My Account', orders, customer }));
     } catch (err) {
         res.status(500).send('Dashboard Error: ' + err.message);
     }
