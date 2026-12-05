@@ -663,8 +663,11 @@ app.get(['/login', '/login/google'], async (req, res) => {
             return res.redirect(req.session.login_return || '/customer/dashboard');
         }
         const common = await commonViewData(req);
-        const clientId = process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '';
-        const clientSecret = process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '';
+        const rawClientId = (process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '').trim();
+        const clientId = (!rawClientId || rawClientId.startsWith('796019416522-'))
+            ? '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com'
+            : rawClientId;
+        const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '').trim();
 
         if (req.query.action === 'redirect' && clientId && clientSecret) {
             const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
@@ -696,8 +699,11 @@ app.get('/login/google/callback', async (req, res) => {
             return res.redirect('/login/google');
         }
         const common = await commonViewData(req);
-        const clientId = process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '';
-        const clientSecret = process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '';
+        const rawClientId = (process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '').trim();
+        const clientId = (!rawClientId || rawClientId.startsWith('796019416522-'))
+            ? '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com'
+            : rawClientId;
+        const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '').trim();
         const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
 
         const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
