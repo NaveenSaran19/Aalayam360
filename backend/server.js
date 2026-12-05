@@ -727,11 +727,15 @@ app.get('/login/google/callback', async (req, res) => {
                 req.session.customer_name = payload.name || payload.email.split('@')[0];
                 const dest = req.session.login_return || '/customer/dashboard';
                 delete req.session.login_return;
-                return res.redirect(dest);
+                return req.session.save(() => res.redirect(dest));
             }
         }
-        req.session.flash_error = 'Google sign-in failed. Please try again or use email.';
-        res.redirect('/login/google');
+        const errDetail = tokenData && (tokenData.error_description || tokenData.error);
+        console.warn('[Google OAuth Token Error]', tokenData);
+        req.session.flash_error = errDetail
+            ? `Google sign-in failed (${errDetail}). Please try again or use email.`
+            : 'Google sign-in failed. Please try again or use email.';
+        req.session.save(() => res.redirect('/login/google'));
     } catch (err) {
         console.warn('[Google OAuth Callback Error]', err.message);
         req.session.flash_error = 'Google sign-in failed. Please use email sign-in.';
