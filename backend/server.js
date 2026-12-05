@@ -4,6 +4,7 @@ const path = require('path');
 const session = require('express-session');
 const multer = require('multer');
 const bcrypt = require('bcryptjs');
+const nodemailer = require('nodemailer');
 
 const db = require('./db');
 const models = require('./models');
@@ -495,6 +496,52 @@ app.get('/checkout', async (req, res) => {
 });
 
 // Process Checkout & Place Order
+// Helper to send order / Razorpay payment confirmation email via Gmail SMTP
+async function sendOrderConfirmationEmail({ settings, orderNumber, customer_name, customer_email, customer_phone, shipping_address, shipping_city, shipping_state, shipping_pincode, payment_method, summary }) {
+    const smtpUser = (process.env.SMTP_USER || settings.smtp_user || 'naaveensaaran.01319@gmail.com').trim();
+    const smtpPass = (process.env.SMTP_PASS || settings.smtp_pass || '').replace(/\s+/g, '');
+    if (!smtpUser || !smtpPass) {
+        console.warn('[Email Skip] SMTP_PASS not configured.');
+        return;
+    }
+    const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST || 'smtp.gmail.com',
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: false,
+        auth: { user: smtpUser, pass: smtpPass }
+    });
+    const bizName = settings.business_name || 'Aalayam360';
+    const paymentStatus = payment_method === 'COD' ? 'Pending (Cash on Delivery)' : 'Paid / Completed';
+    const itemsHtml = (summary.items || []).map(it =>
+        `<tr><td style="padding:8px;border-bottom:1px solid #f1f5f9;">${it.product_name}${it.variant_name ? ' (' + it.variant_name + ')' : ''}</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;text-align:center;">${it.quantity}</td><td style="padding:8px;border-bottom:1px solid #f1f5f9;text-align:right;">₹${Number(it.price * it.quantity).toFixed(2)}</td></tr>`
+    ).join('');
+    const html = `
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #fbcfe8;border-radius:12px;overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#ec4899,#be185d);color:#fff;padding:20px 24px;">
+                <h2 style="margin:0;">${bizName} — Order Confirmed!</h2>
+                <p style="margin:6px 0 0;opacity:0.9;">Order #${orderNumber} &bull; ${payment_method} (${paymentStatus})</p>
+            </div>
+            <div style="padding:22px 24px;color:#1e293b;">
+                <p>Vanakkam <strong>${customer_name}</strong>,</p>
+                <p>Thank you for shopping with ${bizName}. Here is your order summary:</p>
+                <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">
+                    <thead><tr style="background:#fdf2f8;"><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Total</th></tr></thead>
+                    <tbody>${itemsHtml}</tbody>
+                </table>
+                <p style="font-size:15px;font-weight:700;text-align:right;">Grand Total: ₹${Number(summary.total).toFixed(2)}</p>
+                <p style="font-size:13px;color:#475569;"><strong>Shipping To:</strong> ${shipping_address}, ${shipping_city}, ${shipping_state} - ${shipping_pincode} (${customer_phone})</p>
+            </div>
+        </div>`;
+    const recipients = [customer_email, smtpUser].filter(Boolean).join(', ');
+    await transporter.sendMail({
+        from: `"${bizName}" <${smtpUser}>`,
+        to: recipients,
+        subject: `${bizName} Order Confirmed #${orderNumber} (${payment_method})`,
+        html
+    });
+    console.log(`[Email] Order #${orderNumber} confirmation sent to ${recipients}`);
+}
+
 app.post('/checkout/process', async (req, res) => {
     try {
         const settings = await models.getSettings();
@@ -548,6 +595,13 @@ app.post('/checkout/process', async (req, res) => {
 
         // Clear cart
         req.session.cart = {};
+
+        // Trigger automated order / Razorpay payment confirmation email
+        sendOrderConfirmationEmail({
+            settings, orderNumber, customer_name, customer_email, customer_phone,
+            shipping_address, shipping_city, shipping_state, shipping_pincode,
+            payment_method, summary
+        }).catch(e => console.warn('[Email Send Err]:', e.message));
 
         // Trigger automated WhatsApp notification if enabled
         if (settings.whatsapp_enabled === '1' && settings.whatsapp_notify_order === '1' && customer_phone) {
