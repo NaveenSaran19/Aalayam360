@@ -2071,4 +2071,86 @@ header.main-header,
     .card-action-btns a[href*="wa.me"] i {
         font-size: 17px !important;
     }
+
+    .hero-btn-wrap .hero-btn {
+        padding: 7px 14px !important;
+        font-size: 10px !important;
+        letter-spacing: 0.6px !important;
+        border-radius: 9999px !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+}
+
+/* ==========================================================================
+   MOBILE DRAWER HEADER BRANDING & REDESIGNED FOOTER BUTTONS
+   ========================================================================== */
+.mobile-nav-brand-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+}
+
+.mobile-drawer-logo-img {
+    width: 38px !important;
+    height: 38px !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 2px !important;
+    flex-shrink: 0 !important;
+}
+
+.mobile-nav-drawer-title {
+    font-family: 'Cinzel', 'Outfit', serif !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.8px !important;
+    line-height: 1.15 !important;
+}
+
+.mobile-nav-drawer-sub {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: #fce7f3 !important;
+    letter-spacing: 0.9px !important;
+    text-transform: uppercase !important;
+    margin-top: 2px !important;
+}
+
+.mobile-nav-drawer-footer {
+    padding: 14px 16px !important;
+    background: #fdf2f8 !important;
+    border-top: 1px solid #fbcfe8 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+}
+
+.mobile-drawer-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+}
+
+.mobile-drawer-btn-outline {
+    background: #ffffff !important;
+    color: #be185d !important;
+    border: 1.5px solid #f472b6 !important;
+}
+
+.mobile-drawer-btn-primary {
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid #db2777 !important;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28) !important;
 }

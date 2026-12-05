@@ -28,10 +28,6 @@
                                     </a>
                                 </div>
                             </div>
-                            <div class="hero-floating-badge">
-                                <div class="badge-val"><i class="fa-solid fa-sparkles"></i></div>
-                                <div class="badge-label">SAREES THAT MOVE WITH YOU</div>
-                            </div>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -47,10 +43,6 @@
                                     SHOP THE COLLECTION <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>
-                        </div>
-                        <div class="hero-floating-badge">
-                            <div class="badge-val"><i class="fa-solid fa-sparkles"></i></div>
-                            <div class="badge-label">SAREES THAT MOVE WITH YOU</div>
                         </div>
                     </div>
                 <?php endif; ?>

@@ -802,16 +802,16 @@
             <div class="mobile-nav-drawer-header">
                 <div class="mobile-nav-brand-wrap">
                     <?php if ($logoSetting && !empty($logoSetting['value'])): ?>
-                        <img src="<?= base_url($logoSetting['value']) ?>" alt="<?= esc($headerBizName) ?>" style="max-height: 38px; width: auto; max-width: 150px; object-fit: contain;">
+                        <img src="<?= base_url($logoSetting['value']) ?>" alt="<?= esc($headerBizName) ?>" class="mobile-drawer-logo-img">
                     <?php else: ?>
                         <div class="modern-brand-logo-circle" style="width: 34px; height: 34px; font-size: 15px;">
                             <i class="fa-solid fa-spa"></i>
                         </div>
-                        <div>
-                            <div class="mobile-nav-drawer-title"><?= esc($headerBizName) ?></div>
-                            <div class="mobile-nav-drawer-sub">Pure Silk &amp; Handlooms</div>
-                        </div>
                     <?php endif; ?>
+                    <div>
+                        <div class="mobile-nav-drawer-title"><?= esc($headerBizName) ?></div>
+                        <div class="mobile-nav-drawer-sub">Pure Silk &amp; Handlooms</div>
+                    </div>
                 </div>
                 <button type="button" class="mobile-nav-close-btn" id="mobileNavCloseBtn" aria-label="Close Navigation Menu">&times;</button>
             </div>
@@ -846,11 +846,11 @@
             </div>
 
             <div class="mobile-nav-drawer-footer">
-                <a href="<?= base_url('login/google') ?>" class="mobile-drawer-btn">
+                <a href="<?= base_url('login/google') ?>" class="mobile-drawer-btn mobile-drawer-btn-outline">
                     <i class="fa-regular fa-user"></i>
                     <span><?= session()->get('customer_logged_in') ? 'My Account' : 'Sign In' ?></span>
                 </a>
-                <a href="<?= base_url('cart') ?>" class="mobile-drawer-btn" onclick="closeMobileNav(); openCartDrawer(event);">
+                <a href="<?= base_url('cart') ?>" class="mobile-drawer-btn mobile-drawer-btn-primary" onclick="closeMobileNav(); openCartDrawer(event);">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span>My Cart (<?= $headerCartCount ?>)</span>
                 </a>
