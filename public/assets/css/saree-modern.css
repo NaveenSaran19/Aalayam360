@@ -1456,12 +1456,36 @@ header.main-header,
 
 @media (max-width: 768px) {
     .hero-section {
-        height: 62vh !important;
-        min-height: 460px !important;
-        max-height: 560px !important;
+        width: calc(100% - 20px) !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9 !important;
+        min-height: 190px !important;
+        max-height: 420px !important;
+        margin: 10px auto !important;
+        border-radius: 14px !important;
+    }
+    .hero-slides-wrapper {
+        height: 100% !important;
     }
     .hero-slide {
-        padding: 28px 20px 48px 20px !important;
+        padding: 16px 16px 26px 16px !important;
+    }
+    .hero-slide-media {
+        object-fit: cover !important;
+        object-position: center center !important;
+    }
+    .hero-btn-wrap .hero-btn {
+        padding: 7px 14px !important;
+        font-size: 10.5px !important;
+        letter-spacing: 0.5px !important;
+    }
+    .hero-slider-arrow {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 11px !important;
+    }
+    .hero-slider-dots {
+        bottom: 8px !important;
     }
     .hero-title {
         font-size: 28px !important;
