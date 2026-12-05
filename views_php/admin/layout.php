@@ -466,6 +466,10 @@
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>WhatsApp API</span>
                     </a>
+                    <a href="<?= base_url('admin/settings/google') ?>" class="submenu-item <?= (strpos(current_url(), 'admin/settings/google') !== false) ? 'active' : '' ?>">
+                        <i class="fa-brands fa-google"></i>
+                        <span>Google Login API</span>
+                    </a>
                 </div>
             </div>
             <a href="<?= base_url('admin/gst-rates') ?>" class="menu-item <?= (strpos(current_url(), 'admin/gst-rates') !== false) ? 'active' : '' ?>" data-tooltip="GST Rates">

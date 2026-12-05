@@ -1624,6 +1624,29 @@ async function sendWhatsAppMessage(toPhone, message) {
 // eCART LOGISTICS & WHATSAPP SETTINGS ROUTES
 // ==========================================
 
+// Google OAuth Settings View
+app.get('/admin/settings/google', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        res.send(renderView('admin/settings/google', common));
+    } catch (err) {
+        res.status(500).send('Error: ' + err.message);
+    }
+});
+
+// Update Google OAuth Settings
+app.post('/admin/settings/google/update', requireAdmin, async (req, res) => {
+    try {
+        const google_client_id = (req.body.google_client_id || '').trim();
+        const google_client_secret = (req.body.google_client_secret || '').trim();
+        await saveSettings({ google_client_id, google_client_secret });
+        req.session.flash_success = 'Google Sign-In settings saved successfully!';
+        res.redirect('/admin/settings/google');
+    } catch (err) {
+        res.status(500).send('Error saving Google settings: ' + err.message);
+    }
+});
+
 // eCart Settings View
 app.get('/admin/settings/ecart', requireAdmin, async (req, res) => {
     try {
