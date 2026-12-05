@@ -1958,3 +1958,54 @@ header.main-header,
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
+
+/* ==========================================================================
+   MOBILE PRODUCT CARD ACTION BUTTONS (Icon-Only Clean Single Row)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .card-action-btns {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        width: 100% !important;
+        margin-top: auto !important;
+    }
+
+    .card-action-btns > *,
+    .card-action-btns .card-add-cart-btn,
+    .card-action-btns .card-buy-now-btn,
+    .card-action-btns .card-whatsapp-btn,
+    .card-action-btns .shorts-video-trigger-btn,
+    .card-action-btns a[href*="wa.me"] {
+        flex: 1 1 0% !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 36px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 8px !important;
+        font-size: 0 !important;
+        gap: 0 !important;
+    }
+
+    .card-action-btns .btn-text,
+    .card-add-cart-btn .btn-text,
+    .card-buy-now-btn .btn-text {
+        display: none !important;
+    }
+
+    .card-action-btns i {
+        font-size: 15px !important;
+        margin: 0 !important;
+    }
+
+    .card-action-btns .card-whatsapp-btn i,
+    .card-action-btns a[href*="wa.me"] i {
+        font-size: 17px !important;
+    }
+}
