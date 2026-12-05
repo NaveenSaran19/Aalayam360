@@ -80,9 +80,12 @@
                                     }
                                     if (str_starts_with($trimmed, '•') || str_starts_with($trimmed, '-') || str_starts_with($trimmed, '*')) {
                                         if (!$inList) { echo '<ul class="faq-steps-list">'; $inList = true; }
-                                        $itemText = ltrim($trimmed, "•-* \t");
-                                        if (preg_match('/^([^:]+:)(.*)$/', $itemText, $m)) {
-                                            echo '<li><strong>' . esc($m[1]) . '</strong>' . esc($m[2]) . '</li>';
+                                        $itemText = preg_replace('/^[•\-\*\s]+/', '', $trimmed);
+                                        $colonPos = strpos($itemText, ':');
+                                        if ($colonPos !== false && $colonPos > 0) {
+                                            $labelPart = substr($itemText, 0, $colonPos + 1);
+                                            $restPart = substr($itemText, $colonPos + 1);
+                                            echo '<li><strong>' . esc($labelPart) . '</strong>' . esc($restPart) . '</li>';
                                         } else {
                                             echo '<li>' . esc($itemText) . '</li>';
                                         }
