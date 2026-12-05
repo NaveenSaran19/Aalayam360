@@ -168,10 +168,10 @@ async function commonViewData(req) {
     };
 }
 
-// Middleware to clear flash messages after rendering
+// Middleware to clear flash messages after non-redirect responses
 app.use((req, res, next) => {
     res.on('finish', () => {
-        if (req.session) {
+        if (req.session && res.statusCode !== 301 && res.statusCode !== 302 && res.statusCode !== 303 && res.statusCode !== 307 && res.statusCode !== 308) {
             delete req.session.flash_success;
             delete req.session.flash_error;
         }
@@ -780,6 +780,8 @@ app.post('/login/process', (req, res) => {
     delete req.session.login_return;
     res.redirect(dest);
 });
+
+app.get('/dashboard', (req, res) => res.redirect('/customer/dashboard'));
 
 app.get('/customer/dashboard', async (req, res) => {
     try {

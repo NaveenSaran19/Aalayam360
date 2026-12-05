@@ -77,7 +77,7 @@ function compileAndExecute(phpCode, data, viewName = 'unknown') {
         csrf_token: () => 'csrf_token',
         old: (k, def = '') => def,
         session: () => ({
-            getFlashdata: (k) => (data.raw_session && data.raw_session[k]) || null,
+            getFlashdata: (k) => (data.raw_session && (data.raw_session[k] || data.raw_session['flash_' + k])) || null,
             get: (k) => (data.raw_session && data.raw_session[k]) || (data.session && typeof data.session === 'object' && data.session[k]) || (k === 'admin_name' ? 'Administrator' : null)
         }),
         view: (name, subData = {}) => renderView(name, Object.assign({}, data, subData)),
