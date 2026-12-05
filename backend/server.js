@@ -670,16 +670,19 @@ app.get(['/login', '/login/google'], async (req, res) => {
             : rawClientId;
         const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || (!isLegacyDb ? common.settings.google_client_secret : '') || '').trim();
 
-        if (req.query.action === 'redirect' && clientId && clientSecret) {
-            const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
-            const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
-                client_id: clientId,
-                redirect_uri: redirectUri,
-                response_type: 'code',
-                scope: 'openid email profile',
-                prompt: 'select_account'
-            }).toString();
-            return res.redirect(authUrl);
+        if (req.query.action === 'redirect') {
+            if (clientId && clientSecret) {
+                const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
+                const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+                    client_id: clientId,
+                    redirect_uri: redirectUri,
+                    response_type: 'code',
+                    scope: 'openid email profile',
+                    prompt: 'select_account'
+                }).toString();
+                return res.redirect(authUrl);
+            }
+            req.session.flash_error = 'Google Sign-In is not configured yet: GOOGLE_CLIENT_SECRET is missing in Render Environment Variables.';
         }
 
         res.send(renderView('user/login', {
