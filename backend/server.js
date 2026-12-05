@@ -664,10 +664,11 @@ app.get(['/login', '/login/google'], async (req, res) => {
         }
         const common = await commonViewData(req);
         const rawClientId = (process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '').trim();
-        const clientId = (!rawClientId || rawClientId.startsWith('796019416522-'))
+        const isLegacyDb = rawClientId.startsWith('796019416522-');
+        const clientId = (!rawClientId || isLegacyDb)
             ? '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com'
             : rawClientId;
-        const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '').trim();
+        const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || (!isLegacyDb ? common.settings.google_client_secret : '') || '').trim();
 
         if (req.query.action === 'redirect' && clientId && clientSecret) {
             const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
@@ -700,10 +701,15 @@ app.get('/login/google/callback', async (req, res) => {
         }
         const common = await commonViewData(req);
         const rawClientId = (process.env.GOOGLE_CLIENT_ID || common.settings.google_client_id || '').trim();
-        const clientId = (!rawClientId || rawClientId.startsWith('796019416522-'))
+        const isLegacyDb = rawClientId.startsWith('796019416522-');
+        const clientId = (!rawClientId || isLegacyDb)
             ? '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com'
             : rawClientId;
-        const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || common.settings.google_client_secret || '').trim();
+        const clientSecret = (process.env.GOOGLE_CLIENT_SECRET || (!isLegacyDb ? common.settings.google_client_secret : '') || '').trim();
+        if (!clientSecret) {
+            req.session.flash_error = 'GOOGLE_CLIENT_SECRET is not set in Render Environment Variables.';
+            return req.session.save(() => res.redirect('/login/google'));
+        }
         const redirectUri = `${req.protocol}://${req.get('host')}/login/google/callback`;
 
         const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
