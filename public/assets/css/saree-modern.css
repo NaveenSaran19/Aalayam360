@@ -2224,3 +2224,43 @@ header.main-header,
         font-size: 12px !important;
     }
 }
+
+@media (max-width: 420px) {
+    .modern-header-container {
+        padding: 8px 10px !important;
+        gap: 4px !important;
+    }
+    .modern-header-left {
+        gap: 6px !important;
+    }
+    .mobile-nav-toggle-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+    }
+    .modern-brand-logo-img {
+        height: 30px !important;
+        max-height: 32px !important;
+        max-width: 78px !important;
+    }
+    .modern-header-actions {
+        gap: 5px !important;
+    }
+    .modern-currency-pill {
+        padding: 4px 7px !important;
+        font-size: 10.5px !important;
+        gap: 4px !important;
+        max-width: 84px !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+    }
+    .modern-currency-flag {
+        width: 14px !important;
+        height: 10px !important;
+    }
+    .modern-icon-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 13px !important;
+    }
+}
