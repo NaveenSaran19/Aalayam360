@@ -1251,6 +1251,50 @@ document.addEventListener('keydown', function(e) {
 }
 
 /* Gallery Thumbnails */
+@media (min-width: 769px) {
+    .product-images {
+        display: grid !important;
+        grid-template-columns: 72px minmax(0, 1fr) !important;
+        gap: 14px !important;
+        align-items: start !important;
+    }
+    .product-images > #product-gallery-strip {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        flex-direction: column !important;
+        margin-top: 0 !important;
+        max-height: 540px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 2px !important;
+        gap: 8px !important;
+    }
+    .product-images > #main-image-container {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+    .product-images > *:not(#product-gallery-strip):not(#main-image-container) {
+        grid-column: 1 / -1 !important;
+    }
+    .gallery-thumbnail-item {
+        width: 64px !important;
+        height: 76px !important;
+        border-radius: 8px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-images {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .gallery-thumbnail-item {
+        width: 58px !important;
+        height: 68px !important;
+        border-radius: 8px !important;
+    }
+}
+
 .product-gallery-strip {
     display: flex;
     gap: 10px;
@@ -2173,5 +2217,48 @@ document.addEventListener('keydown', function(e) {
 <link rel="stylesheet" href="<?= base_url('assets/css/ai-saree-studio.css') ?>?v=<?= time() ?>">
 <?= view('user/ai_tryon_modal', ['product' => $product]) ?>
 <script src="<?= base_url('assets/js/ai-saree-studio.js') ?>?v=<?= time() ?>"></script>
+
+<script>
+(function() {
+    document.addEventListener('DOMContentLoaded', function() {
+        var strip = document.getElementById('product-gallery-strip');
+        var container = document.querySelector('.product-images');
+        if (!strip) return;
+
+        var timer = null;
+        function getImageThumbs() {
+            return Array.prototype.slice.call(
+                strip.querySelectorAll('.gallery-thumbnail-item[data-type="image"]')
+            ).filter(function(el) {
+                return el.offsetParent !== null;
+            });
+        }
+
+        function startAutoScroll() {
+            stopAutoScroll();
+            timer = setInterval(function() {
+                var thumbs = getImageThumbs();
+                if (thumbs.length <= 1) return;
+                var activeIdx = thumbs.findIndex(function(t) { return t.classList.contains('active'); });
+                var nextIdx = (activeIdx + 1) % thumbs.length;
+                thumbs[nextIdx].click();
+            }, 4000);
+        }
+
+        function stopAutoScroll() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        if (container) {
+            container.addEventListener('mouseenter', stopAutoScroll);
+            container.addEventListener('mouseleave', startAutoScroll);
+        }
+        startAutoScroll();
+    });
+})();
+</script>
 
 <?= view('user/footer') ?>
