@@ -2264,3 +2264,25 @@ header.main-header,
         font-size: 13px !important;
     }
 }
+
+/* Compact Product Card Variant Dropdowns (Size & Color) */
+.card-variant-select {
+    width: 100% !important;
+    height: 32px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    background-color: #fdf2f8 !important;
+    border: 1px solid #fbcfe8 !important;
+    border-radius: 8px !important;
+    outline: none !important;
+    cursor: pointer !important;
+    margin-bottom: 6px !important;
+    box-sizing: border-box !important;
+}
+
+.card-variant-select:focus {
+    border-color: #ec4899 !important;
+    background-color: #ffffff !important;
+}

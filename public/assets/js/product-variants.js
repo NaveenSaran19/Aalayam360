@@ -7,6 +7,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     initProductCardSwatches();
     initProductCardSizes();
+    initCardDropdowns();
     initProductCardGalleryHover();
     initProductDetailPage();
     initCardAddToCartButtons();
@@ -158,6 +159,73 @@ function initProductCardSizes() {
         if (pill) {
             handleCardSizeClick(pill, e);
         }
+    });
+}
+
+function initCardDropdowns() {
+    // Convert size pill groups into compact Select Size dropdowns
+    document.querySelectorAll('.product-card-sizes').forEach(function(container) {
+        if (container.dataset.dropdownInit) return;
+        var pills = container.querySelectorAll('.card-size-pill');
+        if (!pills.length) return;
+        container.dataset.dropdownInit = '1';
+
+        var label = container.querySelector('.card-sizes-label');
+        if (label) label.style.display = 'none';
+
+        var select = document.createElement('select');
+        select.className = 'card-variant-select card-size-select';
+        select.setAttribute('aria-label', 'Select Size');
+
+        pills.forEach(function(pill, idx) {
+            pill.style.display = 'none';
+            var sizeVal = (pill.dataset.size || pill.textContent || '').trim();
+            var opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = 'Size: ' + sizeVal;
+            if (pill.classList.contains('active')) opt.selected = true;
+            select.appendChild(opt);
+        });
+
+        select.addEventListener('change', function() {
+            var targetPill = pills[parseInt(select.value, 10)];
+            if (targetPill) targetPill.click();
+        });
+
+        container.appendChild(select);
+    });
+
+    // Convert color swatch groups into compact Select Color dropdowns
+    var swatchContainers = new Set();
+    document.querySelectorAll('.card-color-swatch').forEach(function(sw) {
+        if (sw.parentElement) swatchContainers.add(sw.parentElement);
+    });
+    swatchContainers.forEach(function(container) {
+        if (container.dataset.dropdownInit) return;
+        var swatches = container.querySelectorAll('.card-color-swatch');
+        if (!swatches.length) return;
+        container.dataset.dropdownInit = '1';
+
+        var select = document.createElement('select');
+        select.className = 'card-variant-select card-color-select';
+        select.setAttribute('aria-label', 'Select Color');
+
+        swatches.forEach(function(sw, idx) {
+            sw.style.display = 'none';
+            var colorName = (sw.getAttribute('title') || sw.getAttribute('aria-label') || ('Color ' + (idx + 1))).trim();
+            var opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = 'Color: ' + colorName;
+            if (sw.classList.contains('active')) opt.selected = true;
+            select.appendChild(opt);
+        });
+
+        select.addEventListener('change', function() {
+            var targetSw = swatches[parseInt(select.value, 10)];
+            if (targetSw) targetSw.click();
+        });
+
+        container.appendChild(select);
     });
 }
 

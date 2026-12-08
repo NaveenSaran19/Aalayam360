@@ -1727,9 +1727,36 @@
                         flex-direction: column !important;
                     }
                     .shorts-img-box {
-                        height: 210px !important;
+                        height: auto !important;
+                        aspect-ratio: 3 / 4 !important;
                         width: 100% !important;
-                        margin-bottom: 10px !important;
+                        margin-bottom: 8px !important;
+                        border-radius: 10px !important;
+                    }
+                    .shorts-img-box img {
+                        object-position: center top !important;
+                    }
+                    .shorts-product-card > span {
+                        top: 14px !important;
+                        left: 14px !important;
+                        font-size: 9px !important;
+                        padding: 2px 7px !important;
+                    }
+                    .shorts-play-overlay-btn {
+                        width: 38px !important;
+                        height: 38px !important;
+                        font-size: 13px !important;
+                        border-width: 2px !important;
+                    }
+                    .shorts-yt-badge {
+                        bottom: 6px !important;
+                        left: 6px !important;
+                        font-size: 9px !important;
+                        padding: 2px 7px !important;
+                        max-width: calc(100% - 12px) !important;
+                        white-space: nowrap !important;
+                        overflow: hidden !important;
+                        text-overflow: ellipsis !important;
                     }
                     .shorts-product-card h3 {
                         font-size: 12px !important;
