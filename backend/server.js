@@ -1683,6 +1683,65 @@ async function sendWhatsAppMessage(toPhone, message) {
 // eCART LOGISTICS & WHATSAPP SETTINGS ROUTES
 // ==========================================
 
+const settingsStorage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        const fs = require('fs');
+        const dir = path.join(__dirname, '../public/uploads/settings');
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        cb(null, dir);
+    },
+    filename: (req, file, cb) => {
+        const unique = Date.now() + '_' + Math.round(Math.random() * 1E9);
+        cb(null, unique + path.extname(file.originalname || '.png'));
+    }
+});
+const settingsUpload = multer({ storage: settingsStorage });
+
+app.get(['/admin/settings', '/admin/settings/general', '/admin/settings/homepage', '/admin/settings/modules', '/admin/settings/attributes', '/admin/settings/payment'], requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        let section = 'general';
+        let activeTab = 'business';
+        if (req.path.includes('/homepage')) { section = 'homepage'; activeTab = 'homepage'; }
+        else if (req.path.includes('/modules')) { section = 'modules'; activeTab = 'modules'; }
+        else if (req.path.includes('/attributes')) { section = 'attributes'; activeTab = 'attributes'; }
+        else if (req.path.includes('/payment')) { section = 'payment'; activeTab = 'payment'; }
+        res.send(renderView('admin/settings/index', {
+            ...common,
+            section,
+            active_tab: req.query.tab || activeTab
+        }));
+    } catch (err) {
+        res.status(500).send('Settings Error: ' + err.message);
+    }
+});
+
+app.post('/admin/settings/update', requireAdmin, settingsUpload.any(), async (req, res) => {
+    try {
+        const updates = {};
+        for (const [k, v] of Object.entries(req.body || {})) {
+            if (k === 'section_name' || k === 'active_tab_redirect' || k.toLowerCase().includes('csrf')) continue;
+            updates[k] = Array.isArray(v) ? JSON.stringify(v) : String(v ?? '');
+        }
+        if (Array.isArray(req.files)) {
+            for (const f of req.files) {
+                if (f.fieldname) {
+                    updates[f.fieldname] = 'uploads/settings/' + f.filename;
+                }
+            }
+        }
+        if (Object.keys(updates).length > 0) {
+            await saveSettings(updates);
+        }
+        req.session.flash_success = 'Settings saved successfully!';
+        const ref = req.get('Referer') || '/admin/settings/general';
+        res.redirect(ref);
+    } catch (err) {
+        req.session.flash_error = 'Error saving settings: ' + err.message;
+        res.redirect(req.get('Referer') || '/admin/settings/general');
+    }
+});
+
 // Google OAuth Settings View
 app.get('/admin/settings/google', requireAdmin, async (req, res) => {
     try {
