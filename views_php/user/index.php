@@ -1739,23 +1739,25 @@
                         text-overflow: ellipsis !important;
                     }
                     .card-action-btns {
-                        display: grid !important;
-                        grid-template-columns: repeat(4, 1fr) !important;
-                        gap: 4px !important;
+                        display: flex !important;
+                        flex-wrap: nowrap !important;
+                        align-items: center !important;
+                        justify-content: space-between !important;
+                        gap: 6px !important;
                         width: 100% !important;
                         margin-top: auto !important;
                         box-sizing: border-box !important;
                     }
                     .card-action-btns > * {
-                        width: 100% !important;
+                        flex: 1 1 0% !important;
+                        width: auto !important;
                         height: 34px !important;
                         min-width: 0 !important;
                         padding: 0 !important;
                         display: flex !important;
                         align-items: center !important;
                         justify-content: center !important;
-                        border-radius: 6px !important;
-                        flex: none !important;
+                        border-radius: 8px !important;
                         box-sizing: border-box !important;
                     }
                     .card-add-cart-btn .btn-text,
