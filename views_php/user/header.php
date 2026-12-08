@@ -708,13 +708,11 @@
                     <li class="modern-nav-item <?= $isNewArrivalsActive ? 'active' : '' ?>">
                         <a href="<?= base_url('collections/new-arrivals') ?>" class="modern-nav-link">
                             <span>New Arrivals</span>
-                            <span class="modern-badge-pill new">NEW</span>
                         </a>
                     </li>
                     <li class="modern-nav-item <?= $isBestSellerActive ? 'active' : '' ?>">
                         <a href="<?= base_url('collections/best-sellers') ?>" class="modern-nav-link">
                             <span>Best Sellers</span>
-                            <span class="modern-badge-pill hot">HOT</span>
                         </a>
                     </li>
                     <li class="modern-nav-item <?= $isCollectionsActive ? 'active' : '' ?>">
@@ -826,8 +824,8 @@
 
                 <ul class="mobile-drawer-links">
                     <li><a href="<?= base_url('/') ?>" class="<?= $isHomeActive ? 'active' : '' ?>"><i class="fa-solid fa-house"></i> Home</a></li>
-                    <li><a href="<?= base_url('collections/new-arrivals') ?>" class="<?= $isNewArrivalsActive ? 'active' : '' ?>"><i class="fa-solid fa-sparkles" style="color: #ec4899;"></i> New Arrivals <span class="modern-badge-pill new">NEW</span></a></li>
-                    <li><a href="<?= base_url('collections/best-sellers') ?>" class="<?= $isBestSellerActive ? 'active' : '' ?>"><i class="fa-solid fa-fire" style="color: #ec4899;"></i> Best Sellers <span class="modern-badge-pill hot">HOT</span></a></li>
+                    <li><a href="<?= base_url('collections/new-arrivals') ?>" class="<?= $isNewArrivalsActive ? 'active' : '' ?>"><i class="fa-solid fa-sparkles" style="color: #ec4899;"></i> New Arrivals</a></li>
+                    <li><a href="<?= base_url('collections/best-sellers') ?>" class="<?= $isBestSellerActive ? 'active' : '' ?>"><i class="fa-solid fa-fire" style="color: #ec4899;"></i> Best Sellers</a></li>
                     <li><a href="<?= base_url('collections') ?>" class="<?= $isCollectionsActive ? 'active' : '' ?>"><i class="fa-solid fa-layer-group"></i> All Collections</a></li>
                     <li><a href="<?= base_url('contact-us') ?>" class="<?= $isContactUsActive ? 'active' : '' ?>"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
                 </ul>
