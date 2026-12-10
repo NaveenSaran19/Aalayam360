@@ -165,6 +165,15 @@ async function commonViewData(req) {
     }
     const cart = req.session.cart || {};
     const cartCount = Object.values(cart).reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+    const raw_session = req.session ? { ...req.session } : {};
+    const flash_success = raw_session.flash_success;
+    const flash_error = raw_session.flash_error;
+    const flash_errors = raw_session.flash_errors;
+    if (req.session) {
+        delete req.session.flash_success;
+        delete req.session.flash_error;
+        delete req.session.flash_errors;
+    }
     return {
         settings,
         categories,
@@ -173,24 +182,14 @@ async function commonViewData(req) {
         page_banners,
         page_banner_height,
         cart_count: cartCount,
-        raw_session: req.session,
-        admin_logged_in: !!req.session.admin_logged_in,
+        raw_session,
+        admin_logged_in: !!raw_session.admin_logged_in,
         current_url: () => req.originalUrl || '/',
-        flash_success: req.session.flash_success,
-        flash_error: req.session.flash_error
+        flash_success,
+        flash_error,
+        flash_errors
     };
 }
-
-// Middleware to clear flash messages after non-redirect responses
-app.use((req, res, next) => {
-    res.on('finish', () => {
-        if (req.session && res.statusCode !== 301 && res.statusCode !== 302 && res.statusCode !== 303 && res.statusCode !== 307 && res.statusCode !== 308) {
-            delete req.session.flash_success;
-            delete req.session.flash_error;
-        }
-    });
-    next();
-});
 
 // Admin auth guard
 function requireAdmin(req, res, next) {
