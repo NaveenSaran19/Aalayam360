@@ -244,7 +244,9 @@
         <div class="product-media-showcase-container" id="main-image-container">
             <!-- TOP: Main Product Image Display -->
             <div class="product-top-image-box <?= !$hasAnyVideo ? 'no-video-full-height' : '' ?>" id="product-top-image-box" title="Tap or click to zoom saree">
-                <img src="<?= $primaryImgUrl ?>" onerror="this.onerror=null;this.src='<?= base_url('assets/images/placeholder.jpg') ?>';" alt="<?= esc($product['name']) ?>" class="main-image" id="main-image">
+                <img src="<?= $primaryImgUrl ?>" onerror="this.onerror=null;this.src='<?= base_url('assets/images/placeholder.jpg') ?>';" alt="<?= esc($product['name']) ?>" class="main-image" id="main-image" style="transition: opacity 0.25s ease;">
+                <button type="button" class="gallery-slide-arrow gallery-slide-prev" id="gallery-slide-prev" aria-label="Previous image" style="display:none;position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.9);color:#0f172a;box-shadow:0 2px 8px rgba(0,0,0,0.18);cursor:pointer;align-items:center;justify-content:center;"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="gallery-slide-arrow gallery-slide-next" id="gallery-slide-next" aria-label="Next image" style="display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.9);color:#0f172a;box-shadow:0 2px 8px rgba(0,0,0,0.18);cursor:pointer;align-items:center;justify-content:center;"><i class="fa-solid fa-chevron-right"></i></button>
                 <div class="image-zoom-badge" id="image-zoom-badge">
                     <i class="fa-solid fa-magnifying-glass-plus"></i> <span>Tap to Zoom</span>
                 </div>
@@ -2234,15 +2236,48 @@ document.addEventListener('keydown', function(e) {
             });
         }
 
+        var prevBtn = document.getElementById('gallery-slide-prev');
+        var nextBtn = document.getElementById('gallery-slide-next');
+        var mainImg = document.getElementById('main-image');
+
+        function stepSlide(delta) {
+            var thumbs = getImageThumbs();
+            if (thumbs.length <= 1) return;
+            var activeIdx = thumbs.findIndex(function(t) { return t.classList.contains('active'); });
+            var nextIdx = (activeIdx + delta + thumbs.length) % thumbs.length;
+            if (mainImg) {
+                mainImg.style.opacity = '0.35';
+                setTimeout(function() { mainImg.style.opacity = '1'; }, 120);
+            }
+            thumbs[nextIdx].click();
+        }
+
+        function syncArrows() {
+            var hasMulti = getImageThumbs().length > 1;
+            if (prevBtn) prevBtn.style.display = hasMulti ? 'flex' : 'none';
+            if (nextBtn) nextBtn.style.display = hasMulti ? 'flex' : 'none';
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                stepSlide(-1);
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                stepSlide(1);
+            });
+        }
+
         function startAutoScroll() {
             stopAutoScroll();
+            syncArrows();
             timer = setInterval(function() {
-                var thumbs = getImageThumbs();
-                if (thumbs.length <= 1) return;
-                var activeIdx = thumbs.findIndex(function(t) { return t.classList.contains('active'); });
-                var nextIdx = (activeIdx + 1) % thumbs.length;
-                thumbs[nextIdx].click();
-            }, 4000);
+                syncArrows();
+                stepSlide(1);
+            }, 3500);
         }
 
         function stopAutoScroll() {
