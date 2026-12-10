@@ -114,7 +114,7 @@ async function addProductToCart(req, { productId, variantId = null, quantity = 1
     let price = Number(product.price) || 0;
     let origPrice = Number(product.original_price) || 0;
     let variantName = cleanSize || null;
-    let imageUrl = product.image_url || '/assets/images/placeholder.jpg';
+    let imageUrl = product.image_url || product.media?.[0]?.media_url || '/assets/images/placeholder.jpg';
 
     if (variantId && product.variants) {
         const v = product.variants.find(item => String(item.id) === String(variantId));
@@ -1122,8 +1122,71 @@ app.get('/admin/products/create', requireAdmin, async (req, res) => {
     res.send(html);
 });
 
+// Helper to persist product uploaded media (primary image, gallery images, video)
+async function processProductMediaUploads(productId, files, { setPrimaryIfEmpty = false } = {}) {
+    const fileList = Array.isArray(files) ? files : [];
+    const primaryFile = fileList.find(f => f.fieldname === 'image');
+    const galleryFiles = fileList.filter(f =>
+        f.fieldname === 'gallery_images[]' ||
+        f.fieldname === 'gallery_images' ||
+        f.fieldname === 'images'
+    );
+    const videoFiles = fileList.filter(f => f.fieldname === 'product_video');
+
+    let primaryRelPath = '';
+
+    if (primaryFile) {
+        primaryRelPath = 'uploads/products/' + primaryFile.filename;
+        await persistMulterFile(models.dbPromise, primaryFile, primaryRelPath);
+        await models.dbPromise.query(
+            `UPDATE products SET image_url = ? WHERE id = ?`,
+            [primaryRelPath, productId]
+        );
+        await models.dbPromise.query(
+            `INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
+             VALUES (?, 'image', ?, 1, 0, NOW())`,
+            [productId, primaryRelPath]
+        );
+    }
+
+    for (let i = 0; i < galleryFiles.length; i++) {
+        const f = galleryFiles[i];
+        const relPath = 'uploads/products/' + f.filename;
+        await persistMulterFile(models.dbPromise, f, relPath);
+        const isFirstPrimary = !primaryFile && i === 0 && setPrimaryIfEmpty;
+        if (isFirstPrimary) {
+            primaryRelPath = relPath;
+        }
+        await models.dbPromise.query(
+            `INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
+             VALUES (?, 'image', ?, ?, ?, NOW())`,
+            [productId, relPath, isFirstPrimary ? 1 : 0, i + 1]
+        );
+    }
+
+    if (!primaryFile && galleryFiles.length > 0) {
+        const firstGalleryRel = 'uploads/products/' + galleryFiles[0].filename;
+        await models.dbPromise.query(
+            `UPDATE products SET image_url = ? WHERE id = ? AND (image_url IS NULL OR image_url = '')`,
+            [firstGalleryRel, productId]
+        );
+    }
+
+    for (const vf of videoFiles) {
+        const relPath = 'uploads/products/' + vf.filename;
+        await persistMulterFile(models.dbPromise, vf, relPath);
+        await models.dbPromise.query(
+            `INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
+             VALUES (?, 'video', ?, 0, 99, NOW())`,
+            [productId, relPath]
+        );
+    }
+
+    return primaryRelPath;
+}
+
 // Admin Store Product
-app.post('/admin/products/store', requireAdmin, upload.array('images', 5), async (req, res) => {
+app.post('/admin/products/store', requireAdmin, upload.any(), async (req, res) => {
     try {
         const {
             name, slug, category_id, subcategory_id, price, original_price,
@@ -1131,10 +1194,10 @@ app.post('/admin/products/store', requireAdmin, upload.array('images', 5), async
         } = req.body;
 
         const generatedSlug = slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        let mainImage = '';
-        if (req.files && req.files.length > 0) {
-            mainImage = 'uploads/products/' + req.files[0].filename;
-        }
+        const fileList = Array.isArray(req.files) ? req.files : [];
+        const firstImg = fileList.find(f => f.fieldname === 'image') ||
+            fileList.find(f => f.fieldname === 'gallery_images[]' || f.fieldname === 'gallery_images' || f.fieldname === 'images');
+        const mainImage = firstImg ? ('uploads/products/' + firstImg.filename) : '';
 
         const [result] = await models.dbPromise.query(`
             INSERT INTO products (
@@ -1149,19 +1212,7 @@ app.post('/admin/products/store', requireAdmin, upload.array('images', 5), async
         ]);
 
         const productId = result.insertId;
-
-        // Save uploaded media
-        if (req.files && req.files.length > 0) {
-            for (let i = 0; i < req.files.length; i++) {
-                const f = req.files[i];
-                const relPath = 'uploads/products/' + f.filename;
-                await persistMulterFile(models.dbPromise, f, relPath);
-                await models.dbPromise.query(`
-                    INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
-                    VALUES (?, 'image', ?, ?, ?, NOW())
-                `, [productId, relPath, i === 0 ? 1 : 0, i]);
-            }
-        }
+        await processProductMediaUploads(productId, fileList, { setPrimaryIfEmpty: true });
 
         res.redirect('/admin/products');
     } catch (err) {
@@ -1188,7 +1239,7 @@ app.get('/admin/products/edit/:id', requireAdmin, async (req, res) => {
 });
 
 // Admin Update Product
-app.post('/admin/products/update/:id', requireAdmin, upload.array('images', 5), async (req, res) => {
+app.post('/admin/products/update/:id', requireAdmin, upload.any(), async (req, res) => {
     try {
         const productId = req.params.id;
         const {
@@ -1209,22 +1260,7 @@ app.post('/admin/products/update/:id', requireAdmin, upload.array('images', 5), 
             productId
         ]);
 
-        if (req.files && req.files.length > 0) {
-            const firstRelPath = 'uploads/products/' + req.files[0].filename;
-            for (let i = 0; i < req.files.length; i++) {
-                const f = req.files[i];
-                const relPath = 'uploads/products/' + f.filename;
-                await persistMulterFile(models.dbPromise, f, relPath);
-                await models.dbPromise.query(`
-                    INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
-                    VALUES (?, 'image', ?, 0, ?, NOW())
-                `, [productId, relPath, i + 10]);
-            }
-            await models.dbPromise.query(
-                `UPDATE products SET image_url = ? WHERE id = ? AND (image_url IS NULL OR image_url = '')`,
-                [firstRelPath, productId]
-            );
-        }
+        await processProductMediaUploads(productId, req.files, { setPrimaryIfEmpty: false });
 
         res.redirect('/admin/products');
     } catch (err) {

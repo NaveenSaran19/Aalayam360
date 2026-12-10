@@ -25,12 +25,12 @@
         }
         $logoSetting = $settingsModel->where('key', 'business_logo')->first();
         $hasCustomLogo = false;
-        $adminLogoUrl = base_url('assets/images/logo.png');
+        $adminLogoUrl = base_url('uploads/settings/aalayam360_logo.jpg');
         if ($logoSetting && !empty($logoSetting['value']) && file_exists(FCPATH . $logoSetting['value'])) {
             $adminLogoUrl = base_url($logoSetting['value']);
             $hasCustomLogo = true;
-        } elseif (file_exists(FCPATH . 'uploads/settings/selvi_tex_logo.jpg')) {
-            $adminLogoUrl = base_url('uploads/settings/selvi_tex_logo.jpg');
+        } elseif (file_exists(FCPATH . 'uploads/settings/aalayam360_logo.jpg')) {
+            $adminLogoUrl = base_url('uploads/settings/aalayam360_logo.jpg');
             $hasCustomLogo = true;
         } elseif (file_exists(FCPATH . 'assets/images/logo.png')) {
             $adminLogoUrl = base_url('assets/images/logo.png');
