@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
+const { persistFileToDb } = require('./mediaStorage');
 
 const AI_STUDIO_DIR = path.join(__dirname, '../public/uploads/ai_studio');
 const AI_TRYON_TEMP_DIR = path.join(__dirname, '../public/uploads/ai_tryon_temp');
@@ -574,6 +575,12 @@ function registerAiStudioRoutes(app, { requireAdmin, models, renderView, commonV
                 savedFilename = await saveRemoteImageLocally(remoteResultUrl, AI_STUDIO_DIR, `studio-p${product.id}`);
             }
             const localResultUrl = `uploads/ai_studio/${savedFilename}`;
+            await persistFileToDb(
+                dbPromise,
+                path.join(AI_STUDIO_DIR, savedFilename),
+                localResultUrl,
+                /\.png$/i.test(savedFilename) ? 'image/png' : 'image/jpeg'
+            );
 
             await dbPromise.query(
                 `UPDATE ai_studio_generations SET result_image_url = ?, provider = ?, status = 'completed' WHERE id = ?`,
@@ -618,6 +625,12 @@ function registerAiStudioRoutes(app, { requireAdmin, models, renderView, commonV
             const destPath = path.join(PRODUCTS_DIR, galleryFilename);
             fs.copyFileSync(srcPath, destPath);
             const galleryRelUrl = `uploads/products/${galleryFilename}`;
+            await persistFileToDb(
+                dbPromise,
+                destPath,
+                galleryRelUrl,
+                /\.png$/i.test(galleryFilename) ? 'image/png' : 'image/jpeg'
+            );
 
             await dbPromise.query(
                 `INSERT INTO product_media (product_id, variant_id, media_url, media_type, is_active, is_primary, sort_order, created_at, updated_at)

@@ -89,12 +89,15 @@
                             <tr>
                                 <td>
                                     <?php 
+                                        $rawImg = !empty($product['image_url'])
+                                            ? $product['image_url']
+                                            : (!empty($product['media'][0]['media_url']) ? $product['media'][0]['media_url'] : '');
                                         $imgSrc = base_url('assets/images/placeholder.jpg');
-                                        if (!empty($product['image_url'])) {
-                                            if (filter_var($product['image_url'], FILTER_VALIDATE_URL)) {
-                                                $imgSrc = $product['image_url'];
+                                        if (!empty($rawImg)) {
+                                            if (filter_var($rawImg, FILTER_VALIDATE_URL)) {
+                                                $imgSrc = $rawImg;
                                             } else {
-                                                $imgSrc = base_url(ltrim($product['image_url'], '/'));
+                                                $imgSrc = base_url(ltrim($rawImg, '/'));
                                             }
                                         }
                                     ?>
@@ -179,12 +182,15 @@
                             <tr>
                                 <td>
                                     <?php 
+                                        $rawComboImg = !empty($combo['image_url'])
+                                            ? $combo['image_url']
+                                            : (!empty($combo['media'][0]['media_url']) ? $combo['media'][0]['media_url'] : '');
                                         $comboImgSrc = base_url('assets/images/placeholder.jpg');
-                                        if (!empty($combo['image_url'])) {
-                                            if (filter_var($combo['image_url'], FILTER_VALIDATE_URL)) {
-                                                $comboImgSrc = $combo['image_url'];
+                                        if (!empty($rawComboImg)) {
+                                            if (filter_var($rawComboImg, FILTER_VALIDATE_URL)) {
+                                                $comboImgSrc = $rawComboImg;
                                             } else {
-                                                $comboImgSrc = base_url(ltrim($combo['image_url'], '/'));
+                                                $comboImgSrc = base_url(ltrim($rawComboImg, '/'));
                                             }
                                         }
                                     ?>

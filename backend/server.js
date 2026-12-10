@@ -11,6 +11,13 @@ const models = require('./models');
 const { renderView } = require('./viewEngine');
 const { autoMigrate } = require('./autoMigrate');
 const { ensureAiStudioTable, registerAiStudioRoutes } = require('./aiStudio');
+const {
+    ensureMediaTable,
+    persistMulterFile,
+    deletePersistedFile,
+    createUploadFallbackMiddleware
+} = require('./mediaStorage');
+const { MySQLSessionStore } = require('./mysqlSessionStore');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -21,23 +28,28 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Session for cart and admin
+// Session for cart and admin (persisted in MySQL so Render restarts/spin-downs don't log users out)
 app.use(session({
+    store: new MySQLSessionStore(models.dbPromise),
     secret: 'selvi_tex_node_secret_key_2026',
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 } // 7 days
 }));
 
 // Static files
 app.use('/assets', express.static(path.join(__dirname, '../public/assets')));
 app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
+app.use('/uploads', createUploadFallbackMiddleware(models.dbPromise, path.join(__dirname, '../public/uploads')));
 app.use(express.static(path.join(__dirname, '../public')));
 
 // Upload configuration
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, '../public/uploads/products'));
+        const fs = require('fs');
+        const dir = path.join(__dirname, '../public/uploads/products');
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        cb(null, dir);
     },
     filename: (req, file, cb) => {
         const unique = Date.now() + '-' + Math.round(Math.random() * 1E9);
@@ -1142,10 +1154,12 @@ app.post('/admin/products/store', requireAdmin, upload.array('images', 5), async
         if (req.files && req.files.length > 0) {
             for (let i = 0; i < req.files.length; i++) {
                 const f = req.files[i];
+                const relPath = 'uploads/products/' + f.filename;
+                await persistMulterFile(models.dbPromise, f, relPath);
                 await models.dbPromise.query(`
                     INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
                     VALUES (?, 'image', ?, ?, ?, NOW())
-                `, [productId, 'uploads/products/' + f.filename, i === 0 ? 1 : 0, i]);
+                `, [productId, relPath, i === 0 ? 1 : 0, i]);
             }
         }
 
@@ -1196,13 +1210,20 @@ app.post('/admin/products/update/:id', requireAdmin, upload.array('images', 5), 
         ]);
 
         if (req.files && req.files.length > 0) {
+            const firstRelPath = 'uploads/products/' + req.files[0].filename;
             for (let i = 0; i < req.files.length; i++) {
                 const f = req.files[i];
+                const relPath = 'uploads/products/' + f.filename;
+                await persistMulterFile(models.dbPromise, f, relPath);
                 await models.dbPromise.query(`
                     INSERT INTO product_media (product_id, media_type, media_url, is_primary, sort_order, created_at)
                     VALUES (?, 'image', ?, 0, ?, NOW())
-                `, [productId, 'uploads/products/' + f.filename, i + 10]);
+                `, [productId, relPath, i + 10]);
             }
+            await models.dbPromise.query(
+                `UPDATE products SET image_url = ? WHERE id = ? AND (image_url IS NULL OR image_url = '')`,
+                [firstRelPath, productId]
+            );
         }
 
         res.redirect('/admin/products');
@@ -1557,6 +1578,7 @@ app.post('/admin/banners/store', requireAdmin, bannerUpload.single('media_url'),
         if (req.file) {
             mediaUrl = 'uploads/banners/' + req.file.filename;
             mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
+            await persistMulterFile(models.dbPromise, req.file, mediaUrl);
         } else if (default_media_url && /^uploads\/banners\/[a-zA-Z0-9._-]+$/.test(default_media_url.trim())) {
             mediaUrl = default_media_url.trim();
             mediaType = /\.(mp4|webm)$/i.test(mediaUrl) ? 'video' : 'image';
@@ -1605,6 +1627,10 @@ app.post('/admin/banners/update/:id', requireAdmin, bannerUpload.single('media_u
         if (req.file) {
             mediaUrl = 'uploads/banners/' + req.file.filename;
             mediaType = /^video\//i.test(req.file.mimetype) ? 'video' : 'image';
+            await persistMulterFile(models.dbPromise, req.file, mediaUrl);
+            if (rows[0].media_url && rows[0].media_url !== mediaUrl) {
+                await deletePersistedFile(models.dbPromise, rows[0].media_url);
+            }
         }
         const activeFlag = (is_active === '1' || is_active === 1 || is_active === 'on') ? 1 : 0;
         const sizeVal = (banner_size || rows[0].banner_size || 'auto').trim();
@@ -1623,7 +1649,11 @@ app.post('/admin/banners/update/:id', requireAdmin, bannerUpload.single('media_u
 
 app.get('/admin/banners/delete/:id', requireAdmin, async (req, res) => {
     try {
+        const [rows] = await models.dbPromise.query('SELECT media_url FROM banners WHERE id = ? LIMIT 1', [req.params.id]);
         await models.dbPromise.query('DELETE FROM banners WHERE id = ?', [req.params.id]);
+        if (rows && rows[0] && rows[0].media_url) {
+            await deletePersistedFile(models.dbPromise, rows[0].media_url);
+        }
         req.session.flash_success = 'Banner deleted successfully.';
     } catch (err) {
         req.session.flash_error = 'Error deleting banner: ' + err.message;
@@ -1726,7 +1756,9 @@ app.post('/admin/settings/update', requireAdmin, settingsUpload.any(), async (re
         if (Array.isArray(req.files)) {
             for (const f of req.files) {
                 if (f.fieldname) {
-                    updates[f.fieldname] = 'uploads/settings/' + f.filename;
+                    const relPath = 'uploads/settings/' + f.filename;
+                    await persistMulterFile(models.dbPromise, f, relPath);
+                    updates[f.fieldname] = relPath;
                 }
             }
         }
@@ -1872,6 +1904,7 @@ async function startServer() {
     try {
         await autoMigrate();
         await ensureAiStudioTable(models.dbPromise);
+        await ensureMediaTable(models.dbPromise);
     } catch (err) {
         console.error('[Startup] Auto-migration error:', err.message);
     }
