@@ -342,6 +342,33 @@ app.get('/category/:slug', async (req, res) => {
     }
 });
 
+function buildProductGalleryData(product) {
+    const media = Array.isArray(product?.media) ? product.media : [];
+    const primaryUrl = String(product?.image_url || '').replace(/^\/+/, '');
+    const seen = new Set(primaryUrl ? [primaryUrl] : []);
+    const general_gallery = [];
+
+    for (const m of media) {
+        if (m.media_type === 'image' && !m.variant_id && m.media_url) {
+            const clean = String(m.media_url).replace(/^\/+/, '');
+            if (!seen.has(clean)) {
+                seen.add(clean);
+                general_gallery.push(m);
+            }
+        }
+    }
+
+    const videoRow = media.find(m => m.media_type === 'video' && m.media_url);
+    const product_video = videoRow || (product?.video_url ? { media_url: product.video_url } : null);
+
+    const variants = (Array.isArray(product?.variants) ? product.variants : []).map(v => ({
+        ...v,
+        images: media.filter(m => String(m.variant_id) === String(v.id))
+    }));
+
+    return { general_gallery, product_video, variants };
+}
+
 // Single Product Details
 app.get('/product/:slug', async (req, res) => {
     try {
@@ -351,12 +378,16 @@ app.get('/product/:slug', async (req, res) => {
             return res.status(404).send('Product not found');
         }
 
-        const relatedProducts = await models.getProducts({ where: { category_id: product.category_id }, limit: 4 });
+        const relatedProducts = await models.getProducts({ where: { subcategory_id: product.subcategory_id }, limit: 4 });
         await models.attachVariantsAndMedia(relatedProducts);
+        const { general_gallery, product_video, variants } = buildProductGalleryData(product);
 
         const html = renderView('user/product', {
             ...common,
             product,
+            variants,
+            general_gallery,
+            product_video,
             related_products: relatedProducts
         });
         res.send(html);
@@ -1248,10 +1279,12 @@ app.get('/admin/products/edit/:id', requireAdmin, async (req, res) => {
 
     const categories = await models.getCategories();
     const subcategories = await models.getSubcategories();
+    const { general_gallery } = buildProductGalleryData(product);
 
     const html = renderView('admin/products/edit', {
         ...common,
         product,
+        galleryImages: general_gallery,
         categories,
         subcategories
     });
