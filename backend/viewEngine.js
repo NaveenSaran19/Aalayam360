@@ -127,7 +127,19 @@ function compileAndExecute(phpCode, data, viewName = 'unknown') {
         array_values: (obj) => Object.values(obj || {}),
         array_keys: (obj) => Object.keys(obj || {}),
         is_array: (a) => a != null && (Array.isArray(a) || typeof a === 'object'),
-        filter_var: (v, f) => v,
+        FILTER_VALIDATE_URL: 'FILTER_VALIDATE_URL',
+        FILTER_VALIDATE_EMAIL: 'FILTER_VALIDATE_EMAIL',
+        filter_var: (v, f) => {
+            const s = String(v || '').trim();
+            if (!s) return false;
+            if (f === 'FILTER_VALIDATE_URL') {
+                return /^https?:\/\/.+/i.test(s) ? s : false;
+            }
+            if (f === 'FILTER_VALIDATE_EMAIL') {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : false;
+            }
+            return v;
+        },
         ucwords: (s) => String(s || '').replace(/\b\w/g, l => l.toUpperCase()),
         ucfirst: (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1),
         implode: (glue, pieces) => {
