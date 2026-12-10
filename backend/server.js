@@ -952,11 +952,11 @@ app.post('/admin/authenticate', async (req, res) => {
         req.session.admin_logged_in = true;
         req.session.admin_email = email;
         req.session.admin_name = settings.admin_name || 'Administrator';
-        return res.redirect('/admin/dashboard');
+        return req.session.save(() => res.redirect('/admin/dashboard'));
     }
 
     req.session.flash_error = 'Invalid email or password.';
-    res.redirect('/admin/login');
+    return req.session.save(() => res.redirect('/admin/login'));
 });
 
 // Logout
@@ -964,7 +964,7 @@ app.get('/admin/logout', (req, res) => {
     req.session.admin_logged_in = false;
     delete req.session.admin_email;
     delete req.session.admin_name;
-    res.redirect('/admin/login');
+    return req.session.save(() => res.redirect('/admin/login'));
 });
 
 // Admin Profile
