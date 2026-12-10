@@ -126,10 +126,47 @@ function createUploadFallbackMiddleware(dbPromise, publicUploadsDir) {
     };
 }
 
+/**
+ * Restores any files stored in `uploaded_media` that are missing from `public/`
+ * (e.g. after Render wakes from a 15-minute spin-down) so `file_exists()` and
+ * `express.static` work immediately.
+ */
+async function restoreAllMediaToDisk(dbPromise, publicDir) {
+    const resolvedPublic = path.resolve(publicDir);
+    let restored = 0;
+    try {
+        const [metaRows] = await dbPromise.query('SELECT id, file_path FROM uploaded_media');
+        for (const row of metaRows || []) {
+            const cleanRel = normalizeRelPath(row.file_path);
+            if (!cleanRel || cleanRel.includes('..')) continue;
+            const diskTarget = path.resolve(resolvedPublic, cleanRel);
+            if (!diskTarget.startsWith(resolvedPublic + path.sep)) continue;
+            if (fs.existsSync(diskTarget)) continue;
+
+            const [dataRows] = await dbPromise.query(
+                'SELECT data FROM uploaded_media WHERE id = ? LIMIT 1',
+                [row.id]
+            );
+            if (dataRows && dataRows[0] && dataRows[0].data) {
+                await fs.promises.mkdir(path.dirname(diskTarget), { recursive: true });
+                await fs.promises.writeFile(diskTarget, dataRows[0].data);
+                restored++;
+            }
+        }
+        if (restored > 0) {
+            console.log(`[MediaStorage] Restored ${restored} uploaded file(s) from MySQL to disk.`);
+        }
+    } catch (err) {
+        console.warn('[MediaStorage] Startup restore warning:', err.message);
+    }
+    return restored;
+}
+
 module.exports = {
     ensureMediaTable,
     persistFileToDb,
     persistMulterFile,
     deletePersistedFile,
+    restoreAllMediaToDisk,
     createUploadFallbackMiddleware
 };

@@ -15,6 +15,7 @@ const {
     ensureMediaTable,
     persistMulterFile,
     deletePersistedFile,
+    restoreAllMediaToDisk,
     createUploadFallbackMiddleware
 } = require('./mediaStorage');
 const { MySQLSessionStore } = require('./mysqlSessionStore');
@@ -1181,6 +1182,26 @@ async function processProductMediaUploads(productId, files, { setPrimaryIfEmpty 
         );
     }
 
+    const blouseImg = fileList.find(f => f.fieldname === 'blouse_measurement_image');
+    if (blouseImg) {
+        const relPath = 'uploads/products/' + blouseImg.filename;
+        await persistMulterFile(models.dbPromise, blouseImg, relPath);
+        await models.dbPromise.query(
+            `UPDATE products SET blouse_measurement_image = ? WHERE id = ?`,
+            [relPath, productId]
+        ).catch(() => {});
+    }
+
+    const dhotiImg = fileList.find(f => f.fieldname === 'dhoti_measurement_image');
+    if (dhotiImg) {
+        const relPath = 'uploads/products/' + dhotiImg.filename;
+        await persistMulterFile(models.dbPromise, dhotiImg, relPath);
+        await models.dbPromise.query(
+            `UPDATE products SET dhoti_measurement_image = ? WHERE id = ?`,
+            [relPath, productId]
+        ).catch(() => {});
+    }
+
     return primaryRelPath;
 }
 
@@ -1940,6 +1961,7 @@ async function startServer() {
         await autoMigrate();
         await ensureAiStudioTable(models.dbPromise);
         await ensureMediaTable(models.dbPromise);
+        await restoreAllMediaToDisk(models.dbPromise, path.join(__dirname, '../public'));
     } catch (err) {
         console.error('[Startup] Auto-migration error:', err.message);
     }
