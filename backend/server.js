@@ -1296,11 +1296,151 @@ app.all(['/admin/products/delete/:id'], requireAdmin, async (req, res) => {
     res.redirect('/admin/products');
 });
 
-// Admin Categories List
+// Admin Categories CRUD
+const categoryStorage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        const fs = require('fs');
+        const dir = path.join(__dirname, '../public/uploads/categories');
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        cb(null, dir);
+    },
+    filename: (req, file, cb) => {
+        const unique = Date.now() + '_' + Math.round(Math.random() * 1E9);
+        cb(null, unique + path.extname(file.originalname || '.jpg'));
+    }
+});
+const categoryUpload = multer({ storage: categoryStorage });
+
+function slugifyText(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('cat-' + Date.now());
+}
+
+async function resolveHeaderCategoryId(parentCategoryId, newMainCategory) {
+    if (parentCategoryId === 'NEW') {
+        const mainName = String(newMainCategory || '').trim();
+        if (!mainName) throw new Error('Please enter a new header category name.');
+        const mainSlug = slugifyText(mainName);
+        const [ins] = await models.dbPromise.query(
+            'INSERT INTO categories (name, slug, created_at, updated_at) VALUES (?, ?, NOW(), NOW())',
+            [mainName, mainSlug]
+        );
+        return ins.insertId;
+    }
+    return Number(parentCategoryId) || null;
+}
+
 app.get('/admin/categories', requireAdmin, async (req, res) => {
-    const common = await commonViewData(req);
-    const categories = await models.getCategories();
-    res.send(renderView('admin/categories/index', { ...common, categories }));
+    try {
+        const common = await commonViewData(req);
+        const [subcategories] = await models.dbPromise.query(`
+            SELECT s.*, c.name AS main_category
+            FROM subcategories s
+            LEFT JOIN categories c ON c.id = s.parent_category_id
+            ORDER BY s.id DESC
+        `);
+        res.send(renderView('admin/categories/index', { ...common, subcategories: subcategories || [] }));
+    } catch (err) {
+        res.status(500).send('Categories Error: ' + err.message);
+    }
+});
+
+app.get('/admin/categories/create', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        const headerCategories = await models.getCategories();
+        res.send(renderView('admin/categories/create', { ...common, headerCategories }));
+    } catch (err) {
+        res.status(500).send('Create Category Error: ' + err.message);
+    }
+});
+
+app.post('/admin/categories/store', requireAdmin, categoryUpload.single('image'), async (req, res) => {
+    try {
+        const { parent_category_id, new_main_category, name } = req.body;
+        const parentId = await resolveHeaderCategoryId(parent_category_id, new_main_category);
+        if (!parentId || !String(name || '').trim()) {
+            req.session.flash_error = 'Header category and subcategory name are required.';
+            return req.session.save(() => res.redirect('/admin/categories/create'));
+        }
+        let imageRel = null;
+        if (req.file) {
+            imageRel = 'uploads/categories/' + req.file.filename;
+            await persistMulterFile(models.dbPromise, req.file, imageRel);
+        }
+        await models.dbPromise.query(
+            'INSERT INTO subcategories (parent_category_id, name, slug, image, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())',
+            [parentId, String(name).trim(), slugifyText(name), imageRel]
+        );
+        req.session.flash_success = 'Category created successfully!';
+        return req.session.save(() => res.redirect('/admin/categories'));
+    } catch (err) {
+        req.session.flash_error = 'Error creating category: ' + err.message;
+        return req.session.save(() => res.redirect('/admin/categories/create'));
+    }
+});
+
+app.get('/admin/categories/edit/:id', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        const [rows] = await models.dbPromise.query(`
+            SELECT s.*, c.name AS main_category
+            FROM subcategories s
+            LEFT JOIN categories c ON c.id = s.parent_category_id
+            WHERE s.id = ? LIMIT 1
+        `, [req.params.id]);
+        if (!rows || rows.length === 0) {
+            req.session.flash_error = 'Category not found.';
+            return req.session.save(() => res.redirect('/admin/categories'));
+        }
+        const headerCategories = await models.getCategories();
+        res.send(renderView('admin/categories/edit', { ...common, category: rows[0], headerCategories }));
+    } catch (err) {
+        res.status(500).send('Edit Category Error: ' + err.message);
+    }
+});
+
+app.post('/admin/categories/update/:id', requireAdmin, categoryUpload.single('image'), async (req, res) => {
+    try {
+        const [rows] = await models.dbPromise.query('SELECT * FROM subcategories WHERE id = ? LIMIT 1', [req.params.id]);
+        if (!rows || rows.length === 0) {
+            req.session.flash_error = 'Category not found.';
+            return req.session.save(() => res.redirect('/admin/categories'));
+        }
+        const { parent_category_id, new_main_category, name } = req.body;
+        const parentId = await resolveHeaderCategoryId(parent_category_id, new_main_category);
+        let imageRel = rows[0].image;
+        if (req.file) {
+            imageRel = 'uploads/categories/' + req.file.filename;
+            await persistMulterFile(models.dbPromise, req.file, imageRel);
+            if (rows[0].image && rows[0].image !== imageRel) {
+                await deletePersistedFile(models.dbPromise, rows[0].image);
+            }
+        }
+        await models.dbPromise.query(
+            'UPDATE subcategories SET parent_category_id = ?, name = ?, slug = ?, image = ?, updated_at = NOW() WHERE id = ?',
+            [parentId, String(name || rows[0].name).trim(), slugifyText(name || rows[0].name), imageRel, req.params.id]
+        );
+        req.session.flash_success = 'Category updated successfully!';
+        return req.session.save(() => res.redirect('/admin/categories'));
+    } catch (err) {
+        req.session.flash_error = 'Error updating category: ' + err.message;
+        return req.session.save(() => res.redirect('/admin/categories/edit/' + req.params.id));
+    }
+});
+
+app.get('/admin/categories/delete/:id', requireAdmin, async (req, res) => {
+    try {
+        const [rows] = await models.dbPromise.query('SELECT image FROM subcategories WHERE id = ? LIMIT 1', [req.params.id]);
+        await models.dbPromise.query('UPDATE products SET subcategory_id = NULL WHERE subcategory_id = ?', [req.params.id]);
+        await models.dbPromise.query('DELETE FROM subcategories WHERE id = ?', [req.params.id]);
+        if (rows && rows[0] && rows[0].image) {
+            await deletePersistedFile(models.dbPromise, rows[0].image);
+        }
+        req.session.flash_success = 'Category deleted successfully!';
+    } catch (err) {
+        req.session.flash_error = 'Error deleting category: ' + err.message;
+    }
+    return req.session.save(() => res.redirect('/admin/categories'));
 });
 
 // Admin Orders List
