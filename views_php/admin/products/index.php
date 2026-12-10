@@ -92,16 +92,19 @@
                                         $rawImg = !empty($product['image_url'])
                                             ? $product['image_url']
                                             : (!empty($product['media'][0]['media_url']) ? $product['media'][0]['media_url'] : '');
-                                        $imgSrc = base_url('assets/images/placeholder.jpg');
+                                        $imgSrc = '';
                                         if (!empty($rawImg)) {
-                                            if (filter_var($rawImg, FILTER_VALIDATE_URL)) {
-                                                $imgSrc = $rawImg;
-                                            } else {
-                                                $imgSrc = base_url(ltrim($rawImg, '/'));
-                                            }
+                                            $imgSrc = filter_var($rawImg, FILTER_VALIDATE_URL)
+                                                ? $rawImg
+                                                : base_url(ltrim($rawImg, '/'));
                                         }
                                     ?>
-                                    <img src="<?= esc($imgSrc) ?>" onerror="this.onerror=null;this.src='<?= base_url('assets/images/placeholder.jpg') ?>';" alt="Product" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);">
+                                    <?php if (!empty($imgSrc)): ?>
+                                        <img src="<?= esc($imgSrc) ?>" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Product" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);">
+                                        <div style="display: none; width: 50px; height: 50px; border-radius: 6px; border: 1px dashed #cbd5e1; background: #f8fafc; color: #94a3b8; align-items: center; justify-content: center; font-size: 18px;" title="Image missing"><i class="fa-regular fa-image"></i></div>
+                                    <?php else: ?>
+                                        <div style="display: flex; width: 50px; height: 50px; border-radius: 6px; border: 1px dashed #cbd5e1; background: #f8fafc; color: #94a3b8; align-items: center; justify-content: center; font-size: 18px;" title="No image"><i class="fa-regular fa-image"></i></div>
+                                    <?php endif; ?>
                                 </td>
                                 <td style="font-weight: 600;">
                                     <?= esc($product['name']) ?>
@@ -185,17 +188,20 @@
                                         $rawComboImg = !empty($combo['image_url'])
                                             ? $combo['image_url']
                                             : (!empty($combo['media'][0]['media_url']) ? $combo['media'][0]['media_url'] : '');
-                                        $comboImgSrc = base_url('assets/images/placeholder.jpg');
+                                        $comboImgSrc = '';
                                         if (!empty($rawComboImg)) {
-                                            if (filter_var($rawComboImg, FILTER_VALIDATE_URL)) {
-                                                $comboImgSrc = $rawComboImg;
-                                            } else {
-                                                $comboImgSrc = base_url(ltrim($rawComboImg, '/'));
-                                            }
+                                            $comboImgSrc = filter_var($rawComboImg, FILTER_VALIDATE_URL)
+                                                ? $rawComboImg
+                                                : base_url(ltrim($rawComboImg, '/'));
                                         }
                                     ?>
                                     <div style="position: relative; display: inline-block;">
-                                        <img src="<?= esc($comboImgSrc) ?>" onerror="this.onerror=null;this.src='<?= base_url('assets/images/placeholder.jpg') ?>';" alt="Combo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.4);">
+                                        <?php if (!empty($comboImgSrc)): ?>
+                                            <img src="<?= esc($comboImgSrc) ?>" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Combo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.4);">
+                                            <div style="display: none; width: 50px; height: 50px; border-radius: 6px; border: 1px dashed #cbd5e1; background: #f8fafc; color: #94a3b8; align-items: center; justify-content: center; font-size: 18px;" title="Image missing"><i class="fa-regular fa-image"></i></div>
+                                        <?php else: ?>
+                                            <div style="display: flex; width: 50px; height: 50px; border-radius: 6px; border: 1px dashed #cbd5e1; background: #f8fafc; color: #94a3b8; align-items: center; justify-content: center; font-size: 18px;" title="No image"><i class="fa-regular fa-image"></i></div>
+                                        <?php endif; ?>
                                         <span style="position: absolute; bottom: -3px; right: -3px; background: #b45309; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 4px; font-weight: 800;"><i class="fa-solid fa-gift"></i></span>
                                     </div>
                                 </td>
