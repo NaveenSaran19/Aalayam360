@@ -1,4 +1,4 @@
--- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
+ -- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
 --
 -- Host: localhost    Database: sri_sakthi
 -- ------------------------------------------------------
@@ -668,6 +668,33 @@ CREATE TABLE IF NOT EXISTS `users` (
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES (1,'Guest Shopper','guest@ssptex.com',NULL,NULL,'2026-10-13 09:01:24','2026-10-13 09:01:24'),(2,'Naveen S','testcustomer@example.com',NULL,'google_1791987647','2026-10-14 14:20:47','2026-10-14 14:20:47'),(3,'Naveen S','naaveensaaran.01319@gmail.com',NULL,'108019614845177430412','2026-10-16 17:49:04','2026-10-16 17:49:04'),(4,'Naveen','naveen@example.com',NULL,NULL,'2026-10-20 08:46:33','2026-10-20 08:46:33'),(5,'NAVEEN SARAVANAN','naveeensaran.19121@gmail.com',NULL,'100993296325252177489','2026-10-20 13:06:07','2026-10-20 13:06:07'),(6,'Naveen Saravanan','naveensaran.01319@gmail.com',NULL,NULL,'2026-11-10 07:21:03','2026-11-10 07:21:03'),(7,'Hayathbasha','hayathbashascorp98@gmail.com',NULL,NULL,'2026-11-10 07:26:38','2026-11-10 07:26:38');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
+
+--
+-- Table structure for table `uploaded_media`
+--
+
+CREATE TABLE IF NOT EXISTS `uploaded_media` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `file_path` varchar(255) NOT NULL,
+  `mime_type` varchar(100) NOT NULL DEFAULT 'application/octet-stream',
+  `file_size` int(10) unsigned NOT NULL DEFAULT 0,
+  `data` longblob NOT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_file_path` (`file_path`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Table structure for table `user_sessions`
+--
+
+CREATE TABLE IF NOT EXISTS `user_sessions` (
+  `session_id` varchar(128) NOT NULL,
+  `expires` bigint(20) unsigned NOT NULL,
+  `data` mediumtext,
+  PRIMARY KEY (`session_id`),
+  KEY `idx_expires` (`expires`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
