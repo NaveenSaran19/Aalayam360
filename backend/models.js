@@ -120,7 +120,17 @@ async function getProductBySlugOrId(slugOrId) {
 
 async function getCategories() {
     try {
-        const [rows] = await dbPromise.query('SELECT * FROM categories ORDER BY id ASC');
+        const [rows] = await dbPromise.query(`
+            SELECT c.*,
+                   COALESCE(
+                       NULLIF(c.image, ''),
+                       (SELECT s.image FROM subcategories s
+                        WHERE s.parent_category_id = c.id AND s.image IS NOT NULL AND s.image != ''
+                        ORDER BY s.id ASC LIMIT 1)
+                   ) AS resolved_image
+            FROM categories c
+            ORDER BY c.id ASC
+        `);
         return rows;
     } catch (err) {
         console.warn('[Model Warning] getCategories failed:', err.message);

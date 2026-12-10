@@ -252,7 +252,10 @@
             </div>
             <div class="category-showcase-grid">
                 <?php foreach($categories as $cat): 
-                    $catImg = !empty($cat['image_url']) ? base_url($cat['image_url']) : base_url('assets/images/placeholder.jpg');
+                    $rawCatImg = !empty($cat['image_url'])
+                        ? $cat['image_url']
+                        : (!empty($cat['image']) ? $cat['image'] : (!empty($cat['resolved_image']) ? $cat['resolved_image'] : ''));
+                    $catImg = !empty($rawCatImg) ? base_url(ltrim($rawCatImg, '/')) : base_url('assets/images/placeholder.jpg');
                     $catSlug = !empty($cat['slug']) ? $cat['slug'] : url_title($cat['name'], '-', true);
                 ?>
                     <a href="<?= base_url('category/' . esc($catSlug)) ?>" class="category-modern-card">
