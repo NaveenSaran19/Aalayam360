@@ -1209,11 +1209,11 @@ async function processProductMediaUploads(productId, files, { setPrimaryIfEmpty 
 app.post('/admin/products/store', requireAdmin, upload.any(), async (req, res) => {
     try {
         const {
-            name, slug, category_id, subcategory_id, price, original_price,
+            name, slug, subcategory_id, price, original_price,
             stock_quantity, description, is_new_arrival, is_best_seller, is_live_collection
         } = req.body;
 
-        const generatedSlug = slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const generatedSlug = slug || String(name || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now();
         const fileList = Array.isArray(req.files) ? req.files : [];
         const firstImg = fileList.find(f => f.fieldname === 'image') ||
             fileList.find(f => f.fieldname === 'gallery_images[]' || f.fieldname === 'gallery_images' || f.fieldname === 'images');
@@ -1221,12 +1221,12 @@ app.post('/admin/products/store', requireAdmin, upload.any(), async (req, res) =
 
         const [result] = await models.dbPromise.query(`
             INSERT INTO products (
-                name, slug, category_id, subcategory_id, price, original_price,
+                name, slug, subcategory_id, price, original_price,
                 stock_quantity, description, image_url,
                 is_new_arrival, is_best_seller, is_live_collection, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
         `, [
-            name, generatedSlug, category_id || null, subcategory_id || null,
+            name, generatedSlug, subcategory_id || null,
             price || 0, original_price || 0, stock_quantity || 1, description || '',
             mainImage, is_new_arrival ? 1 : 0, is_best_seller ? 1 : 0, is_live_collection ? 1 : 0
         ]);
@@ -1263,18 +1263,20 @@ app.post('/admin/products/update/:id', requireAdmin, upload.any(), async (req, r
     try {
         const productId = req.params.id;
         const {
-            name, slug, category_id, subcategory_id, price, original_price,
+            name, slug, subcategory_id, price, original_price,
             stock_quantity, description, is_new_arrival, is_best_seller, is_live_collection
         } = req.body;
 
+        const updatedSlug = slug || String(name || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
         await models.dbPromise.query(`
             UPDATE products SET
-                name = ?, slug = ?, category_id = ?, subcategory_id = ?,
+                name = ?, slug = ?, subcategory_id = ?,
                 price = ?, original_price = ?, stock_quantity = ?, description = ?,
                 is_new_arrival = ?, is_best_seller = ?, is_live_collection = ?, updated_at = NOW()
             WHERE id = ?
         `, [
-            name, slug, category_id || null, subcategory_id || null,
+            name, updatedSlug, subcategory_id || null,
             price || 0, original_price || 0, stock_quantity || 1, description || '',
             is_new_arrival ? 1 : 0, is_best_seller ? 1 : 0, is_live_collection ? 1 : 0,
             productId
