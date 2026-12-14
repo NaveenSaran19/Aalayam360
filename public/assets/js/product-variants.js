@@ -845,9 +845,11 @@ function initMediaGalleryInteractions() {
                     mainImg.style.display = 'block';
                     mainImg.style.opacity = '1';
                 }
-                var topBox = mainImg.closest('.product-top-image-box');
-                if (topBox) {
-                    topBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                if (e.isTrusted) {
+                    var topBox = mainImg.closest('.product-top-image-box');
+                    if (topBox) {
+                        topBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
                 }
             }
         } else {
