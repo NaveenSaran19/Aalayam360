@@ -832,15 +832,65 @@
 
                 <div class="mobile-drawer-cat-heading">Shop By Category</div>
                 <ul class="mobile-drawer-cat-list">
-                    <?php foreach($topCategories as $topCat): ?>
-                    <li>
-                        <a href="<?= base_url('category/' . $topCat['slug']) ?>">
-                            <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #ec4899; margin-right: 8px;"></i>
-                            <?= esc($topCat['name']) ?>
-                        </a>
+                    <?php foreach($topCategories as $topCat):
+                        $mobSubs = !empty($topCat['id']) ? $subcategoryModel->where('parent_category_id', $topCat['id'])->findAll() : [];
+                        $hasMobSubs = count($mobSubs) > 0;
+                    ?>
+                    <li class="mobile-cat-item">
+                        <?php if ($hasMobSubs): ?>
+                            <button type="button" class="mobile-cat-toggle" onclick="toggleMobileCatDropdown(this)" aria-expanded="false" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:transparent;border:none;color:#1e293b;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left;">
+                                <span style="display:flex;align-items:center;gap:8px;">
+                                    <i class="fa-solid fa-chevron-right mobile-cat-chevron" style="font-size: 11px; color: #ec4899; transition: transform 0.2s ease;"></i>
+                                    <span><?= esc($topCat['name']) ?></span>
+                                </span>
+                                <span style="font-size:11px;color:#94a3b8;font-weight:500;"><?= count($mobSubs) ?></span>
+                            </button>
+                            <ul class="mobile-subcat-dropdown" style="display:none;list-style:none;margin:0;padding:4px 0 8px 32px;background:#fff8fb;">
+                                <li>
+                                    <a href="<?= base_url('category/' . $topCat['slug']) ?>" style="display:block;padding:8px 12px;font-size:13.5px;font-weight:700;color:#be185d;text-decoration:none;">
+                                        All <?= esc($topCat['name']) ?>
+                                    </a>
+                                </li>
+                                <?php foreach($mobSubs as $msc): ?>
+                                <li>
+                                    <a href="<?= base_url('category/' . $msc['slug']) ?>" style="display:block;padding:7px 12px;font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;">
+                                        <?= esc($msc['name']) ?>
+                                    </a>
+                                </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else: ?>
+                            <a href="<?= base_url('category/' . $topCat['slug']) ?>">
+                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #ec4899; margin-right: 8px;"></i>
+                                <?= esc($topCat['name']) ?>
+                            </a>
+                        <?php endif; ?>
                     </li>
                     <?php endforeach; ?>
                 </ul>
+                <script>
+                    function toggleMobileCatDropdown(btn) {
+                        var item = btn.closest('.mobile-cat-item');
+                        var subList = item ? item.querySelector('.mobile-subcat-dropdown') : null;
+                        var chev = btn.querySelector('.mobile-cat-chevron');
+                        if (!subList) return;
+                        var isOpen = subList.style.display === 'block';
+                        document.querySelectorAll('.mobile-subcat-dropdown').forEach(function(el) {
+                            el.style.display = 'none';
+                        });
+                        document.querySelectorAll('.mobile-cat-chevron').forEach(function(ic) {
+                            ic.style.transform = 'rotate(0deg)';
+                        });
+                        document.querySelectorAll('.mobile-cat-toggle').forEach(function(b) {
+                            b.setAttribute('aria-expanded', 'false');
+                        });
+                        if (!isOpen) {
+                            subList.style.display = 'block';
+                            if (chev) chev.style.transform = 'rotate(90deg)';
+                            btn.setAttribute('aria-expanded', 'true');
+                        }
+                    }
+                </script>
             </div>
 
             <div class="mobile-nav-drawer-footer">
