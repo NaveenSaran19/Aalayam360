@@ -197,11 +197,13 @@ html[data-sidebar-theme="ivory"] .admin-profile-card {
 }
 
 /* Main Wrapper Offset for Floating Rounded Sidebar */
-@media (min-width: 993px) {
+@media (min-width: 992px) {
     .main-wrapper {
         margin-left: calc(var(--sidebar-width) + 12px) !important;
         width: calc(100% - var(--sidebar-width) - 12px) !important;
         max-width: calc(100% - var(--sidebar-width) - 12px) !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
     }
 
     html.sidebar-collapsed .main-wrapper,
@@ -212,13 +214,21 @@ html[data-sidebar-theme="ivory"] .admin-profile-card {
     }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991px) {
     .sidebar {
         top: 0 !important;
         left: 0 !important;
         bottom: 0 !important;
         height: 100vh !important;
         border-radius: 0 18px 18px 0 !important;
+    }
+
+    .main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
     }
 }
 
@@ -260,17 +270,30 @@ html[data-sidebar-theme="ivory"] .admin-profile-card {
     box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.08) !important;
 }
 
-/* Topbar (Floating Rounded Header) */
+/* Topbar (Aligned Sticky Header) */
 .topbar {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(12px) !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 16px !important;
     margin: 12px 24px 0 24px !important;
     width: calc(100% - 48px) !important;
-    top: 12px !important;
-    padding: 0 24px !important;
+    top: 0 !important;
+    padding: 0 20px !important;
     box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.07) !important;
+    box-sizing: border-box !important;
+}
+
+.content-area {
+    padding: 20px 24px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.card, .premium-card {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 /* Sidebar Theme Cycle Button in Topbar */
@@ -359,16 +382,21 @@ html[data-sidebar-theme="ivory"] .admin-profile-card {
     color: #10b981;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991px) {
     .topbar {
-        margin: 10px 12px 0 12px !important;
+        margin: 8px 12px 0 12px !important;
         width: calc(100% - 24px) !important;
-        padding: 0 14px !important;
+        padding: 0 12px !important;
         border-radius: 14px !important;
+        gap: 8px !important;
     }
 
-    .sidebar-theme-cycle-btn .theme-color-label {
-        display: none;
+    .topbar-actions {
+        gap: 6px !important;
+    }
+
+    .content-area {
+        padding: 14px 12px !important;
     }
 
     .admin-footer {
@@ -377,6 +405,57 @@ html[data-sidebar-theme="ivory"] .admin-profile-card {
         flex-direction: column;
         align-items: flex-start;
         border-radius: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-theme-cycle-btn .theme-color-label {
+        display: none;
+    }
+
+    .products-nav-container {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .products-nav-actions {
+        width: 100%;
+    }
+
+    .products-nav-actions .nav-add-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .luxury-dt-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 12px !important;
+        gap: 12px !important;
+    }
+
+    .dt-left-actions {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+    .dt-export-group {
+        border-left: none !important;
+        padding-left: 0 !important;
+        flex-wrap: wrap !important;
+    }
+
+    .dt-search-box,
+    .dt-search-input {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .luxury-dt-footer {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
     }
 }
 
