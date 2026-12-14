@@ -851,10 +851,17 @@
                                         All <?= esc($topCat['name']) ?>
                                     </a>
                                 </li>
-                                <?php foreach($mobSubs as $msc): ?>
+                                <?php foreach($mobSubs as $msc): 
+                                    $mscImg = !empty($msc['image']) ? ((strpos($msc['image'], 'http') === 0) ? $msc['image'] : base_url(ltrim($msc['image'], '/'))) : '';
+                                ?>
                                 <li>
-                                    <a href="<?= base_url('category/' . $msc['slug']) ?>" style="display:block;padding:7px 12px;font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;">
-                                        <?= esc($msc['name']) ?>
+                                    <a href="<?= base_url('category/' . $msc['slug']) ?>" style="display:flex;align-items:center;gap:10px;padding:7px 12px;font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;">
+                                        <?php if(!empty($mscImg)): ?>
+                                            <img src="<?= esc($mscImg) ?>" alt="<?= esc($msc['name']) ?>" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none';">
+                                        <?php else: ?>
+                                            <span style="width:24px;height:24px;border-radius:50%;background:#fce7f3;color:#ec4899;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;"><i class="fa-solid fa-gem"></i></span>
+                                        <?php endif; ?>
+                                        <span><?= esc($msc['name']) ?></span>
                                     </a>
                                 </li>
                                 <?php endforeach; ?>
