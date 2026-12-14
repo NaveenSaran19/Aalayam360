@@ -313,28 +313,47 @@ app.get('/collections/best-sellers', async (req, res) => {
     }
 });
 
-// Category page
-app.get('/category/:slug', async (req, res) => {
+// Category & Subcategory page
+app.get(['/category', '/category/:slug'], async (req, res) => {
     try {
         const common = await commonViewData(req);
-        const slug = req.params.slug;
-        const [cats] = await models.dbPromise.query('SELECT * FROM categories WHERE slug = ? LIMIT 1', [slug]);
-        const category = cats[0] || null;
-
+        const slug = req.params.slug || '';
+        let category = null;
         let products = [];
-        if (category) {
-            products = await models.getProducts({ where: { category_id: category.id } });
+
+        if (slug) {
+            const [cats] = await models.dbPromise.query('SELECT * FROM categories WHERE slug = ? LIMIT 1', [slug]);
+            if (cats && cats[0]) {
+                category = cats[0];
+                const childSubs = await models.getSubcategories(category.id);
+                const subIds = childSubs.map(s => s.id).filter(Boolean);
+                if (subIds.length > 0) {
+                    const placeholders = subIds.map(() => '?').join(',');
+                    const [pRows] = await models.dbPromise.query(
+                        `SELECT * FROM products WHERE subcategory_id IN (${placeholders}) ORDER BY id DESC`,
+                        subIds
+                    );
+                    products = pRows || [];
+                }
+            } else {
+                const [subs] = await models.dbPromise.query('SELECT * FROM subcategories WHERE slug = ? LIMIT 1', [slug]);
+                if (subs && subs[0]) {
+                    category = subs[0];
+                    products = await models.getProducts({ where: { subcategory_id: category.id } });
+                } else {
+                    products = await models.getProducts();
+                }
+            }
         } else {
             products = await models.getProducts();
         }
+
         await models.attachVariantsAndMedia(products);
-        const subcategories = category ? await models.getSubcategories(category.id) : [];
 
         const html = renderView('user/category', {
             ...common,
-            category: category || { name: slug, slug },
-            products,
-            subcategories
+            category: category || { name: slug || 'All Categories', slug: slug || '' },
+            products
         });
         res.send(html);
     } catch (err) {

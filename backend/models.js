@@ -141,7 +141,7 @@ async function getCategories() {
 async function getSubcategories(categoryId = null) {
     try {
         if (categoryId) {
-            const [rows] = await dbPromise.query('SELECT * FROM subcategories WHERE category_id = ? ORDER BY id ASC', [categoryId]);
+            const [rows] = await dbPromise.query('SELECT * FROM subcategories WHERE parent_category_id = ? ORDER BY id ASC', [categoryId]);
             return rows;
         }
         const [rows] = await dbPromise.query('SELECT * FROM subcategories ORDER BY id ASC');
