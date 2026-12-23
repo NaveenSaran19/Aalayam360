@@ -728,10 +728,10 @@ app.post('/checkout/create-razorpay-order', upload.none(), async (req, res) => {
         }
 
         const { keyId, keySecret } = getRazorpayCredentials(settings);
-        if (!keyId || !keySecret) {
+        if (!keyId || !keySecret || /placeholder/i.test(keyId) || /placeholder/i.test(keySecret)) {
             return res.status(400).json({
                 status: 'error',
-                message: 'Razorpay keys are not configured. Please choose Cash on Delivery or configure Razorpay in Admin Settings.'
+                message: 'Razorpay keys are not configured (currently placeholder/empty). Please save your real Razorpay Key ID & Secret in Admin → Settings → Payment, or select Cash on Delivery.'
             });
         }
 
@@ -2190,10 +2190,26 @@ app.get(['/admin/settings', '/admin/settings/general', '/admin/settings/homepage
 
 app.post('/admin/settings/update', requireAdmin, settingsUpload.any(), async (req, res) => {
     try {
+        const secretKeys = new Set([
+            'razorpay_test_key_secret',
+            'razorpay_live_key_secret',
+            'razorpay_key_secret',
+            'google_client_secret',
+            'smtp_password',
+            'whatsapp_access_token',
+            'ecart_api_key'
+        ]);
         const updates = {};
         for (const [k, v] of Object.entries(req.body || {})) {
             if (k === 'section_name' || k === 'active_tab_redirect' || k.toLowerCase().includes('csrf')) continue;
-            updates[k] = Array.isArray(v) ? JSON.stringify(v) : String(v ?? '');
+            let val;
+            if (Array.isArray(v)) {
+                val = (v.length === 2 && v[0] === '0' && v[1] === '1') ? '1' : JSON.stringify(v);
+            } else {
+                val = String(v ?? '');
+            }
+            if (secretKeys.has(k) && val.trim() === '') continue;
+            updates[k] = val;
         }
         if (Array.isArray(req.files)) {
             for (const f of req.files) {
