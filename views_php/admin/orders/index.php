@@ -44,6 +44,11 @@
             <?= esc(session()->getFlashdata('success')) ?>
         </div>
     <?php endif; ?>
+    <?php if(session()->getFlashdata('error')): ?>
+        <div style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+            <?= esc(session()->getFlashdata('error')) ?>
+        </div>
+    <?php endif; ?>
 
     <div class="table-responsive">
         <table id="adminOrdersTable">
@@ -142,9 +147,16 @@
                         </td>
                         <td style="padding: 15px 10px; font-size: 13px; color: var(--text-muted);"><?= date('M d, Y', strtotime($o['created_at'])) ?></td>
                         <td style="padding: 15px 10px; text-align: right;">
-                            <a href="<?= base_url('admin/orders/invoice/' . $o['id']) ?>" class="btn btn-action" style="padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
-                                <i class="fa-solid fa-receipt"></i> View / Receipt
-                            </a>
+                            <div style="display: inline-flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap;">
+                                <a href="<?= base_url('admin/orders/invoice/' . $o['id']) ?>" class="btn btn-action" style="padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
+                                    <i class="fa-solid fa-receipt"></i> View / Receipt
+                                </a>
+                                <form action="<?= base_url('admin/orders/shiprocket-push/' . $o['id']) ?>" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-action" style="padding: 6px 11px; font-size: 12.5px; background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;" title="Push order to Shiprocket">
+                                        <i class="fa-solid fa-rocket"></i> Shiprocket
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     <?php endforeach; ?>

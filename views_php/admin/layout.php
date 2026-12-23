@@ -285,6 +285,10 @@
                         <i class="fa-solid fa-truck-fast"></i>
                         <span>eCart Logistics</span>
                     </a>
+                    <a href="<?= base_url('admin/settings/shiprocket') ?>" class="submenu-item <?= (strpos(current_url(), 'admin/settings/shiprocket') !== false) ? 'active' : '' ?>">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>Shiprocket</span>
+                    </a>
                     <a href="<?= base_url('admin/settings/whatsapp') ?>" class="submenu-item <?= (strpos(current_url(), 'admin/settings/whatsapp') !== false) ? 'active' : '' ?>">
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>WhatsApp API</span>

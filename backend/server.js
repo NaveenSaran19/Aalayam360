@@ -20,6 +20,7 @@ const {
     createUploadFallbackMiddleware
 } = require('./mediaStorage');
 const { MySQLSessionStore } = require('./mysqlSessionStore');
+const { testShiprocketConnection, createShiprocketOrder } = require('./shiprocket');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -691,8 +692,15 @@ function triggerOrderNotifications({ settings, orderNumber, fields, summary }) {
     }).catch(e => console.warn('[Email Send Err]:', e.message));
 
     if (settings.whatsapp_enabled === '1' && settings.whatsapp_notify_order === '1' && fields.customer_phone) {
-        const waMsg = `🌸 *Aalayam360 - Order Confirmed!* 🌸\n\nHello *${fields.customer_name}*,\nThank you for ordering with Aalayam360! Your order has been placed.\n\n📦 *Order No:* ${orderNumber}\n💰 *Amount:* ₹${summary.total}\n📍 *Shipping to:* ${fields.shipping_city}, ${fields.shipping_state}\n\nWe will notify you once your package is dispatched with eCart logistics tracking details!`;
+        const waMsg = `🌸 *Aalayam360 - Order Confirmed!* 🌸\n\nHello *${fields.customer_name}*,\nThank you for ordering with Aalayam360! Your order has been placed.\n\n📦 *Order No:* ${orderNumber}\n💰 *Amount:* ₹${summary.total}\n📍 *Shipping to:* ${fields.shipping_city}, ${fields.shipping_state}\n\nWe will notify you once your package is dispatched with tracking details!`;
         sendWhatsAppMessage(fields.customer_phone, waMsg).catch(e => console.log('WhatsApp send err:', e.message));
+    }
+
+    if (settings.shiprocket_enabled === '1' && settings.shiprocket_auto_sync === '1') {
+        models.getOrderByNumber(orderNumber)
+            .then(order => order ? createShiprocketOrder(settings, order) : null)
+            .then(sr => sr && console.log(`[Shiprocket] Auto-synced Order #${orderNumber} -> SR#${sr.shiprocket_order_id}`))
+            .catch(e => console.warn(`[Shiprocket] Auto-sync failed for #${orderNumber}:`, e.message));
     }
 }
 
@@ -2197,7 +2205,8 @@ app.post('/admin/settings/update', requireAdmin, settingsUpload.any(), async (re
             'google_client_secret',
             'smtp_password',
             'whatsapp_access_token',
-            'ecart_api_key'
+            'ecart_api_key',
+            'shiprocket_password'
         ]);
         const updates = {};
         for (const [k, v] of Object.entries(req.body || {})) {
@@ -2253,6 +2262,73 @@ app.post('/admin/settings/google/update', requireAdmin, async (req, res) => {
     } catch (err) {
         res.status(500).send('Error saving Google settings: ' + err.message);
     }
+});
+
+// Shiprocket Settings & Dispatch Routes
+app.get('/admin/settings/shiprocket', requireAdmin, async (req, res) => {
+    try {
+        const common = await commonViewData(req);
+        res.send(renderView('admin/settings/shiprocket', common));
+    } catch (err) {
+        res.status(500).send('Shiprocket Settings Error: ' + err.message);
+    }
+});
+
+app.post('/admin/settings/shiprocket/update', requireAdmin, async (req, res) => {
+    try {
+        const {
+            shiprocket_enabled,
+            shiprocket_auto_sync,
+            shiprocket_email,
+            shiprocket_password,
+            shiprocket_pickup_location,
+            shiprocket_default_weight
+        } = req.body || {};
+
+        const updates = {
+            shiprocket_enabled: shiprocket_enabled ?? '0',
+            shiprocket_auto_sync: shiprocket_auto_sync ?? '0',
+            shiprocket_email: String(shiprocket_email || '').trim(),
+            shiprocket_pickup_location: String(shiprocket_pickup_location || 'Primary').trim() || 'Primary',
+            shiprocket_default_weight: String(shiprocket_default_weight || '0.5').trim()
+        };
+        if (shiprocket_password && String(shiprocket_password).trim() !== '') {
+            updates.shiprocket_password = String(shiprocket_password).trim();
+        }
+        await saveSettings(updates);
+        req.session.flash_success = 'Shiprocket configuration saved successfully!';
+        return req.session.save(() => res.redirect('/admin/settings/shiprocket'));
+    } catch (err) {
+        req.session.flash_error = 'Error saving Shiprocket settings: ' + err.message;
+        return req.session.save(() => res.redirect('/admin/settings/shiprocket'));
+    }
+});
+
+app.post('/admin/settings/shiprocket/test', requireAdmin, async (req, res) => {
+    try {
+        const settings = await models.getSettings();
+        const result = await testShiprocketConnection(settings);
+        return res.json({ status: result.success ? 'success' : 'error', message: result.message });
+    } catch (err) {
+        return res.status(500).json({ status: 'error', message: err.message });
+    }
+});
+
+app.post('/admin/orders/shiprocket-push/:id', requireAdmin, async (req, res) => {
+    try {
+        const settings = await models.getSettings();
+        const order = await models.getOrderById(req.params.id);
+        if (!order) {
+            req.session.flash_error = 'Order not found.';
+            return req.session.save(() => res.redirect('/admin/orders'));
+        }
+        const sr = await createShiprocketOrder(settings, order);
+        await models.dbPromise.query('UPDATE orders SET status = ?, updated_at = NOW() WHERE id = ?', ['Shipped', order.id]);
+        req.session.flash_success = `Pushed Order #${order.order_number || order.id} to Shiprocket (SR Order: ${sr.shiprocket_order_id}, Shipment: ${sr.shipment_id}).`;
+    } catch (err) {
+        req.session.flash_error = 'Shiprocket push failed: ' + err.message;
+    }
+    return req.session.save(() => res.redirect('/admin/orders'));
 });
 
 // eCart Settings View
