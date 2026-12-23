@@ -644,32 +644,32 @@ function extractCheckoutFields(body = {}) {
     };
 }
 
-async function insertOrderRecord({ summary, fields, paymentStatus, orderStatus }) {
-    const orderNumber = 'ST' + Date.now().toString().slice(-8);
+async function insertOrderRecord({ summary, fields, paymentStatus, orderStatus, razorpayOrderId = null }) {
+    const orderNumber = 'ST-' + Date.now().toString(36).toUpperCase().slice(-8);
     const [orderResult] = await models.dbPromise.query(`
         INSERT INTO orders (
             order_number, customer_name, customer_email, customer_phone,
             shipping_address, shipping_city, shipping_state, shipping_pincode, shipping_country,
-            payment_method, payment_status, order_status,
-            subtotal, shipping_amount, tax_amount, total_amount, order_notes, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+            billing_address, payment_method, payment_status, status,
+            subtotal, shipping_amount, tax_amount, total_amount, razorpay_order_id, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
     `, [
         orderNumber, fields.customer_name, fields.customer_email, fields.customer_phone,
         fields.shipping_address, fields.shipping_city, fields.shipping_state, fields.shipping_pincode, fields.shipping_country,
-        fields.payment_method, paymentStatus, orderStatus,
-        summary.subtotal, summary.shippingFee, summary.tax, summary.total, fields.order_notes
+        fields.shipping_address, fields.payment_method, paymentStatus, orderStatus,
+        summary.subtotal, summary.shippingFee, summary.tax, summary.total, razorpayOrderId
     ]);
 
     const orderId = orderResult.insertId;
     for (const item of summary.items) {
         await models.dbPromise.query(`
             INSERT INTO order_items (
-                order_id, product_id, variant_id, product_name, variant_name,
-                quantity, unit_price, total_price
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                order_id, product_id, product_name, variant_id, variant_name,
+                quantity, price
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
         `, [
-            orderId, item.product_id, item.variant_id, item.product_name, item.variant_name || '',
-            item.quantity, item.price, item.price * item.quantity
+            orderId, item.product_id, item.product_name, item.variant_id || null, item.variant_name || '',
+            item.quantity, item.price
         ]);
     }
     return orderNumber;
@@ -735,13 +735,7 @@ app.post('/checkout/create-razorpay-order', upload.none(), async (req, res) => {
             });
         }
 
-        const orderNumber = await insertOrderRecord({
-            summary,
-            fields,
-            paymentStatus: 'Pending',
-            orderStatus: 'Pending'
-        });
-
+        const orderNumber = 'ST-' + Date.now().toString(36).toUpperCase().slice(-8);
         const amountPaise = Math.max(100, Math.round(Number(summary.total) * 100));
         const authHeader = 'Basic ' + Buffer.from(`${keyId}:${keySecret}`).toString('base64');
         const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
@@ -762,6 +756,14 @@ app.post('/checkout/create-razorpay-order', upload.none(), async (req, res) => {
             return res.status(400).json({ status: 'error', message: errDesc });
         }
 
+        const savedOrderNumber = await insertOrderRecord({
+            summary,
+            fields,
+            paymentStatus: 'Payment Pending',
+            orderStatus: 'Pending',
+            razorpayOrderId: rzpData.id
+        });
+
         return res.json({
             status: 'success',
             is_cod: false,
@@ -769,7 +771,7 @@ app.post('/checkout/create-razorpay-order', upload.none(), async (req, res) => {
             amount: rzpData.amount,
             currency: rzpData.currency || 'INR',
             business_name: settings.business_name || 'Aalayam360',
-            order_number: orderNumber,
+            order_number: savedOrderNumber,
             razorpay_order_id: rzpData.id,
             customer_name: fields.customer_name,
             customer_email: fields.customer_email,
@@ -801,8 +803,8 @@ app.post('/checkout/verify-payment', async (req, res) => {
         }
 
         await models.dbPromise.query(
-            `UPDATE orders SET payment_status = 'Completed', order_status = 'Processing' WHERE order_number = ?`,
-            [order_number]
+            `UPDATE orders SET payment_status = 'Paid', status = 'Processing', razorpay_payment_id = ?, razorpay_signature = ?, updated_at = NOW() WHERE order_number = ?`,
+            [razorpay_payment_id, razorpay_signature, order_number]
         );
 
         const order = await models.getOrderByNumber(order_number);
@@ -1696,8 +1698,8 @@ app.get('/admin/orders', requireAdmin, async (req, res) => {
 
 // Update Order Status
 app.post('/admin/orders/update-status/:id', requireAdmin, async (req, res) => {
-    const { order_status } = req.body;
-    await models.dbPromise.query('UPDATE orders SET order_status = ? WHERE id = ?', [order_status, req.params.id]);
+    const { order_status, status } = req.body;
+    await models.dbPromise.query('UPDATE orders SET status = ?, updated_at = NOW() WHERE id = ?', [status || order_status, req.params.id]);
     res.redirect('/admin/orders');
 });
 
