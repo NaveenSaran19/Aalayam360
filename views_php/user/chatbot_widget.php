@@ -1,7 +1,8 @@
 <!-- Storefront Database Chatbot Widget -->
 <div id="aalayamChatbotRoot" class="aalayam-chatbot-root">
-    <button type="button" id="aalayamChatToggle" class="aalayam-chat-fab" aria-label="Open Assistant Chat" title="Ask Aalayam360 Assistant">
-        <i class="fa-solid fa-comments"></i>
+    <button type="button" id="aalayamChatToggle" class="aalayam-chat-fab" aria-label="Chat with AI" title="Chat with AI" style="position:relative;">
+        <i class="fa-solid fa-robot"></i>
+        <span style="position:absolute;top:-4px;right:-4px;background:#0f172a;color:#fff;font-size:9px;font-weight:800;padding:2px 5px;border-radius:999px;border:1.5px solid #fff;line-height:1;">AI</span>
     </button>
 
     <div id="aalayamChatBox" class="aalayam-chat-window" aria-hidden="true">
