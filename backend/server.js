@@ -604,6 +604,243 @@ async function sendOrderConfirmationEmail({ settings, orderNumber, customer_name
     console.log(`[Email] Order #${orderNumber} confirmation sent to ${recipients}`);
 }
 
+function getRazorpayCredentials(settings) {
+    const isLive = settings.razorpay_env === 'live';
+    const keyId = (isLive
+        ? (settings.razorpay_live_key_id || settings.razorpay_key_id || '')
+        : (settings.razorpay_test_key_id || settings.razorpay_key_id || '')).trim();
+    const keySecret = (isLive
+        ? (settings.razorpay_live_key_secret || settings.razorpay_key_secret || '')
+        : (settings.razorpay_test_key_secret || settings.razorpay_key_secret || '')).trim();
+    return { keyId, keySecret };
+}
+
+function extractCheckoutFields(body = {}) {
+    const customer_name = (body.customer_name || body.full_name || '').trim();
+    const customer_email = (body.customer_email || body.email || '').trim();
+    const customer_phone = (body.customer_phone || body.phone || '').trim();
+    const addrParts = [body.shipping_address, body.address1, body.address2]
+        .map(v => String(v || '').trim())
+        .filter(Boolean);
+    const shipping_address = addrParts.join(', ');
+    const shipping_city = (body.shipping_city || body.city || '').trim();
+    const shipping_state = (body.shipping_state || body.state || '').trim();
+    const shipping_pincode = (body.shipping_pincode || body.pincode || '').trim();
+    const shipping_country = (body.shipping_country || body.country || 'India').trim();
+    const payment_method = (body.payment_method || 'COD').trim();
+    const order_notes = (body.order_notes || '').trim();
+    return {
+        customer_name,
+        customer_email,
+        customer_phone,
+        shipping_address,
+        shipping_city,
+        shipping_state,
+        shipping_pincode,
+        shipping_country,
+        payment_method,
+        order_notes
+    };
+}
+
+async function insertOrderRecord({ summary, fields, paymentStatus, orderStatus }) {
+    const orderNumber = 'ST' + Date.now().toString().slice(-8);
+    const [orderResult] = await models.dbPromise.query(`
+        INSERT INTO orders (
+            order_number, customer_name, customer_email, customer_phone,
+            shipping_address, shipping_city, shipping_state, shipping_pincode, shipping_country,
+            payment_method, payment_status, order_status,
+            subtotal, shipping_amount, tax_amount, total_amount, order_notes, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+    `, [
+        orderNumber, fields.customer_name, fields.customer_email, fields.customer_phone,
+        fields.shipping_address, fields.shipping_city, fields.shipping_state, fields.shipping_pincode, fields.shipping_country,
+        fields.payment_method, paymentStatus, orderStatus,
+        summary.subtotal, summary.shippingFee, summary.tax, summary.total, fields.order_notes
+    ]);
+
+    const orderId = orderResult.insertId;
+    for (const item of summary.items) {
+        await models.dbPromise.query(`
+            INSERT INTO order_items (
+                order_id, product_id, variant_id, product_name, variant_name,
+                quantity, unit_price, total_price
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `, [
+            orderId, item.product_id, item.variant_id, item.product_name, item.variant_name || '',
+            item.quantity, item.price, item.price * item.quantity
+        ]);
+    }
+    return orderNumber;
+}
+
+function triggerOrderNotifications({ settings, orderNumber, fields, summary }) {
+    sendOrderConfirmationEmail({
+        settings,
+        orderNumber,
+        customer_name: fields.customer_name,
+        customer_email: fields.customer_email,
+        customer_phone: fields.customer_phone,
+        shipping_address: fields.shipping_address,
+        shipping_city: fields.shipping_city,
+        shipping_state: fields.shipping_state,
+        shipping_pincode: fields.shipping_pincode,
+        payment_method: fields.payment_method,
+        summary
+    }).catch(e => console.warn('[Email Send Err]:', e.message));
+
+    if (settings.whatsapp_enabled === '1' && settings.whatsapp_notify_order === '1' && fields.customer_phone) {
+        const waMsg = `🌸 *Aalayam360 - Order Confirmed!* 🌸\n\nHello *${fields.customer_name}*,\nThank you for ordering with Aalayam360! Your order has been placed.\n\n📦 *Order No:* ${orderNumber}\n💰 *Amount:* ₹${summary.total}\n📍 *Shipping to:* ${fields.shipping_city}, ${fields.shipping_state}\n\nWe will notify you once your package is dispatched with eCart logistics tracking details!`;
+        sendWhatsAppMessage(fields.customer_phone, waMsg).catch(e => console.log('WhatsApp send err:', e.message));
+    }
+}
+
+app.post('/checkout/create-razorpay-order', upload.none(), async (req, res) => {
+    try {
+        const settings = await models.getSettings();
+        const summary = getCartSummary(req, settings);
+        if (!summary.items || summary.items.length === 0) {
+            return res.status(400).json({ status: 'error', message: 'Your cart is empty. Please add a product first.' });
+        }
+
+        const fields = extractCheckoutFields(req.body);
+        if (!fields.customer_name || !fields.customer_phone || !fields.shipping_address) {
+            return res.status(400).json({ status: 'error', message: 'Please fill in all required shipping details.' });
+        }
+
+        const isCod = /cod|cash on delivery/i.test(fields.payment_method);
+        if (isCod) {
+            const orderNumber = await insertOrderRecord({
+                summary,
+                fields,
+                paymentStatus: 'Pending',
+                orderStatus: 'Processing'
+            });
+            req.session.cart = {};
+            triggerOrderNotifications({ settings, orderNumber, fields, summary });
+            return req.session.save(() => res.json({
+                status: 'success',
+                is_cod: true,
+                order_number: orderNumber,
+                redirect_url: `/order-confirmation/${orderNumber}`
+            }));
+        }
+
+        const { keyId, keySecret } = getRazorpayCredentials(settings);
+        if (!keyId || !keySecret) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Razorpay keys are not configured. Please choose Cash on Delivery or configure Razorpay in Admin Settings.'
+            });
+        }
+
+        const orderNumber = await insertOrderRecord({
+            summary,
+            fields,
+            paymentStatus: 'Pending',
+            orderStatus: 'Pending'
+        });
+
+        const amountPaise = Math.max(100, Math.round(Number(summary.total) * 100));
+        const authHeader = 'Basic ' + Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+        const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+            method: 'POST',
+            headers: {
+                Authorization: authHeader,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                amount: amountPaise,
+                currency: 'INR',
+                receipt: orderNumber
+            })
+        });
+        const rzpData = await rzpRes.json();
+        if (!rzpRes.ok || !rzpData.id) {
+            const errDesc = rzpData?.error?.description || 'Unable to initialize Razorpay order.';
+            return res.status(400).json({ status: 'error', message: errDesc });
+        }
+
+        return res.json({
+            status: 'success',
+            is_cod: false,
+            key_id: keyId,
+            amount: rzpData.amount,
+            currency: rzpData.currency || 'INR',
+            business_name: settings.business_name || 'Aalayam360',
+            order_number: orderNumber,
+            razorpay_order_id: rzpData.id,
+            customer_name: fields.customer_name,
+            customer_email: fields.customer_email,
+            customer_phone: fields.customer_phone
+        });
+    } catch (err) {
+        console.error('Create Razorpay order error:', err);
+        return res.status(500).json({ status: 'error', message: 'Error creating order: ' + err.message });
+    }
+});
+
+app.post('/checkout/verify-payment', async (req, res) => {
+    try {
+        const { razorpay_order_id, razorpay_payment_id, razorpay_signature, order_number } = req.body || {};
+        if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !order_number) {
+            return res.status(400).json({ status: 'error', message: 'Missing payment verification parameters.' });
+        }
+
+        const settings = await models.getSettings();
+        const { keySecret } = getRazorpayCredentials(settings);
+        const crypto = require('crypto');
+        const expectedSig = crypto
+            .createHmac('sha256', keySecret)
+            .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+            .digest('hex');
+
+        if (expectedSig !== razorpay_signature) {
+            return res.status(400).json({ status: 'error', message: 'Payment signature verification failed.' });
+        }
+
+        await models.dbPromise.query(
+            `UPDATE orders SET payment_status = 'Completed', order_status = 'Processing' WHERE order_number = ?`,
+            [order_number]
+        );
+
+        const order = await models.getOrderByNumber(order_number);
+        const summary = getCartSummary(req, settings);
+        req.session.cart = {};
+        if (order) {
+            triggerOrderNotifications({
+                settings,
+                orderNumber: order_number,
+                fields: {
+                    customer_name: order.customer_name,
+                    customer_email: order.customer_email,
+                    customer_phone: order.customer_phone,
+                    shipping_address: order.shipping_address,
+                    shipping_city: order.shipping_city,
+                    shipping_state: order.shipping_state,
+                    shipping_pincode: order.shipping_pincode,
+                    payment_method: order.payment_method || 'Razorpay'
+                },
+                summary: summary.items.length > 0 ? summary : {
+                    items: order.items || [],
+                    subtotal: order.subtotal,
+                    shippingFee: order.shipping_amount,
+                    tax: order.tax_amount,
+                    total: order.total_amount
+                }
+            });
+        }
+
+        return req.session.save(() => res.json({
+            status: 'success',
+            redirect_url: `/order-confirmation/${order_number}`
+        }));
+    } catch (err) {
+        console.error('Verify payment error:', err);
+        return res.status(500).json({ status: 'error', message: 'Payment verification error: ' + err.message });
+    }
+});
+
 app.post('/checkout/process', async (req, res) => {
     try {
         const settings = await models.getSettings();
@@ -612,66 +849,18 @@ app.post('/checkout/process', async (req, res) => {
             return res.redirect('/cart');
         }
 
-        const {
-            customer_name,
-            customer_email,
-            customer_phone,
-            shipping_address,
-            shipping_city,
-            shipping_state,
-            shipping_pincode,
-            shipping_country = 'India',
-            payment_method = 'COD',
-            order_notes
-        } = req.body;
+        const fields = extractCheckoutFields(req.body);
+        const orderNumber = await insertOrderRecord({
+            summary,
+            fields,
+            paymentStatus: /cod|cash on delivery/i.test(fields.payment_method) ? 'Pending' : 'Completed',
+            orderStatus: 'Processing'
+        });
 
-        const orderNumber = 'ST' + Date.now().toString().slice(-8);
-
-        const [orderResult] = await models.dbPromise.query(`
-            INSERT INTO orders (
-                order_number, customer_name, customer_email, customer_phone,
-                shipping_address, shipping_city, shipping_state, shipping_pincode, shipping_country,
-                payment_method, payment_status, order_status,
-                subtotal, shipping_amount, tax_amount, total_amount, order_notes, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
-        `, [
-            orderNumber, customer_name, customer_email, customer_phone,
-            shipping_address, shipping_city, shipping_state, shipping_pincode, shipping_country,
-            payment_method, payment_method === 'COD' ? 'Pending' : 'Completed', 'Processing',
-            summary.subtotal, summary.shippingFee, summary.tax, summary.total, order_notes || ''
-        ]);
-
-        const orderId = orderResult.insertId;
-
-        for (const item of summary.items) {
-            await models.dbPromise.query(`
-                INSERT INTO order_items (
-                    order_id, product_id, variant_id, product_name, variant_name,
-                    quantity, unit_price, total_price
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            `, [
-                orderId, item.product_id, item.variant_id, item.product_name, item.variant_name || '',
-                item.quantity, item.price, item.price * item.quantity
-            ]);
-        }
-
-        // Clear cart
         req.session.cart = {};
+        triggerOrderNotifications({ settings, orderNumber, fields, summary });
 
-        // Trigger automated order / Razorpay payment confirmation email
-        sendOrderConfirmationEmail({
-            settings, orderNumber, customer_name, customer_email, customer_phone,
-            shipping_address, shipping_city, shipping_state, shipping_pincode,
-            payment_method, summary
-        }).catch(e => console.warn('[Email Send Err]:', e.message));
-
-        // Trigger automated WhatsApp notification if enabled
-        if (settings.whatsapp_enabled === '1' && settings.whatsapp_notify_order === '1' && customer_phone) {
-            const waMsg = `🌸 *Aalayam360 - Order Confirmed!* 🌸\n\nHello *${customer_name}*,\nThank you for ordering with Aalayam360! Your order has been placed.\n\n📦 *Order No:* ${orderNumber}\n💰 *Amount:* ₹${summary.total}\n📍 *Shipping to:* ${shipping_city}, ${shipping_state}\n\nWe will notify you once your package is dispatched with eCart logistics tracking details!`;
-            sendWhatsAppMessage(customer_phone, waMsg).catch(e => console.log('WhatsApp send err:', e.message));
-        }
-
-        res.redirect(`/order-confirmation/${orderNumber}`);
+        return req.session.save(() => res.redirect(`/order-confirmation/${orderNumber}`));
     } catch (err) {
         console.error('Checkout error:', err);
         res.status(500).send('Error processing order: ' + err.message);
