@@ -42,9 +42,9 @@
 <style>
 .aalayam-chatbot-root {
     position: fixed;
-    right: 22px;
-    bottom: 84px;
-    z-index: 9990;
+    right: 20px;
+    bottom: 144px;
+    z-index: 99990;
     font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
 }
 .aalayam-chat-fab {
@@ -69,19 +69,19 @@
 .aalayam-chat-window {
     display: none;
     position: fixed;
-    right: 22px;
-    bottom: 148px;
+    right: 20px;
+    bottom: 208px;
     width: 350px;
     max-width: calc(100vw - 24px);
-    height: 460px;
-    max-height: calc(100vh - 170px);
+    height: 440px;
+    max-height: calc(100vh - 230px);
     background: #ffffff;
     border-radius: 16px;
     border: 1px solid #fbcfe8;
     box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
     flex-direction: column;
     overflow: hidden;
-    z-index: 9991;
+    z-index: 99991;
 }
 .aalayam-chat-window.open {
     display: flex;
@@ -235,15 +235,21 @@
     align-items: center;
     justify-content: center;
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .aalayam-chatbot-root {
-        right: 14px;
-        bottom: 76px;
+        right: 12px;
+        bottom: 124px;
+    }
+    .aalayam-chat-fab {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
     }
     .aalayam-chat-window {
         right: 12px;
-        bottom: 138px;
+        bottom: 178px;
         width: calc(100vw - 24px);
+        max-height: calc(100vh - 195px);
     }
 }
 </style>
