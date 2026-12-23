@@ -2050,11 +2050,11 @@ document.addEventListener('keydown', function(e) {
 }
 
 .modern-add-cart-btn:hover {
-    background: #fdf2f8 !important;
-    color: #be185d !important;
-    border-color: #be185d !important;
+    background: #ec4899 !important;
+    color: #ffffff !important;
+    border-color: #ec4899 !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.2);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
 }
 
 .modern-buy-now-btn {
