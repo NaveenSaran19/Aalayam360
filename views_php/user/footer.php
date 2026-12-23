@@ -256,6 +256,9 @@
 <!-- Cart Drawer Component -->
 <?= view('user/cart_drawer') ?>
 
+<!-- Database-Backed Storefront Chatbot Widget -->
+<?= view('user/chatbot_widget') ?>
+
 <!-- Core JavaScript Assets -->
 <script src="<?= base_url('assets/js/script.js') ?>?v=<?= time() ?>"></script>
 <script src="<?= base_url('assets/js/trust-highlights.js') ?>?v=<?= time() ?>"></script>

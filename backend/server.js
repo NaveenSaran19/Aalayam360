@@ -2418,6 +2418,179 @@ app.post('/admin/settings/whatsapp/test', requireAdmin, async (req, res) => {
     }
 });
 
+// Storefront Database-Backed Chatbot API
+app.post('/api/chatbot', async (req, res) => {
+    try {
+        const rawMessage = String(req.body?.message || '').trim();
+        const q = rawMessage.toLowerCase();
+        const settings = await models.getSettings();
+        const bizName = settings.business_name || 'Aalayam360';
+        const phone = settings.phone_no || '9087590967';
+        const whatsapp = settings.whatsapp_no || '919087590967';
+        const address = settings.business_address || 'Salem, Tamil Nadu';
+        const freeShip = Number(settings.free_shipping_threshold) || 1000;
+        const shipFee = Number(settings.standard_shipping_charge ?? settings.shipping_fee) || 60;
+
+        const defaultSuggestions = ['Silk Sarees', 'Cotton Sarees', 'Shipping Charges', 'Track Order', 'Contact Us'];
+
+        if (!q || /^(hi|hello|hey|vanakkam|namaste|help|start)$/i.test(q)) {
+            return res.json({
+                reply: `Vanakkam! Welcome to ${bizName}. Ask me about any saree, price, category, shipping charges, or enter an order number (e.g. ST-...) to track your order.`,
+                products: [],
+                links: [],
+                suggestions: defaultSuggestions
+            });
+        }
+
+        // 1. Order Tracking by Order Number (e.g., ST-123456 or #12)
+        const orderMatch = rawMessage.match(/\b(ST[-A-Z0-9]{4,})\b/i) || rawMessage.match(/#(\d{1,6})\b/);
+        if (orderMatch || /\b(track|order status|my order|where is my order)\b/i.test(q)) {
+            if (orderMatch) {
+                const token = orderMatch[1];
+                const [oRows] = await models.dbPromise.query(
+                    'SELECT id, order_number, status, payment_status, payment_method, total_amount, created_at FROM orders WHERE order_number = ? OR id = ? LIMIT 1',
+                    [token, token]
+                );
+                if (oRows && oRows[0]) {
+                    const o = oRows[0];
+                    return res.json({
+                        reply: `Order ${o.order_number || '#' + o.id}: Status is **${o.status}** | Payment: ${o.payment_status} (${o.payment_method}) | Total: ₹${Number(o.total_amount).toFixed(2)}.`,
+                        products: [],
+                        links: [{ label: 'View Order Receipt', url: `/order-confirmation/${o.order_number || o.id}` }],
+                        suggestions: ['Shipping Charges', 'Contact Us']
+                    });
+                }
+                return res.json({
+                    reply: `I couldn't find an order matching "${token}". Please double-check your Order Number (e.g., ST-123456) or contact us on WhatsApp (+${whatsapp}).`,
+                    products: [],
+                    links: [],
+                    suggestions: ['Contact Us', 'Silk Sarees']
+                });
+            }
+            return res.json({
+                reply: 'Please type your Order Number (for example: ST-1412AB78) and I will check its live status from our database.',
+                products: [],
+                links: [],
+                suggestions: ['Contact Us', 'Shipping Charges']
+            });
+        }
+
+        // 2. Shipping & Delivery
+        if (/\b(ship|shipping|delivery|charge|fee|free shipping|courier|shiprocket)\b/i.test(q)) {
+            return res.json({
+                reply: `Standard shipping is ₹${shipFee} across India, and orders of ₹${freeShip} or above qualify for **FREE shipping** automatically!`,
+                products: [],
+                links: [{ label: 'Shop Collections', url: '/collections' }],
+                suggestions: ['Silk Sarees', 'Cotton Sarees', 'Payment Options']
+            });
+        }
+
+        // 3. Payment / COD
+        if (/\b(pay|payment|cod|cash on delivery|razorpay|upi|card)\b/i.test(q)) {
+            const rzpOn = settings.razorpay_enabled === '1';
+            return res.json({
+                reply: `We support **Cash on Delivery (COD)**${rzpOn ? ' as well as **Razorpay** (UPI, Google Pay, PhonePe, Cards, Net Banking)' : ''}.`,
+                products: [],
+                links: [{ label: 'View Cart', url: '/cart' }],
+                suggestions: ['Shipping Charges', 'Silk Sarees']
+            });
+        }
+
+        // 4. Contact / Store Address / WhatsApp
+        if (/\b(contact|phone|call|whatsapp|address|location|store|shop|showroom|support)\b/i.test(q)) {
+            return res.json({
+                reply: `You can reach ${bizName} at **${phone}** or WhatsApp **+${whatsapp}**. Showroom: ${address}.`,
+                products: [],
+                links: [
+                    { label: 'Contact Page', url: '/contact-us' },
+                    { label: 'Chat on WhatsApp', url: `https://wa.me/${whatsapp.replace(/\D/g, '')}` }
+                ],
+                suggestions: ['Silk Sarees', 'Cotton Sarees', 'Shipping Charges']
+            });
+        }
+
+        // 5. Category / Collection listing
+        if (/\b(categor|collection|all sarees|menu|catalog)\b/i.test(q)) {
+            const cats = await models.getCategories();
+            const subs = await models.getSubcategories();
+            const links = (cats || []).slice(0, 6).map(c => ({
+                label: c.name,
+                url: `/category/${c.slug}`
+            }));
+            const subNames = (subs || []).slice(0, 6).map(s => s.name).join(', ');
+            return res.json({
+                reply: `Our main categories: ${(cats || []).map(c => c.name).join(', ')}.${subNames ? ' Popular weaves: ' + subNames + '.' : ''}`,
+                products: [],
+                links,
+                suggestions: ['Silk Sarees', 'Cotton Sarees', 'New Arrivals']
+            });
+        }
+
+        // 6. Product Search (matches name, description, or subcategory)
+        const stopWords = new Set(['show', 'me', 'find', 'search', 'price', 'of', 'for', 'the', 'a', 'an', 'in', 'is', 'any', 'do', 'you', 'have', 'saree', 'sarees', 'want', 'buy', 'looking']);
+        const terms = q.split(/\s+/).map(t => t.replace(/[^a-z0-9]/g, '')).filter(t => t.length >= 2 && !stopWords.has(t));
+        const searchTerm = terms[0] || q.replace(/[^a-z0-9\s]/g, '').trim();
+
+        if (searchTerm) {
+            const like = `%${searchTerm}%`;
+            const [pRows] = await models.dbPromise.query(
+                `SELECT p.id, p.name, p.slug, p.price, p.original_price, p.image_url, p.stock_quantity, s.name AS subcat_name
+                 FROM products p
+                 LEFT JOIN subcategories s ON s.id = p.subcategory_id
+                 WHERE p.name LIKE ? OR p.description LIKE ? OR s.name LIKE ?
+                 ORDER BY p.is_best_seller DESC, p.id DESC
+                 LIMIT 4`,
+                [like, like, like]
+            );
+            if (pRows && pRows.length > 0) {
+                await models.attachVariantsAndMedia(pRows);
+                const products = pRows.map(p => {
+                    const img = p.image_url || p.media?.[0]?.media_url || '/assets/images/placeholder.jpg';
+                    return {
+                        id: p.id,
+                        name: p.name,
+                        price: Number(p.price) || 0,
+                        original_price: Number(p.original_price) || 0,
+                        stock: Number(p.stock_quantity) || 0,
+                        image: img.startsWith('http') || img.startsWith('/') ? img : '/' + img,
+                        url: `/product/${p.slug}`
+                    };
+                });
+                return res.json({
+                    reply: `Here ${products.length === 1 ? 'is a product' : `are ${products.length} products`} matching "${searchTerm}" from our live catalog:`,
+                    products,
+                    links: [{ label: `Search all "${searchTerm}"`, url: `/search?q=${encodeURIComponent(searchTerm)}` }],
+                    suggestions: ['Shipping Charges', 'Track Order', 'Contact Us']
+                });
+            }
+        }
+
+        // 7. FAQ Search
+        const [faqRows] = await models.dbPromise.query(
+            'SELECT question, answer FROM faqs WHERE question LIKE ? OR answer LIKE ? LIMIT 2',
+            [`%${q}%`, `%${q}%`]
+        ).catch(() => [[]]);
+        if (faqRows && faqRows[0]) {
+            return res.json({
+                reply: `${faqRows[0].question}: ${faqRows[0].answer}`,
+                products: [],
+                links: [],
+                suggestions: defaultSuggestions
+            });
+        }
+
+        return res.json({
+            reply: `I couldn't find an exact match for "${rawMessage}". Try searching a saree type (e.g., "Silk", "Cotton", "Kanchipuram"), or ask about Shipping, Payment, or Order Tracking.`,
+            products: [],
+            links: [{ label: 'Browse All Collections', url: '/collections' }],
+            suggestions: defaultSuggestions
+        });
+    } catch (err) {
+        console.error('[Chatbot API Error]:', err.message);
+        return res.status(500).json({ reply: 'Sorry, I had trouble checking the database. Please try again.', products: [], links: [], suggestions: [] });
+    }
+});
+
 // Legacy / REST API Product CRUD
 app.get('/api/products', async (req, res) => {
     const products = await models.getProducts();
