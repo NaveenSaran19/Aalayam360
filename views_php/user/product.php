@@ -2050,7 +2050,9 @@ document.addEventListener('keydown', function(e) {
 }
 
 .modern-add-cart-btn:hover {
-    background: #fff5f7 !important;
+    background: #fdf2f8 !important;
+    color: #be185d !important;
+    border-color: #be185d !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(236, 72, 153, 0.2);
 }
