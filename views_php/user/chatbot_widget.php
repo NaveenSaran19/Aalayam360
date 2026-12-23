@@ -7,7 +7,7 @@
     <div id="aalayamChatBox" class="aalayam-chat-window" aria-hidden="true">
         <div class="aalayam-chat-header">
             <div style="display:flex;align-items:center;gap:10px;">
-                <span class="aalayam-chat-avatar"><i class="fa-solid fa-sparkles"></i></span>
+                <span class="aalayam-chat-avatar"><i class="fa-solid fa-robot"></i></span>
                 <div>
                     <div style="font-weight:700;font-size:14px;line-height:1.2;">Aalayam360 Assistant</div>
                     <div style="font-size:11px;opacity:0.9;">Live Catalog &amp; Order Support</div>
