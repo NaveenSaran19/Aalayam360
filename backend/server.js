@@ -50,11 +50,17 @@ app.use((req, res, next) => {
     const origSend = res.send.bind(res);
     res.send = function (body) {
         if (res.headersSent) return origSend(body);
-        const ct = String(res.getHeader('Content-Type') || '');
-        const isText = /text|json|javascript|xml|svg/i.test(ct) || typeof body === 'string';
+        const existingCt = res.getHeader('Content-Type');
+        const isString = typeof body === 'string';
+        const isText = existingCt ? /text|json|javascript|xml|svg/i.test(String(existingCt)) : isString;
         if (!isText || body == null) return origSend(body);
+
         const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body));
         if (buf.length < 1024) return origSend(body);
+
+        if (!existingCt && isString) {
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        }
         zlib.gzip(buf, (err, zipped) => {
             if (err) return origSend(body);
             res.setHeader('Content-Encoding', 'gzip');
