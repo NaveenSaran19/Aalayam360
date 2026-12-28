@@ -40,11 +40,37 @@ app.use(session({
     cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 } // 7 days
 }));
 
-// Static files
-app.use('/assets', express.static(path.join(__dirname, '../public/assets')));
-app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
+const zlib = require('zlib');
+
+// Gzip compression for text responses (HTML, CSS, JS, JSON, XML)
+app.use((req, res, next) => {
+    const acceptEnc = String(req.headers['accept-encoding'] || '');
+    if (!/\bgzip\b/i.test(acceptEnc)) return next();
+
+    const origSend = res.send.bind(res);
+    res.send = function (body) {
+        if (res.headersSent) return origSend(body);
+        const ct = String(res.getHeader('Content-Type') || '');
+        const isText = /text|json|javascript|xml|svg/i.test(ct) || typeof body === 'string';
+        if (!isText || body == null) return origSend(body);
+        const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body));
+        if (buf.length < 1024) return origSend(body);
+        zlib.gzip(buf, (err, zipped) => {
+            if (err) return origSend(body);
+            res.setHeader('Content-Encoding', 'gzip');
+            res.setHeader('Vary', 'Accept-Encoding');
+            res.setHeader('Content-Length', zipped.length);
+            return origSend(zipped);
+        });
+    };
+    next();
+});
+
+// Static files with browser caching
+app.use('/assets', express.static(path.join(__dirname, '../public/assets'), { maxAge: '7d' }));
+app.use('/uploads', express.static(path.join(__dirname, '../public/uploads'), { maxAge: '30d' }));
 app.use('/uploads', createUploadFallbackMiddleware(models.dbPromise, path.join(__dirname, '../public/uploads')));
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(path.join(__dirname, '../public'), { maxAge: '1d' }));
 
 // Upload configuration
 const storage = multer.diskStorage({
@@ -156,11 +182,13 @@ async function addProductToCart(req, { productId, variantId = null, quantity = 1
 
 // Global middleware to provide common view data
 async function commonViewData(req) {
-    const settings = await models.getSettings();
-    const categories = await models.getCategories();
-    const subcategories = await models.getSubcategories();
-    const faqs = await models.getFaqs();
-    const page_banners = await models.getBanners('page_banner');
+    const [settings, categories, subcategories, faqs, page_banners] = await Promise.all([
+        models.getSettings(),
+        models.getCategories(),
+        models.getSubcategories(),
+        models.getFaqs(),
+        models.getBanners('page_banner')
+    ]);
     let page_banner_height = '350px';
     if (page_banners && page_banners[0] && page_banners[0].banner_size) {
         const m = String(page_banners[0].banner_size).match(/x(\d+)/i);
@@ -209,31 +237,50 @@ function requireAdmin(req, res, next) {
 // Home Page
 app.get('/', async (req, res) => {
     try {
-        const common = await commonViewData(req);
-        const hero_banners = await models.getBanners('hero_section');
-        const secondary_banners = await models.getBanners('secondary-banner-carousel');
-        const diwali_video_banners = await models.getBanners('diwali-dropdownvideo-banner');
+        const [
+            common,
+            hero_banners,
+            secondary_banners,
+            diwali_video_banners,
+            live_collections,
+            new_arrivals,
+            best_sellers,
+            best_of_ssptex_raw,
+            must_visit_products,
+            shorts_products,
+            testimonials,
+            categories,
+            channel_subcategories
+        ] = await Promise.all([
+            commonViewData(req),
+            models.getBanners('hero_section'),
+            models.getBanners('secondary-banner-carousel'),
+            models.getBanners('diwali-dropdownvideo-banner'),
+            models.getProducts({ where: { is_live_collection: 1 } }),
+            models.getProducts({ where: { is_new_arrival: 1 }, limit: 8 }),
+            models.getProducts({ where: { is_best_seller: 1 }, limit: 8 }),
+            models.getProducts({ where: { is_best_of_ssptex: 1 }, limit: 8 }),
+            models.getProducts({ limit: 4 }),
+            models.getProducts({ limit: 12 }),
+            models.getTestimonials(),
+            models.getCategories(),
+            models.getSubcategories()
+        ]);
 
-        const live_collections = await models.getProducts({ where: { is_live_collection: 1 } });
-        const new_arrivals = await models.getProducts({ where: { is_new_arrival: 1 }, limit: 8 });
-        const best_sellers = await models.getProducts({ where: { is_best_seller: 1 }, limit: 8 });
-        let best_of_ssptex = await models.getProducts({ where: { is_best_of_ssptex: 1 }, limit: 8 });
+        let best_of_ssptex = best_of_ssptex_raw;
         if (best_of_ssptex.length === 0) {
             best_of_ssptex = await models.getProducts({ limit: 6 });
         }
 
-        const must_visit_products = await models.getProducts({ limit: 4 });
-        const shorts_products = await models.getProducts({ limit: 12 });
-        const testimonials = await models.getTestimonials();
-        const categories = await models.getCategories();
-        const channel_subcategories = await models.getSubcategories();
-
-        await models.attachVariantsAndMedia(live_collections);
-        await models.attachVariantsAndMedia(new_arrivals);
-        await models.attachVariantsAndMedia(best_sellers);
-        await models.attachVariantsAndMedia(best_of_ssptex);
-        await models.attachVariantsAndMedia(must_visit_products);
-        await models.attachVariantsAndMedia(shorts_products);
+        const allHomeProducts = [
+            ...live_collections,
+            ...new_arrivals,
+            ...best_sellers,
+            ...best_of_ssptex,
+            ...must_visit_products,
+            ...shorts_products
+        ];
+        await models.attachVariantsAndMedia(allHomeProducts);
 
         const html = renderView('user/index', {
             ...common,
@@ -254,6 +301,49 @@ app.get('/', async (req, res) => {
     } catch (err) {
         console.error('Error on Home:', err);
         res.status(500).send('Error rendering home page: ' + err.message);
+    }
+});
+
+// Google Search Console: robots.txt & dynamic sitemap.xml
+app.get('/robots.txt', (req, res) => {
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    res.type('text/plain').send(
+        `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${baseUrl}/sitemap.xml\n`
+    );
+});
+
+app.get('/sitemap.xml', async (req, res) => {
+    try {
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        const [categories, subcategories, products] = await Promise.all([
+            models.getCategories(),
+            models.getSubcategories(),
+            models.getProducts({ limit: 500 })
+        ]);
+        const urls = [
+            '/',
+            '/collections',
+            '/collections/new-arrivals',
+            '/collections/best-sellers',
+            '/contact-us'
+        ];
+        for (const c of categories || []) {
+            if (c.slug) urls.push(`/category/${c.slug}`);
+        }
+        for (const s of subcategories || []) {
+            if (s.slug) urls.push(`/category/${s.slug}`);
+        }
+        for (const p of products || []) {
+            if (p.slug) urls.push(`/product/${p.slug}`);
+        }
+        const xmlItems = urls
+            .map(u => `  <url><loc>${baseUrl}${u}</loc><changefreq>daily</changefreq></url>`)
+            .join('\n');
+        res.type('application/xml').send(
+            `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlItems}\n</urlset>`
+        );
+    } catch (err) {
+        res.status(500).send('Sitemap Error: ' + err.message);
     }
 });
 
@@ -2119,6 +2209,7 @@ async function saveSettings(settingsObj) {
             ON DUPLICATE KEY UPDATE \`value\` = VALUES(\`value\`)
         `, [key, String(value || '')]);
     }
+    models.invalidateCache('settings');
 }
 
 // WhatsApp Dispatch Helper
@@ -2251,14 +2342,18 @@ app.get('/admin/settings/google', requireAdmin, async (req, res) => {
     }
 });
 
-// Update Google OAuth Settings
+// Update Google OAuth, Analytics & Search Console Settings
 app.post('/admin/settings/google/update', requireAdmin, async (req, res) => {
     try {
         const google_client_id = (req.body.google_client_id || '').trim();
         const google_client_secret = (req.body.google_client_secret || '').trim();
-        await saveSettings({ google_client_id, google_client_secret });
-        req.session.flash_success = 'Google Sign-In settings saved successfully!';
-        res.redirect('/admin/settings/google');
+        const google_analytics = (req.body.google_analytics || '').trim();
+        const google_site_verification = (req.body.google_site_verification || '').trim();
+        const updates = { google_client_id, google_analytics, google_site_verification };
+        if (google_client_secret) updates.google_client_secret = google_client_secret;
+        await saveSettings(updates);
+        req.session.flash_success = 'Google Sign-In, Analytics & Search Console settings saved successfully!';
+        return req.session.save(() => res.redirect('/admin/settings/google'));
     } catch (err) {
         res.status(500).send('Error saving Google settings: ' + err.message);
     }

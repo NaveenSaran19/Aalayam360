@@ -260,9 +260,9 @@
 <?= view('user/chatbot_widget') ?>
 
 <!-- Core JavaScript Assets -->
-<script src="<?= base_url('assets/js/script.js') ?>?v=<?= time() ?>"></script>
-<script src="<?= base_url('assets/js/trust-highlights.js') ?>?v=<?= time() ?>"></script>
-<script src="<?= base_url('assets/js/product-variants.js') ?>?v=<?= time() ?>"></script>
+<script src="<?= base_url('assets/js/script.js') ?>?v=20261228"></script>
+<script src="<?= base_url('assets/js/trust-highlights.js') ?>?v=20261228"></script>
+<script src="<?= base_url('assets/js/product-variants.js') ?>?v=20261228"></script>
 
 <!-- Floating Action Buttons -->
 <?php 

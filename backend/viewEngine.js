@@ -2,34 +2,58 @@ const fs = require('fs');
 const path = require('path');
 
 const viewsDir = path.join(__dirname, '../views_php');
+const _viewFileCache = new Map();
+const _compiledFnCache = new Map();
+
+function loadParsedView(filePath) {
+    const stat = fs.statSync(filePath);
+    const cached = _viewFileCache.get(filePath);
+    if (cached && cached.mtimeMs === stat.mtimeMs) {
+        return cached;
+    }
+    const rawContent = fs.readFileSync(filePath, 'utf8');
+    const extendMatch = rawContent.match(/<\?=\s*\$this->extend\(['"](.*?)['"]\)\s*\?>/);
+    let layoutName = null;
+    let body = rawContent;
+    if (extendMatch) {
+        layoutName = extendMatch[1];
+        const sectionMatch = rawContent.match(/<\?=\s*\$this->section\(['"]content['"]\)\s*\?>([\s\S]*?)<\?=\s*\$this->endSection\(\)\s*\?>/);
+        body = sectionMatch ? sectionMatch[1] : rawContent.replace(extendMatch[0], '');
+    }
+    const entry = { mtimeMs: stat.mtimeMs, layoutName, body };
+    _viewFileCache.set(filePath, entry);
+    return entry;
+}
 
 function renderView(viewName, data = {}) {
     const filePath = path.join(viewsDir, viewName.replace(/\.php$/, '') + '.php');
     if (!fs.existsSync(filePath)) {
         throw new Error('View not found: ' + filePath);
     }
-    const rawContent = fs.readFileSync(filePath, 'utf8');
+    const parsed = loadParsedView(filePath);
 
-    // Check if it extends a layout
-    const extendMatch = rawContent.match(/<\?=\s*\$this->extend\(['"](.*?)['"]\)\s*\?>/);
-    if (extendMatch) {
-        const layoutName = extendMatch[1];
-        const sectionMatch = rawContent.match(/<\?=\s*\$this->section\(['"]content['"]\)\s*\?>([\s\S]*?)<\?=\s*\$this->endSection\(\)\s*\?>/);
-        const innerContent = sectionMatch ? sectionMatch[1] : rawContent.replace(extendMatch[0], '');
-
-        const innerHtml = compileAndExecute(innerContent, data, viewName);
-
+    if (parsed.layoutName) {
+        const innerHtml = compileAndExecute(parsed.body, data, viewName, parsed.mtimeMs);
         const layoutData = Object.assign({}, data, {
             __sectionContent: innerHtml
         });
-        return renderView(layoutName, layoutData);
+        return renderView(parsed.layoutName, layoutData);
     }
 
-    return compileAndExecute(rawContent, data, viewName);
+    return compileAndExecute(parsed.body, data, viewName, parsed.mtimeMs);
 }
 
-function compileAndExecute(phpCode, data, viewName = 'unknown') {
-    const compiledJs = compilePhpToJs(phpCode);
+function compileAndExecute(phpCode, data, viewName = 'unknown', cacheKeyVersion = 0) {
+    const fnCacheKey = `${viewName}:${cacheKeyVersion}:${phpCode.length}`;
+    let cachedEntry = _compiledFnCache.get(fnCacheKey);
+    if (!cachedEntry) {
+        const compiledJs = compilePhpToJs(phpCode);
+        cachedEntry = {
+            compiledJs,
+            fn: new Function('scope', 'with(scope) { let out = "";\n' + compiledJs + '\nreturn out; }')
+        };
+        _compiledFnCache.set(fnCacheKey, cachedEntry);
+    }
 
     const helpers = {
         base_url: (url = '') => url ? (url.startsWith('http') ? url : '/' + String(url).replace(/^\/+/, '')) : '/',
@@ -334,9 +358,9 @@ function compileAndExecute(phpCode, data, viewName = 'unknown') {
     });
 
     try {
-        const fn = new Function('scope', 'with(scope) { let out = "";\n' + compiledJs + '\nreturn out; }');
-        return fn(scope);
+        return cachedEntry.fn(scope);
     } catch (err) {
+        const compiledJs = cachedEntry.compiledJs;
         fs.writeFileSync(path.join(__dirname, `debug_${viewName.replace(/[\\/]/g, '_')}.js`), 'function test(scope) {\nwith(scope) {\nlet out = "";\n' + compiledJs + '\nreturn out;\n}\n}');
         console.error(`Compilation Error in view [${viewName}]:`, err.message);
         const lines = compiledJs.split('\n');

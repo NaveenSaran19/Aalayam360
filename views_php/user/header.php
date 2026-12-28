@@ -130,10 +130,28 @@
     ?>
     <link href="https://fonts.googleapis.com/css2?family=<?= urlencode($fParam) ?>:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
     <?php endforeach; ?>
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>?v=<?= time() ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/trust-highlights.css') ?>?v=<?= time() ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/product-variants.css') ?>?v=<?= time() ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/saree-modern.css') ?>?v=<?= time() ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>?v=20261228">
+    <link rel="stylesheet" href="<?= base_url('assets/css/trust-highlights.css') ?>?v=20261228">
+    <link rel="stylesheet" href="<?= base_url('assets/css/product-variants.css') ?>?v=20261228">
+    <link rel="stylesheet" href="<?= base_url('assets/css/saree-modern.css') ?>?v=20261228">
+    <?php
+        $gscToken = trim($settings['google_site_verification'] ?? '');
+        if (!empty($gscToken)):
+    ?>
+    <meta name="google-site-verification" content="<?= esc($gscToken) ?>">
+    <?php endif; ?>
+    <?php
+        $gaId = trim(($gaSetting['value'] ?? '') ?: ($settings['google_analytics'] ?? ''));
+        if (!empty($gaId) && preg_match('/^(G|UA|AW|GT)-[A-Za-z0-9-]+$/i', $gaId)):
+    ?>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<?= esc($gaId) ?>"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '<?= esc($gaId) ?>');
+    </script>
+    <?php endif; ?>
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 

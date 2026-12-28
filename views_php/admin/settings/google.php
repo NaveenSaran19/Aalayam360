@@ -25,13 +25,27 @@
             <input type="text" name="google_client_id" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_client_id'] ?? '30322009900-a5vojbf3n1at508ktkhmkol113g5fjat.apps.googleusercontent.com') ?>" placeholder="30322009900-...apps.googleusercontent.com" required>
         </div>
 
-        <div style="margin-bottom: 22px;">
+        <div style="margin-bottom: 18px;">
             <label style="display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Google Client Secret</label>
-            <input type="text" name="google_client_secret" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_client_secret'] ?? '') ?>" placeholder="GOCSPX-..." required>
+            <input type="text" name="google_client_secret" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_client_secret'] ?? '') ?>" placeholder="GOCSPX-...">
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;">
+
+        <div style="margin-bottom: 18px;">
+            <label style="display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Google Analytics 4 (GA4 Measurement ID)</label>
+            <input type="text" name="google_analytics" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_analytics'] ?? '') ?>" placeholder="e.g. G-XXXXXXXXXX">
+            <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">Automatically injects Google Analytics tracking (gtag.js) on all storefront pages.</small>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+            <label style="display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Google Search Console Verification Code</label>
+            <input type="text" name="google_site_verification" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_site_verification'] ?? '') ?>" placeholder="Paste the content token from HTML tag verification">
+            <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">Sitemap URL for Search Console: <code>/sitemap.xml</code></small>
         </div>
 
         <button type="submit" class="btn btn-primary" style="padding: 11px 24px; font-weight: 700;">
-            <i class="fa-solid fa-floppy-disk"></i> Save Google Login Settings
+            <i class="fa-solid fa-floppy-disk"></i> Save Google Settings
         </button>
     </form>
 </div>
