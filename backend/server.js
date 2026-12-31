@@ -1551,14 +1551,36 @@ async function processProductMediaUploads(productId, files, { setPrimaryIfEmpty 
     return primaryRelPath;
 }
 
+function generateDefaultProductSeo(name, subcatName = '') {
+    const cleanName = String(name || 'Traditional Saree').trim();
+    const combined = `${cleanName} ${subcatName}`.toLowerCase();
+    const isCotton = /cotton|kotta|malmal|erode|linen/.test(combined);
+    const isDhoti = /dhoti|combo/.test(combined);
+
+    let keywords = 'kanchipuram silk saree, soft silk saree, soft silk saree online, pure soft silk sarees, saree party wear, elampillai saree';
+    if (isCotton) {
+        keywords = 'elampillai cotton saree, kotta cotton saree, elampillai cotton sarees with price, kotta saree, salem elampillai cotton sarees, cotton saree online';
+    } else if (isDhoti) {
+        keywords = 'dhoti saree for women, elampillai cotton saree, kanchipuram silk saree, soft silk saree, wedding saree combo';
+    }
+
+    return {
+        seo_title: `${cleanName} | Aalayam360 Elampillai Sarees`,
+        seo_description: `Buy ${cleanName} online at direct Elampillai weaver price from Aalayam360. Authentic quality, fast India delivery, Cash on Delivery & Razorpay.`,
+        seo_keywords: keywords
+    };
+}
+
 // Admin Store Product
 app.post('/admin/products/store', requireAdmin, upload.any(), async (req, res) => {
     try {
         const {
             name, slug, subcategory_id, price, original_price,
-            stock_quantity, description, is_new_arrival, is_best_seller, is_live_collection
+            stock_quantity, description, is_new_arrival, is_best_seller, is_live_collection,
+            seo_title, seo_description, seo_keywords
         } = req.body;
 
+        const defaultSeo = generateDefaultProductSeo(name);
         const generatedSlug = slug || String(name || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now();
         const fileList = Array.isArray(req.files) ? req.files : [];
         const firstImg = fileList.find(f => f.fieldname === 'image') ||
@@ -1569,12 +1591,16 @@ app.post('/admin/products/store', requireAdmin, upload.any(), async (req, res) =
             INSERT INTO products (
                 name, slug, subcategory_id, price, original_price,
                 stock_quantity, description, image_url,
-                is_new_arrival, is_best_seller, is_live_collection, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+                is_new_arrival, is_best_seller, is_live_collection,
+                seo_title, seo_description, seo_keywords, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
         `, [
             name, generatedSlug, subcategory_id || null,
             price || 0, original_price || 0, stock_quantity || 1, description || '',
-            mainImage, is_new_arrival ? 1 : 0, is_best_seller ? 1 : 0, is_live_collection ? 1 : 0
+            mainImage, is_new_arrival ? 1 : 0, is_best_seller ? 1 : 0, is_live_collection ? 1 : 0,
+            (seo_title || '').trim() || defaultSeo.seo_title,
+            (seo_description || '').trim() || defaultSeo.seo_description,
+            (seo_keywords || '').trim() || defaultSeo.seo_keywords
         ]);
 
         const productId = result.insertId;
