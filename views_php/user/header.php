@@ -142,8 +142,15 @@
     <?php endif; ?>
     <?php
         $gaId = trim(($gaSetting['value'] ?? '') ?: ($settings['google_analytics'] ?? ''));
-        if (!empty($gaId) && preg_match('/^(G|UA|AW|GT)-[A-Za-z0-9-]+$/i', $gaId)):
+        if (!empty($gaId) && preg_match('/^GTM-[A-Za-z0-9-]+$/i', $gaId)):
     ?>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=<?= esc($gaId) ?>"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <?php elseif (!empty($gaId) && preg_match('/^(G|UA|AW|GT)-[A-Za-z0-9-]+$/i', $gaId)): ?>
     <script async src="https://www.googletagmanager.com/gtag/js?id=<?= esc($gaId) ?>"></script>
     <script>
         window.dataLayer = window.dataLayer || [];

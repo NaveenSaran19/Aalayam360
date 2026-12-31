@@ -33,9 +33,9 @@
         <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;">
 
         <div style="margin-bottom: 18px;">
-            <label style="display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Google Analytics 4 (GA4 Measurement ID)</label>
-            <input type="text" name="google_analytics" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_analytics'] ?? '') ?>" placeholder="e.g. G-XXXXXXXXXX">
-            <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">Automatically injects Google Analytics tracking (gtag.js) on all storefront pages.</small>
+            <label style="display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Google Analytics 4 / Tag Manager ID (GA4 or GTM)</label>
+            <input type="text" name="google_analytics" class="form-control" style="width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;" value="<?= esc($settings['google_analytics'] ?? '') ?>" placeholder="e.g. G-XXXXXXXXXX or GTM-WC243N32">
+            <small style="color: #64748b; font-size: 11.5px; display: block; margin-top: 4px;">Supports both GA4 Measurement IDs (<code>G-...</code>) and Google Tag Manager IDs (<code>GTM-...</code>).</small>
         </div>
 
         <div style="margin-bottom: 22px;">
